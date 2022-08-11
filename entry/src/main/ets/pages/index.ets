@@ -13,8 +13,7 @@
  * limitations under the License.
  */
 
-import axios from '@ohos/axios'
-import { FormData } from '@ohos/axios'
+import { axios, FormData } from '@ohos/axios'
 import fileio from '@ohos.fileio';
 
 @Entry
@@ -82,9 +81,6 @@ struct Index {
       method: 'get',
       context: getContext(this),
       filePath: filePath,
-      headers:{
-        'yep': '111'
-      },
       onDownloadProgress: (progressEvent:any):void=> {
         this.progress = '下载进度：' + progressEvent.loaded + "/" +progressEvent.total + "===>" + Math.ceil( progressEvent.loaded/progressEvent.total * 100 ) + '%';
       }
@@ -103,7 +99,7 @@ struct Index {
     // formData.append('name', 'admin')
 
     // uri
-     formData.append('file', 'internal://cache/blue.jpg')
+     formData.append('file', 'internal://cache/blue.jpg');
 
     // ArrayBuffer
 //    ep
