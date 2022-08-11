@@ -22,6 +22,10 @@ OpenHarmony npm 环境配置等更多内容，请参考[如何安装 OpenHarmony
 ```javascript
 import axios from '@ohos/axios'
 ```
+## 需要权限
+```
+ohos.permission.INTERNET
+```
 
 ### axios API
 
@@ -184,8 +188,7 @@ axios({
 #### 当上传的内容为ArrayBuffer时，必须指定文件名，用法如下
 
 ```
-import  axios from '@ohos/axios'
-import { FormData } from '@ohos/axios'
+import { axios, FormData } from '@ohos/axios'
 import fileio from '@ohos.fileio';
 
 // ArrayBuffer
@@ -228,8 +231,7 @@ import fileio from '@ohos.fileio';
 #### 当上传的uri时，用法如下
 
 ```
-import  axios from '@ohos/axios'
-import { FormData } from '@ohos/axios'
+import { axios, FormData } from '@ohos/axios'
 
 var formData = new FormData()
 formData.append('file', 'internal://cache/blue.jpg')

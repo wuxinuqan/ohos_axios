@@ -107,8 +107,8 @@ export interface AxiosRequestConfig<D = any> {
   responseEncoding?: responseEncoding | string;
   xsrfCookieName?: string;
   xsrfHeaderName?: string;
-  onUploadProgress?: (progressEvent: any) => void;
-  onDownloadProgress?: (progressEvent: any) => void;
+  onUploadProgress?: (progressEvent: ProgressEvent) => void;
+  onDownloadProgress?: (progressEvent: ProgressEvent) => void;
   maxContentLength?: number;
   validateStatus?: ((status: number) => boolean) | null;
   maxBodyLength?: number;
@@ -126,6 +126,11 @@ export interface AxiosRequestConfig<D = any> {
   env?: {
     FormData?: new (...args: any[]) => object;
   };
+}
+
+export interface ProgressEvent {
+  loaded: number,
+  total: number,
 }
 
 export interface HeadersDefaults {
@@ -275,4 +280,5 @@ export class FormData {
   set(name:string, value:any, option?:any): void;
   forEach(callback:(value:any, key?:string, option?: any)=>void): void;
 }
+export const axios
 export default axios
