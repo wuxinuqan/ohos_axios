@@ -30,10 +30,19 @@ export default (config, resolve, reject)=>{
     let options = {
         method: config.method.toUpperCase(),
         header: config.headers, // 开发者根据自身业务需要添加header字段
-        readTimeout: config.timeout
     }
     if(requestData){ // 当使用POST请求时此字段用于传递内容
         options.extraData = requestData
+    }
+    if(config.timeout && typeof(config.timeout) === 'number'){
+        options.readTimeout = config.timeout
+    }
+    if(!fullPath){
+        reject(new AxiosError("Cannot read properties of url!", AxiosError.ERR_BAD_OPTION, config, httpRequest, httpRequest));
+        return
+    }else if(typeof(fullPath) !== 'string'){
+        reject(new AxiosError("Url type should be character type！", AxiosError.ERR_BAD_OPTION, config, httpRequest, httpRequest));
+        return
     }
     httpRequest.request(
         // 填写http请求的url地址，可以带参数也可以不带参数。URL地址需要开发者自定义。GET请求的参数可以在extraData中指定
@@ -55,7 +64,7 @@ export default (config, resolve, reject)=>{
                 }, response);
             }else{
                 // 无网络或者url错误
-                reject(new AxiosError(err, AxiosError.ERR_NETWORK, config, httpRequest, httpRequest));
+                reject(new AxiosError(JSON.stringify(err), err.code, config, httpRequest, httpRequest));
             }
             httpRequest.destroy();
         });

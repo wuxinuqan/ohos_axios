@@ -34,7 +34,7 @@ axios.defaults.adapter = function (config) {
            // 下载。如果文件已存在，则直接返回错误。
            try {
                fileio.accessSync(config.filePath);
-               reject(new AxiosError('文件已存在，请先删除文件！', null, null, null, null));
+               reject(new AxiosError('The file already exist, please delete the file first!', null, null, null, null));
            } catch(err) {
                request.download(config, resolve, reject);
            }

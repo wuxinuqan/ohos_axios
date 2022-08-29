@@ -40,7 +40,14 @@ function download(config, resolve, reject){
             reject(err);
         }, response);
     }
-
+    // url校验
+    if(!fullPath){
+        reject(new AxiosError("Cannot read properties of url!", AxiosError.ERR_BAD_OPTION, config, null, null));
+        return
+    }else if(typeof(fullPath) !== 'string'){
+        reject(new AxiosError("Url type should be character type！", AxiosError.ERR_BAD_OPTION_VALUE, config, null, null));
+        return
+    }
     // 构建配置参数
     let options = {
         url: buildURL(fullPath, config.params, config.paramsSerializer),
@@ -57,7 +64,7 @@ function download(config, resolve, reject){
     // 发送下载请求
     request.download(context, options).then((data) => {
 
-         downloadTask = data
+        downloadTask = data
         if (typeof config.onDownloadProgress === 'function') {
             downloadTask.on('progress', (loaded, total)=>{
                 // onDownloadProgress的参数只有一个progressEvent，构建progressEvent

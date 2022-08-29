@@ -59,10 +59,9 @@ struct Index {
       method: 'post',
       data: {titleId: 2, typeId: 1},
     }).then(res=>{
-      this.message = JSON.stringify(res.data);
-      console.info('result: ' + JSON.stringify(res.data));
-    }).catch((err)=>{
-      this.message = JSON.stringify(err);
+      this.message = "request result: " + JSON.stringify(res.data);
+    }).catch(err=>{
+      this.message = "request error: " + err.message;
     })
   }
 
@@ -82,12 +81,12 @@ struct Index {
       context: getContext(this),
       filePath: filePath,
       onDownloadProgress: (progressEvent:any):void=> {
-        this.progress = '下载进度：' + progressEvent.loaded + "/" +progressEvent.total + "===>" + Math.ceil( progressEvent.loaded/progressEvent.total * 100 ) + '%';
+        this.progress = 'progress: ' + progressEvent.loaded + "/" +progressEvent.total + "===>" + Math.ceil( progressEvent.loaded/progressEvent.total * 100 ) + '%';
       }
-    }).then((res)=>{
-      this.message = '下载成功：' + JSON.stringify(res.data);
-    }).catch((error)=>{
-      this.message = '下载失败：' + JSON.stringify(error.message);
+    }).then(res=>{
+      this.message = 'download result: ' + JSON.stringify(res.data);
+    }).catch(err=>{
+      this.message = 'download error: ' + err.message;
     })
   }
 
@@ -108,12 +107,12 @@ struct Index {
       headers: { 'Content-Type': 'multipart/form-data' },
       context: getContext(this),
       onUploadProgress:(progressEvent: any ) :void=> {
-        this.progress = '上传进度：' + progressEvent.loaded + "/" +progressEvent.total + "===>" + Math.ceil( progressEvent.loaded/progressEvent.total * 100 ) + '%';
+        this.progress = 'progress: ' + progressEvent.loaded + "/" +progressEvent.total + "===>" + Math.ceil( progressEvent.loaded/progressEvent.total * 100 ) + '%';
       },
-    }).then((res) => {
-      this.message = "上传成功：" + JSON.stringify(res.data);
-    }).catch(err => {
-      this.message = '上传失败：' + JSON.stringify(JSON.stringify(err.message));
+    }).then(res=>{
+      this.message = "upload result: " + JSON.stringify(res.data);
+    }).catch(err=>{
+      this.message = 'upload error: ' + err.message;
     })
   }
 
@@ -134,11 +133,11 @@ struct Index {
       url: 'http://10.100.195.234:3000/get',
       method: 'get',
     }).then(res=>{
-      this.message = '拦截器：' + JSON.stringify(res.data);
+      this.message = 'interceptors result: ' + JSON.stringify(res.data);
       // 移除拦截器
       axios.interceptors.response.eject(myInterceptor);
-    }).catch((err)=>{
-      this.message = '拦截器错误：' + JSON.stringify(err);
+    }).catch(err=>{
+      this.message = 'interceptors error: ' + err.message;
       // 移除拦截器
       axios.interceptors.response.eject(myInterceptor);
     })
@@ -152,9 +151,9 @@ struct Index {
       url: '/get',
       method: 'get',
     }).then(res=>{
-      this.message = '设置baseURL：' + JSON.stringify(res.data);
-    }).catch((err)=>{
-      this.message = '设置baseURL错误：' + JSON.stringify(err);
+      this.message = 'baseURL result: ' + JSON.stringify(res.data);
+    }).catch(err=>{
+      this.message = 'baseURL error: ' + err.message;
     })
   }
 
