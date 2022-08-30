@@ -39,15 +39,17 @@ function getFileList(requestData, reject, cacheDir){
     requestData.forEach((value, key, option)=>{
         if (typeof(value) === 'string' && (value.indexOf('internal://') == 0 || value.indexOf('dataability://') == 0)) { // uri
             files.push({
+                filename: getFileNameByPath(value) || '',
                 name: key,
-                uri: value
+                uri: value,
+                type: ''
             })
         }
         else if (value instanceof ArrayBuffer) { // ArrayBuffer
             //  fileName检验
             if(!option || !(typeof option == 'string' || (option instanceof Object && option.fileName))) {
                 clean(cacheDir)
-                reject(new AxiosError('FormData对象必须填写option参数！', AxiosError.ERR_NETWORK, null, null, null));
+                reject(new AxiosError('The FormData object must fill in the option parameter!', AxiosError.ERR_BAD_OPTION, null, null, null));
             }
 
             // 将arrayBuffer暂时保存至本地目录
@@ -66,8 +68,10 @@ function getFileList(requestData, reject, cacheDir){
             fileio.closeSync(fd);
 
             files.push({
+                filename: getFileNameByPath(value) || '',
                 name: key,
-                uri: "internal://cache/axios_temp/" + name
+                uri: "internal://cache/axios_temp/" + name,
+                type: ''
             })
         }else{
             data.push({
@@ -116,6 +120,15 @@ function clean(cacheDir, options ){
 }
 
 /**
+ * 根据 已知文件路径，获取文件名xxx.doc
+ */
+function getFileNameByPath(path) {
+    var index = path.lastIndexOf("/");
+    var fileName = path.substr(index + 1);
+    return fileName;
+};
+
+/**
  * 上传
  * @param config 配置项
  * @param resolve
@@ -130,16 +143,16 @@ async function upload(config, resolve, reject){
 
     // 根据Stage模型和FA模型分别获取临时缓存目录
     let cacheDir = ''
-    if(!context || !requestData ) reject(new AxiosError('参数错误！', AxiosError.ERR_NETWORK, null, null, null));
+    if(!context || !requestData ) reject(new AxiosError('Cannot read properties, please check the parameters!', AxiosError.ERR_BAD_OPTION, null, null, null));
     try {
         if (context.cacheDir) {
             cacheDir = context.cacheDir
         } else {
             let result = await context.getCacheDir()
-            cacheDir = result ? result : reject(new AxiosError('error', AxiosError.ERR_NETWORK, null, null, null));
+            cacheDir = result ? result : reject(new AxiosError('Cannot read properties, please check the parameters!', AxiosError.ERR_BAD_OPTION, null, null, null));
         }
     }catch(err){
-        reject(new AxiosError(err, AxiosError.ERR_NETWORK, null, null, null));
+        reject(new AxiosError(err, AxiosError.ERR_BAD_OPTION, null, null, null));
     }
     // 每次上传前清理异常导致的残留文件
     clean(cacheDir)
@@ -150,7 +163,7 @@ async function upload(config, resolve, reject){
     let options = {
         url: buildURL(fullPath, config.params, config.paramsSerializer),
         header: config.header,
-        method: config.method,
+        method: config.method.toUpperCase(),
         files: list.files,
         data: list.data,
     }
@@ -163,26 +176,30 @@ async function upload(config, resolve, reject){
                     loaded: loaded,
                     total: total
                 })
-                if(loaded === total){
-                    let response = {
-                        data: 'upload success!',
-                        status: 200,
-                        statusText: "",
-                        headers: config.header,
-                        config: config,
-                        request: request
-                    };
-                    settle(function _resolve(value) {
-                        resolve(value);
-                    }, function _reject(err) {
-                        reject(err);
-                    }, response);
-                    clean(cacheDir, options)
-                }
             })
 
+            // upload complete
+            uploadTask.on('complete',(err)=>{
+                let response = {
+                    data: 'upload success!',
+                    status: 200,
+                    statusText: "",
+                    headers: config.header,
+                    config: config,
+                    request: request
+                };
+                settle(function _resolve(value) {
+                    resolve(value);
+                }, function _reject(err) {
+                    reject(err);
+                }, response);
+                clean(cacheDir, options)
+            })
+            // upload fail
             uploadTask.on('fail',(err)=>{
-                reject(new AxiosError(err, AxiosError.ERR_NETWORK, config, null, null));
+                let message = err && err[0] ? err[0].message : '';
+                let code = err && err[0] ? err[0].responseCode : '';
+                reject(new AxiosError(message, code, config, null, null));
             })
         }
     }).catch(error=>{

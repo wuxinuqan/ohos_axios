@@ -20,8 +20,9 @@ OpenHarmony npm 环境配置等更多内容，请参考[如何安装 OpenHarmony
 
 ## 使用说明
 ```javascript
-import axios from '@ohos/axios'
+import { axios } from '@ohos/axios'
 ```
+
 ## 需要权限
 ```
 ohos.permission.INTERNET
@@ -32,7 +33,7 @@ ohos.permission.INTERNET
 #### 通过向 axios 传递相关配置来创建请求
 
 ##### axios(config)
-```
+```javascript
 axios({
   method: "get",
   url: 'http://www.xxx.com/info'
@@ -44,7 +45,7 @@ axios({
 ```
 
 ##### axios(url[, config])
-```
+```javascript
 axios('http://www.xxx.com/info').then(res => {
    console.info('result:' + JSON.stringify(res.data));
 }).catch(error => {
@@ -62,7 +63,7 @@ axios('http://www.xxx.com/info').then(res => {
 - axios.put(url[, data[, config]])
 
 代码示例：
-```
+```javascript
 axios.get("http://www.xxx.com/info", { params: { key: "value" } })
   .then(function (response) {
     console.info("result:" + JSON.stringify(response.data));
@@ -73,7 +74,7 @@ axios.get("http://www.xxx.com/info", { params: { key: "value" } })
 ```
 #### 请求配置
 这些是创建请求时可以用的配置选项。只有 url 是必需的。如果没有指定 method，请求将默认使用 get 方法。
-```
+```javascript
 // `url` 是用于请求的服务器 URL
 url: '/user',
 
@@ -143,7 +144,7 @@ onDownloadProgress: function (progressEvent) {
 
 ### GET 请求方法示例
 
-```
+```javascript
 // 方式1，通过向 axios 传递相关配置来创建请求
 axios({
   method: "get",
@@ -167,7 +168,7 @@ axios.get("http://www.xxx.com/info", { params: { key: "value" } })
 
 ### POST 请求方法示例
 
-```
+```javascript
 axios({
    url: 'http://www.xxx.com/post',
    method: 'post',
@@ -187,7 +188,7 @@ axios({
 
 #### 当上传的内容为ArrayBuffer时，必须指定文件名，用法如下
 
-```
+```javascript
 import { axios, FormData } from '@ohos/axios'
 import fileio from '@ohos.fileio';
 
@@ -230,7 +231,7 @@ import fileio from '@ohos.fileio';
 
 #### 当上传的uri时，用法如下
 
-```
+```javascript
 import { axios, FormData } from '@ohos/axios'
 
 var formData = new FormData()
@@ -257,9 +258,9 @@ filePath:'test.txt'：将文件存储在默认路径下。
 filePath:'workspace/'：默认路径下创建workspace路径，并将文件存储在workspace路径下。
 
 - 当前版本只支持 Stage 模型
-下载文件时，如果filePath已存在该文件则下载失败，下载之前需要先删除文件。
+  下载文件时，如果filePath已存在该文件则下载失败，下载之前需要先删除文件。
 
-```
+```javascript
 let filePath = (getContext(this) as any).cacheDir + '/blue.jpg'
 // 下载。如果文件已存在，则先删除文件。
 try {
@@ -284,7 +285,7 @@ axios({
 
 ### 拦截器示例
 
-```
+```javascript
 // 添加请求拦截器
 axios.interceptors.request.use(config => {
    // 对请求数据做点什么
@@ -308,13 +309,13 @@ axios.interceptors.response.use(function (response) {
 
 ### 默认设置示例
 #### 全局axios默认值
-```
+```javascript
 axios.defaults.baseURL = 'http://www.xxx.com';
 axios.defaults.headers['Authorization'] = 'Admin-Token';
 ```
 
 #### 自定义实例默认值
-```
+```javascript
 const instance = axios.create({
   baseURL: 'http://www.xxx.com',
   timeout: 1000,
@@ -323,9 +324,13 @@ const instance = axios.create({
 ```
 
 ## 已知bug
-- 下载文件，url非法，axios catch不抛出异常信息
-- 上传文件，由于服务器返回404/500等错误场景，仍然返回下载成功并且进度可达到100%
-- 上传/下载，服务器返回404/500等错误场景，onDownloadProgress/onUploadProgress仍然可以监听到进度
+- 上传文件，服务器返回404/500等错误场景，onUploadProgress仍然可以监听到进度，并且进度有时可达到100%。
+- 上传/下载文件，文件上传/下载成功，但有较小的概率进度达不到100%。
+- 设置下载路径（filePath）地址不存在，axios catch不抛出异常信息。
+
+## 8月22日前镜像可能存在的bug
+- 下载文件，url非法，axios catch不抛出异常信息(已修复)。
+- 下载，服务器返回404/500等错误场景，onDownloadProgress仍然可以监听到进度(已修复)。
 
 ## 兼容性
 
@@ -337,7 +342,7 @@ const instance = axios.create({
 |     |---- entry  # 示例代码文件夹
 |     |---- screenshots #截图
 |     |---- ohos_axios  # ohos_axios 库文件夹
-|           |---- src   # ohos_axios 网络请求核心代码
+|           |---- src  # ohos_axios 网络请求核心代码
 |           |---- index.d.ts  # ohos_axios 接口类型定义
 |           |---- index.js    # ohos_axios 适配axios源码
 |     |---- README.MD  # 安装使用方法
