@@ -20,7 +20,7 @@ import settle from "../../node_modules/axios/lib/core/settle"
 import AxiosError from '../../node_modules/axios/lib/core/AxiosError'
 import http from '@ohos.net.http'
 
-export default (config, resolve, reject)=>{
+export default (config, resolve, reject) => {
     let requestData = config.data;
     let fullPath = buildFullPath(config.baseURL, config.url);
 
@@ -31,43 +31,43 @@ export default (config, resolve, reject)=>{
         method: config.method.toUpperCase(),
         header: config.headers, // 开发者根据自身业务需要添加header字段
     }
-    if(requestData){ // 当使用POST请求时此字段用于传递内容
+    if (requestData) { // 当使用POST请求时此字段用于传递内容
         options.extraData = requestData
     }
-    if(config.timeout && typeof(config.timeout) === 'number'){
+    if (config.timeout && typeof (config.timeout) === 'number') {
         options.readTimeout = config.timeout
     }
-    if(!fullPath){
+    if (!fullPath) {
         reject(new AxiosError("Cannot read properties of url!", AxiosError.ERR_BAD_OPTION, config, httpRequest, httpRequest));
         return
-    }else if(typeof(fullPath) !== 'string'){
+    } else if (typeof (fullPath) !== 'string') {
         reject(new AxiosError("Url type should be character type！", AxiosError.ERR_BAD_OPTION, config, httpRequest, httpRequest));
         return
     }
     httpRequest.request(
         // 填写http请求的url地址，可以带参数也可以不带参数。URL地址需要开发者自定义。GET请求的参数可以在extraData中指定
-        buildURL(fullPath, config.params, config.paramsSerializer), options
-            , (err, data) => {
-            if(!err) {
-                let response = {
-                    data: data && data.result,
-                    status: data && data.responseCode,
-                    statusText: "",
-                    headers: data && data.header,
-                    config: config,
-                    request: httpRequest
-                };
-                settle(function _resolve(value) {
-                    resolve(value);
-                }, function _reject(err) {
-                    reject(err);
-                }, response);
-            }else{
-                // 无网络或者url错误
-                reject(new AxiosError(JSON.stringify(err), err.code, config, httpRequest, httpRequest));
-            }
-            httpRequest.destroy();
-        });
+    buildURL(fullPath, config.params, config.paramsSerializer), options
+        , (err, data) => {
+        if (!err) {
+            let response = {
+                data: data && data.result,
+                status: data && data.responseCode,
+                statusText: "",
+                headers: data && data.header,
+                config: config,
+                request: httpRequest
+            };
+            settle(function _resolve(value) {
+                resolve(value);
+            }, function _reject(err) {
+                reject(err);
+            }, response);
+        } else {
+            // 无网络或者url错误
+            reject(new AxiosError(JSON.stringify(err), err.code, config, httpRequest, httpRequest));
+        }
+        httpRequest.destroy();
+    });
 }
 
 

@@ -15,14 +15,15 @@
 
 import normalizeHeaderName from '../../node_modules/axios/lib/helpers/normalizeHeaderName';
 import utils from '../../node_modules/axios/lib/utils';
-import toFormData from '../../node_modules/axios/lib/helpers/toFormData' ;
-import FormData from './FormData' ;
+import toFormData from '../../node_modules/axios/lib/helpers/toFormData';
+import FormData from './FormData';
 
 function setContentTypeIfUnset(headers, value) {
     if (!utils.isUndefined(headers) && utils.isUndefined(headers['Content-Type'])) {
         headers['Content-Type'] = value;
     }
 }
+
 function stringifySafely(rawValue, parser, encoder) {
     if (utils.isString(rawValue)) {
         try {
@@ -37,10 +38,12 @@ function stringifySafely(rawValue, parser, encoder) {
 
     return (encoder || JSON.stringify)(rawValue);
 }
+
 function isFunction(val) {
     return toString.call(val) === '[object Function]';
 }
-function isFormData(thing){
+
+function isFormData(thing) {
     var pattern = '[object FormData]';
     return thing && (
         (typeof FormData === 'function' && thing instanceof FormData) ||
@@ -50,7 +53,7 @@ function isFormData(thing){
 }
 
 
-function transformRequest(data, headers){
+function transformRequest(data, headers) {
     normalizeHeaderName(headers, 'Accept');
     normalizeHeaderName(headers, 'Content-Type');
 
@@ -78,7 +81,7 @@ function transformRequest(data, headers){
 
     if ((isFileList = utils.isFileList(data)) || (isObjectPayload && contentType === 'multipart/form-data')) {
         var _FormData = this.env && this.env.FormData;
-        return toFormData(isFileList ? {'files[]': data} : data, _FormData && new _FormData());
+        return toFormData(isFileList ? { 'files[]': data } : data, _FormData && new _FormData());
     } else if (isObjectPayload || contentType === 'application/json') {
         setContentTypeIfUnset(headers, 'application/json');
         return stringifySafely(data);

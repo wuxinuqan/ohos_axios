@@ -19,8 +19,8 @@ import upload from './upload.js'
 
 
 const request = {
-     download,
-     upload
+    download,
+    upload
 }
 
 export { http, request }
