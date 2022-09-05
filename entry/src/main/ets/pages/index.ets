@@ -12,56 +12,259 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 import { axios, FormData } from '@ohos/axios'
 import fileio from '@ohos.fileio';
 
+axios.defaults.headers['authorization'] = 'customer-auto'
 @Entry
 @Component
 struct Index {
+  @State status: string | number = ''
   @State message: string = ''
   @State filename: string = 'blue.jpg'
   @State progress: string = ''
+  @State downloadProgress: number = 0
+  @State uploadProgress: number = 0
+  @State baseUrl: string = 'http://10.100.195.234:3000'
+  @State getUrl: string = 'http://10.100.195.234:3000/tpc/get?id=590&tag=abc'
+  @State postUrl: string = 'http://10.100.195.234:3000/tpc/post'
+  @State downloadUrl: string = 'http://10.100.195.234:3000/tpc/download/blue.jpg'
+  @State uploadUrl: string = 'http://10.100.195.234:3000/tpc/upload'
 
   build() {
-    Row() {
-      Column() {
-        if(this.progress) {
-          Text(this.progress)
+    Column() {
+      Text('axios')
+        .fontSize(28)
+        .fontWeight(700)
+        .fontColor('#000000')
+        .margin({ top: 20, bottom: 25 })
+      Row() {
+        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
+          Text(this.getUrl)
+            .width('75%')
+            .fontSize(14)
+            .fontWeight(700)
+            .fontColor('#000000')
+            .borderStyle(BorderStyle.Solid)
+            .borderWidth(1)
+            .borderColor('#E6E7E8')
+            .padding({top: 5, bottom: 5, left: 10, right: 10})
+            .margin({ right: 10 })
+          Button('get').width(120).onClick((e) => {
+            this.get()
+          })
         }
-        Text(this.message)
-        Button('http').margin({ bottom: 20 }).onClick((e)=>{
-          this.http()
-        })
-        Button('download').margin({ bottom: 20 }).onClick((e)=>{
-          this.download()
-        })
-        Button('upload').margin({ bottom: 20 }).onClick((e)=>{
-          this.upload()
-        })
-        Button('拦截器').margin({ bottom: 20 }).onClick((e)=>{
-          this.interceptors()
-        })
-        Button('默认设置').margin({ bottom: 20 }).onClick((e)=>{
-          this.defaultSetting()
-        })
-      }
-      .width('100%')
+      }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+
+      Row() {
+        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
+          Text(this.postUrl)
+            .width('75%')
+            .fontSize(14)
+            .fontWeight(700)
+            .fontColor('#000000')
+            .borderStyle(BorderStyle.Solid)
+            .borderWidth(1)
+            .borderColor('#E6E7E8')
+            .padding({top: 5, bottom: 5, left: 10, right: 10})
+            .margin({ right: 10 })
+          Button('post').width(120).onClick((e) => {
+            this.post()
+          })
+        }
+      }.padding({ left: 20, right: 20, bottom: 10, top: 0 })
+
+      Row() {
+        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
+          Text(this.getUrl)
+            .width('75%')
+            .fontSize(14)
+            .fontWeight(700)
+            .fontColor('#000000')
+            .borderStyle(BorderStyle.Solid)
+            .borderWidth(1)
+            .borderColor('#E6E7E8')
+            .padding({top: 5, bottom: 5, left: 10, right: 10})
+            .margin({ right: 10 })
+          Button('拦截器').width(120).onClick((e) => {
+            this.interceptors()
+          })
+        }
+      }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+
+      Row() {
+        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
+          Text(this.getUrl)
+            .width('75%')
+            .fontSize(14)
+            .fontWeight(700)
+            .fontColor('#000000')
+            .borderStyle(BorderStyle.Solid)
+            .borderWidth(1)
+            .borderColor('#E6E7E8')
+            .padding({top: 5, bottom: 5, left: 10, right: 10})
+            .margin({ right: 10 })
+          Button('默认设置').width(120).onClick((e) => {
+            this.defaultSetting()
+          })
+        }
+      }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+
+      Row() {
+        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
+          Column(){
+            Text(this.downloadUrl)
+              .width('100%')
+              .fontSize(14)
+              .fontWeight(700)
+              .fontColor('#000000')
+              .borderStyle(BorderStyle.Solid)
+              .borderWidth(1)
+              .borderColor('#E6E7E8')
+              .padding({top: 5, bottom: 5, left: 10, right: 10})
+              .margin({ right: 10 })
+            Progress({ value: this.downloadProgress, type: ProgressType.Linear })
+              .color('#009BE8').width('100%')
+              .margin({ top: 8, right: 10 })
+              .style({ strokeWidth: 10 })
+
+          }.width('75%').borderStyle(BorderStyle.Solid)
+          Button('下载').width(120).onClick((e)=>{
+            this.download()
+          })
+        }
+      }.padding({ left: 20, right: 20, bottom: 20, top: 0})
+
+      Row() {
+        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
+          Column(){
+            Text(this.uploadUrl)
+              .width('100%')
+              .fontSize(14)
+              .fontWeight(700)
+              .fontColor('#000000')
+              .borderStyle(BorderStyle.Solid)
+              .borderWidth(1)
+              .borderColor('#E6E7E8')
+              .padding({top: 5, bottom: 5, left: 10, right: 10})
+              .margin({ right: 10 })
+            Progress({ value: this.uploadProgress, type: ProgressType.Linear })
+              .color('#009BE8').width('100%')
+              .margin({ top: 8, right: 10 })
+              .style({ strokeWidth: 10 })
+          }.width('75%').borderStyle(BorderStyle.Solid)
+          Button('上传').width(120).onClick((e)=>{
+            this.upload()
+          })
+        }
+      }.padding({ left: 20, right: 20, bottom: 20, top: 0})
+
+      Row() {
+        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start}) {
+          Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Start, }){
+            Text("status: " + this.status)
+              .width('100%')
+              .fontSize(14)
+              .fontWeight(700)
+              .fontColor('#000000')
+            Text("data: " + this.message)
+                .width('100%')
+                .fontSize(14)
+                .fontWeight(700)
+                .fontColor('#000000')
+          }.width('75%').padding(10)
+          .height(200)
+          .margin({right: 10})
+          .borderStyle(BorderStyle.Solid)
+          .borderWidth(1)
+          .borderColor('#E6E7E8')
+          Button('clear').width(120).onClick((e)=>{
+            this.clear()
+          })
+        }
+      }.padding({ left: 20, right: 20, bottom: 20, top: 0})
     }
-    .height('100%')
   }
 
-  // 普通get/post/put/delete请求
-  http(){
+  // get请求
+  get(){
+    this.clear()
+    axios.get(this.getUrl).then(res=>{
+      this.status = res.status
+      this.message =  JSON.stringify(res.data);
+    }).catch(err=>{
+      this.message = err.message;
+    })
+  }
+
+  // post请求
+  post(){
     this.clear()
     axios({
-      url: 'http://10.100.195.234:3000/post',
+      url: this.postUrl,
       method: 'post',
-      data: {titleId: 2, typeId: 1},
+      data: {
+        id: 590,
+        tag : 'abc'
+      },
     }).then(res=>{
-      this.message = "request result: " + JSON.stringify(res.data);
+      this.status = res.status
+      this.message = JSON.stringify(res.data);
     }).catch(err=>{
-      this.message = "request error: " + err.message;
+      this.status = ''
+      this.message = err.message;
+    })
+  }
+
+  // 拦截器
+  interceptors(){
+    this.clear()
+
+    const myInterceptor = axios.interceptors.response.use(function (response) {
+      // 对响应数据做点什么
+      response.data = '在拦截器中，内容被更改了'
+      return response;
+    }, function (error) {
+      // 对响应错误做点什么
+      return Promise.reject(error);
+    });
+
+    axios({
+      url: this.getUrl,
+      method: 'get',
+    }).then(res=>{
+      this.status = res.status
+      this.message =  JSON.stringify(res.data);
+      // 移除拦截器
+      axios.interceptors.response.eject(myInterceptor);
+    }).catch(err=>{
+      this.status = ''
+      this.message =  err.message;
+      // 移除拦截器
+      axios.interceptors.response.eject(myInterceptor);
+    })
+  }
+
+  // 默认设置
+  defaultSetting(){
+    this.clear()
+    axios.defaults.baseURL = this.baseUrl
+    axios.defaults.headers['customer-header'] = 'customer-value'
+    axios.defaults.methods = 'get'
+    axios({
+      url: '/tpc/get',
+    }).then(res=>{
+      this.status = res.status
+      this.message = JSON.stringify(res.data);
+      axios.defaults.baseURL = ''
+      axios.defaults.method = ''
+      delete axios.defaults.headers['customer-header']
+    }).catch(err=>{
+      this.status = ''
+      this.message = err.message;
+      axios.defaults.baseURL = ''
+      axios.defaults.method = ''
+      delete axios.defaults.headers['customer-header']
     })
   }
 
@@ -76,17 +279,19 @@ struct Index {
       fileio.unlinkSync(filePath);
     } catch(err) {}
     axios({
-      url: 'http://10.100.195.234:3000/download/' + this.filename,
+      url: 'http://10.100.195.234:3000/tpc/download/blue.jpg',
       method: 'get',
       context: getContext(this),
       filePath: filePath,
       onDownloadProgress: (progressEvent:any):void=> {
-        this.progress = 'progress: ' + progressEvent.loaded + "/" +progressEvent.total + "===>" + Math.ceil( progressEvent.loaded/progressEvent.total * 100 ) + '%';
+        this.downloadProgress = Math.ceil( progressEvent.loaded/progressEvent.total * 100 )
       }
     }).then(res=>{
-      this.message = 'download result: ' + JSON.stringify(res.data);
+      this.status = res.status
+      this.message =  JSON.stringify(res.data);
     }).catch(err=>{
-      this.message = 'download error: ' + err.message;
+      this.status = ''
+      this.message =  err.message;
     })
   }
 
@@ -98,68 +303,28 @@ struct Index {
     // formData.append('name', 'admin')
 
     // uri
-     formData.append('file', 'internal://cache/blue.jpg');
+    formData.append('file', 'internal://cache/blue.jpg');
 
-    // ArrayBuffer
-//    ep
-
-    axios.post('http://10.100.195.234:3000/upload', formData, {
+    axios.post('http://10.100.195.234:3000/tpc/upload',formData ,{
       headers: { 'Content-Type': 'multipart/form-data' },
       context: getContext(this),
       onUploadProgress:(progressEvent: any ) :void=> {
-        this.progress = 'progress: ' + progressEvent.loaded + "/" +progressEvent.total + "===>" + Math.ceil( progressEvent.loaded/progressEvent.total * 100 ) + '%';
+        console.info(JSON.stringify(progressEvent))
+        this.uploadProgress =  Math.ceil( progressEvent.loaded/progressEvent.total * 100 );
       },
     }).then(res=>{
-      this.message = "upload result: " + JSON.stringify(res.data);
+      this.status = res.status
+      this.message = JSON.stringify(res.data);
     }).catch(err=>{
-      this.message = 'upload error: ' + err.message;
-    })
-  }
-
-  // 拦截器
-  interceptors(){
-    this.clear()
-
-    const myInterceptor = axios.interceptors.response.use(function (response) {
-      // 对响应数据做点什么
-      response.data.ClickCount += 100
-      return response;
-    }, function (error) {
-      // 对响应错误做点什么
-      return Promise.reject(error);
-    });
-
-    axios({
-      url: 'http://10.100.195.234:3000/get',
-      method: 'get',
-    }).then(res=>{
-      this.message = 'interceptors result: ' + JSON.stringify(res.data);
-      // 移除拦截器
-      axios.interceptors.response.eject(myInterceptor);
-    }).catch(err=>{
-      this.message = 'interceptors error: ' + err.message;
-      // 移除拦截器
-      axios.interceptors.response.eject(myInterceptor);
-    })
-  }
-
-  // 默认设置
-  defaultSetting(){
-    this.clear()
-    axios.defaults.baseURL = 'http://10.100.195.234:3000'
-    axios({
-      url: '/get',
-      method: 'get',
-    }).then(res=>{
-      this.message = 'baseURL result: ' + JSON.stringify(res.data);
-    }).catch(err=>{
-      this.message = 'baseURL error: ' + err.message;
+      this.status = ''
+      this.message =  err.message;
     })
   }
 
   clear(){
     this.progress = '';
     this.message = '';
+    this.status = ''
   }
 }
 

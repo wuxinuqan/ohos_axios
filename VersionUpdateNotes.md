@@ -8,33 +8,49 @@ import AxiosError from './node_modules/axios/lib/core/AxiosError';
 
 import AxiosError from './../../axios/lib/core/AxiosError';
 ```
+
+- ohos_axios/src/js/http.js
+```
+import buildURL from '../../node_modules/axios/lib/helpers/buildURL'
+import buildFullPath from '../../node_modules/axios/lib/core/buildFullPath'
+import settle from '../../node_modules/axios/lib/core/settle'
+import AxiosError from '../../node_modules/axios/lib/core/AxiosError'
+
+// 修改为
+
+import buildURL from '../../../../axios/lib/helpers/buildURL';
+import buildFullPath from '../../../../axios/lib/core/buildFullPath';
+import settle from '../../../../axios/lib/core/settle';
+import AxiosError from '../../../../axios/lib/core/AxiosError';
+```
+
 - ohos_axios/src/js/download.js
 ```
-import buildURL from "../../node_modules/axios/lib/helpers/buildURL";
-import buildFullPath from "../../node_modules/axios/lib/core/buildFullPath";
-import settle from "../../node_modules/axios/lib/core/settle";
+import buildURL from '../../node_modules/axios/lib/helpers/buildURL';
+import buildFullPath from '../../node_modules/axios/lib/core/buildFullPath';
+import settle from '../../node_modules/axios/lib/core/settle';
 import AxiosError from '../../node_modules/axios/lib/core/AxiosError';
 
 // 修改为
   
-import buildURL from "../../../../axios/lib/helpers/buildURL";
-import buildFullPath from "../../../../axios/lib/core/buildFullPath";
-import settle from "../../../../axios/lib/core/settle";
+import buildURL from '../../../../axios/lib/helpers/buildURL';
+import buildFullPath from '../../../../axios/lib/core/buildFullPath';
+import settle from '../../../../axios/lib/core/settle';
 import AxiosError from '../../../../axios/lib/core/AxiosError';
 
 ```
 - ohos_axios/src/js/upload.js
 ```
-import buildURL from "../../node_modules/axios/lib/helpers/buildURL";
-import buildFullPath from "../../node_modules/axios/lib/core/buildFullPath";
-import settle from "../../node_modules/axios/lib/core/settle";
+import buildURL from '../../node_modules/axios/lib/helpers/buildURL';
+import buildFullPath from '../../node_modules/axios/lib/core/buildFullPath';
+import settle from '../../node_modules/axios/lib/core/settle';
 import AxiosError from '../../node_modules/axios/lib/core/AxiosError';
 
 // 修改为
 
-import buildURL from "../../../../axios/lib/helpers/buildURL";
-import buildFullPath from "../../../../axios/lib/core/buildFullPath";
-import settle from "../../../../axios/lib/core/settle";
+import buildURL from '../../../../axios/lib/helpers/buildURL';
+import buildFullPath from '../../../../axios/lib/core/buildFullPath';
+import settle from '../../../../axios/lib/core/settle';
 import AxiosError from '../../../../axios/lib/core/AxiosError';
 
 ```
@@ -43,7 +59,9 @@ import AxiosError from '../../../../axios/lib/core/AxiosError';
 import normalizeHeaderName from '../../node_modules/axios/lib/helpers/normalizeHeaderName';
 import utils from '../../node_modules/axios/lib/utils';
 import toFormData from '../../node_modules/axios/lib/helpers/toFormData';
+
 // 修改为
+
 import normalizeHeaderName from '../../../../axios/lib/helpers/normalizeHeaderName';
 import utils from '../../../../axios/lib/utils';
 import toFormData from '../../../../axios/lib/helpers/toFormData';
