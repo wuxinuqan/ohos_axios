@@ -20,12 +20,12 @@ import settle from "../../node_modules/axios/lib/core/settle"
 import AxiosError from '../../node_modules/axios/lib/core/AxiosError'
 import request from '@ohos.request';
 
-function download(config, resolve, reject){
-    var downloadTask ;
+function download(config, resolve, reject) {
+    var downloadTask;
     let context = config.context
     let fullPath = buildFullPath(config.baseURL, config.url);
 
-    function settleResult(request, data, code){
+    function settleResult(request, data, code) {
         let response = {
             data: data,
             status: code,
@@ -41,10 +41,10 @@ function download(config, resolve, reject){
         }, response);
     }
     // url校验
-    if(!fullPath){
+    if (!fullPath) {
         reject(new AxiosError("Cannot read properties of url!", AxiosError.ERR_BAD_OPTION, config, null, null));
         return
-    }else if(typeof(fullPath) !== 'string'){
+    } else if (typeof (fullPath) !== 'string') {
         reject(new AxiosError("Url type should be character type！", AxiosError.ERR_BAD_OPTION_VALUE, config, null, null));
         return
     }
@@ -58,7 +58,7 @@ function download(config, resolve, reject){
         header: config.headers || {}
     }
     // 添加filePath
-    if(config.filePath){
+    if (config.filePath) {
         options.filePath = config.filePath
     }
     // 发送下载请求
@@ -66,7 +66,7 @@ function download(config, resolve, reject){
 
         downloadTask = data
         if (typeof config.onDownloadProgress === 'function') {
-            downloadTask.on('progress', (loaded, total)=>{
+            downloadTask.on('progress', (loaded, total) => {
                 // onDownloadProgress的参数只有一个progressEvent，构建progressEvent
                 config.onDownloadProgress({
                     loaded: loaded,
@@ -83,7 +83,7 @@ function download(config, resolve, reject){
         downloadTask.on('complete', () => {
             settleResult(request, 'download success!', 200)
         })
-    }).catch(error=>{
+    }).catch(error => {
         reject(new AxiosError(error, AxiosError.ERR_NETWORK, config, request, request));
     })
 }
