@@ -162,7 +162,7 @@ async function upload(config, resolve, reject){
 
     let options = {
         url: buildURL(fullPath, config.params, config.paramsSerializer),
-        header: config.header,
+        header: config.headers,
         method: config.method.toUpperCase(),
         files: list.files,
         data: list.data,

@@ -44,5 +44,5 @@ axios.defaults.adapter = function (config) {
         }
     });
 }
-
-export {axios, FormData}
+export default axios
+export { axios, FormData }
