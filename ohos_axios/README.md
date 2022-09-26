@@ -89,15 +89,37 @@ baseURL: 'https://some-domain.com/api/',
 headers: {'Content-Type': 'application/json'},
 
 // `params` 是即将与请求一起发送的 URL 参数
-// 必须是一个无格式对象(plain object)或 URLSearchParams 对象
+// 必须是一个无格式对象(plain object)，其他对象如 URLSearchParams ，必须使用 paramsSerializer 进行序列化
 params: {
    ID: 12345
+}, 
+
+// `paramsSerializer` 是一个负责 `params` 序列化的函数
+paramsSerializer: function(params) {
+   return params
 },
+
 // `data` 是作为请求主体被发送的数据
 // 只适用于这些请求方法 'PUT', 'POST', 和 'PATCH'
+// 在没有设置 `transformRequest` 时，必须是以下类型之一，其他类型使用 transformRequest 转换处理
+// - string, plain object, ArrayBuffer
 data: {
    firstName: 'Fred'
 },
+
+// `transformRequest` 允许在向服务器发送前，修改请求数据
+// 只能用在 'PUT', 'POST' 和 'PATCH' 这几个请求方法
+// 后面数组中的函数必须返回一个字符串，或 ArrayBuffer，或 Stream
+transformRequest: [function (data, headers) {
+   // 对 data 进行任意转换处理
+   return data;
+}],
+
+// `transformResponse` 在传递给 then/catch 前，允许修改响应数据
+transformResponse: [function (data) {
+   // 对 data 进行任意转换处理
+   return data;
+}],
 
 // `timeout` 指定请求超时的毫秒数(0 表示无超时时间)
 // 如果请求超过 `timeout` 的时间，请求将被中断
@@ -323,14 +345,9 @@ const instance = axios.create({
 });
 ```
 
-## 已知bug
-- 上传文件，服务器返回404/500等错误场景，onUploadProgress仍然可以监听到进度，并且进度有时可达到100%。
-- 上传/下载文件，文件上传/下载成功，但有较小的概率进度达不到100%。
-- 设置下载路径（filePath）地址不存在，axios catch不抛出异常信息。
-
-## 8月22日前镜像可能存在的bug
-- 下载文件，url非法，axios catch不抛出异常信息(已修复)。
-- 下载，服务器返回404/500等错误场景，onDownloadProgress仍然可以监听到进度(已修复)。
+## 常见问题解答
+**1. 编译过程提示会出现"Can't resolve normalizeHeaderName..."错误，如果解决?**
+解决方法：删除高版本的axios: **npm uninstall axios**，安装指定的axios版本: **npm install axios@0.27.2 --save**。因为@ohos/axios依赖原生axios，版本为0.27.2。如您在安装过程中axios版本高于0.27.2，可能会出现此问题。
 
 ## 兼容性
 
@@ -350,9 +367,8 @@ const instance = axios.create({
 
 ## 贡献代码
 
-使用过程中发现任何问题都可以提[Issue](https://gitee.com/openharmony-tpc/ohos-axios/issues) 给我们，当然，我们也非常欢迎你给我们提[PR](https://gitee.com/openharmony-tpc/ohos-axios/pulls)。
+使用过程中发现任何问题都可以提[Issue](https://gitee.com/openharmony-sig/axios/issues) 给我们，当然，我们也非常欢迎你给我们提[PR](https://gitee.com/openharmony-sig/axios/pulls) 。
 
 ## 开源协议
 
-本项目基于 [Apache License 2.0](https://gitee.com/openharmony-tpc/ohos-axios/blob/master/LICENSE)，请自由地享受和参与开源。
-
+本项目基于 [Apache License 2.0](https://gitee.com/openharmony-sig/axios/blob/master/LICENSE) ，请自由地享受和参与开源。
