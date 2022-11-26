@@ -1,18 +1,7 @@
 {
   "app": {
     "signingConfigs": [
-      {
-        "name": "default",
-        "material": {
-          "certpath": "C:\\Users\\27852\\.ohos\\config\\openharmony\\auto_ohos_default.cer",
-          "storePassword": "0000001B337B6BD107EE6CF025AFEA29E9A810C8A5DA7EA8B98C614F6FAA1C7640D3AF70C6E7D86F1AFEB4",
-          "keyAlias": "debugKey",
-          "keyPassword": "0000001B1F759B0BA36D84C8D9E118F0EDD33ED819E9C0D1BA327FB30A27E3773453347243074F47EEFA01",
-          "profile": "C:\\Users\\27852\\.ohos\\config\\openharmony\\auto_ohos_default_com.example.axios_openharmony.p7b",
-          "signAlg": "SHA256withECDSA",
-          "storeFile": "C:\\Users\\27852\\.ohos\\config\\openharmony\\auto_ohos_default.p12"
-        }
-      }
+
     ],
     "compileSdkVersion": 9,
     "compatibleSdkVersion": 9,
