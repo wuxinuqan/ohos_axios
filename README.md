@@ -347,18 +347,14 @@ const instance = axios.create({
 });
 ```
 
-## 已知bug
-- 上传文件，服务器返回404/500等错误场景，onUploadProgress仍然可以监听到进度，并且进度有时可达到100%。
-- 上传/下载文件，文件上传/下载成功，但有较小的概率进度达不到100%。
-- 设置下载路径（filePath）地址不存在，axios catch不抛出异常信息。
-
-## 8月22日前镜像可能存在的bug
-- 下载文件，url非法，axios catch不抛出异常信息(已修复)。
-- 下载，服务器返回404/500等错误场景，onDownloadProgress仍然可以监听到进度(已修复)。
+## 常见问题解答
+**1. 编译过程提示会出现"Can't resolve normalizeHeaderName..."错误，如果解决?**
+解决方法：删除高版本的axios: **npm uninstall axios**，安装指定的axios版本: **npm install axios@0.27.2 --save**。因为@ohos/axios依赖原生axios，版本为0.27.2。如您在安装过程中axios版本高于0.27.2，可能会出现此问题。
 
 ## 兼容性
 
-支持 OpenHarmony API version 9 及以上版本
+- [DevEco Studio](https://developer.harmonyos.com/cn/develop/deveco-studio#download?ha_linker=eyJ0cyI6MTY3Njk1MTA3ODA1NywiaWQiOiI1ZjI2NzhjMGM5NTAxMzJhOGE3Yjc2YmQzZTNjNWI5OCJ9) 版本：DevEco Studio 3.1 Beta1及以上版本。
+- OpenHarmony SDK版本：API version 9 及以上版本。
 
 ## 目录结构
 ```javascript
