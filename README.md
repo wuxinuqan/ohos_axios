@@ -353,7 +353,8 @@ const instance = axios.create({
 
 ## 兼容性
 
-支持 OpenHarmony API version 9 及以上版本
+- [DevEco Studio](https://developer.harmonyos.com/cn/develop/deveco-studio#download?ha_linker=eyJ0cyI6MTY3Njk1MTA3ODA1NywiaWQiOiI1ZjI2NzhjMGM5NTAxMzJhOGE3Yjc2YmQzZTNjNWI5OCJ9) 版本：DevEco Studio 3.1 Beta1及以上版本。
+- OpenHarmony SDK版本：API version 9 及以上版本。
 
 ## 目录结构
 ```javascript
