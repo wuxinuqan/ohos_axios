@@ -248,11 +248,11 @@ class AxiosHeaders {
   }
 
   static from(thing) {
-    return thing instanceof this ? thing : new this(thing);
+    return thing instanceof this ? thing : new AxiosHeaders(thing);
   }
 
   static concat(first, ...targets) {
-    const computed = new this(first);
+    const computed = new AxiosHeaders(first);
 
     targets.forEach((target) => computed.set(target));
 

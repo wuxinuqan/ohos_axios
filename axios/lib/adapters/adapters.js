@@ -1,11 +1,13 @@
 import utils from '../utils.js';
-import httpAdapter from './http.js';
-import xhrAdapter from './xhr.js';
+//import httpAdapter from './http.js';
+//import xhrAdapter from './xhr.js';
+import ohosAdapter from './ohos/index.js';
 import AxiosError from "../core/AxiosError.js";
 
 const knownAdapters = {
-  http: httpAdapter,
-  xhr: xhrAdapter
+//  http: httpAdapter,
+//  xhr: xhrAdapter,
+  ohos: ohosAdapter
 }
 
 utils.forEach(knownAdapters, (fn, value) => {

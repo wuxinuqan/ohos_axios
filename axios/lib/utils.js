@@ -1,6 +1,7 @@
 'use strict';
 
 import bind from './helpers/bind.js';
+import FormData from './platform/node/classes/FormData.js'
 
 // utils is a library of generic helper functions non-specific to axios
 
@@ -532,16 +533,28 @@ const hasOwnProperty = (({hasOwnProperty}) => (obj, prop) => hasOwnProperty.call
 const isRegExp = kindOfTest('RegExp');
 
 const reduceDescriptors = (obj, reducer) => {
-  const descriptors = Object.getOwnPropertyDescriptors(obj);
+  const descriptors = getOwnPropertyDescriptors(obj);
   const reducedDescriptors = {};
 
   forEach(descriptors, (descriptor, name) => {
-    if (reducer(descriptor, name, obj) !== false) {
+    if (reducer(descriptor, name) !== false) {
       reducedDescriptors[name] = descriptor;
     }
   });
 
   Object.defineProperties(obj, reducedDescriptors);
+}
+
+/**
+ * Gets the descriptor of all of an object's own properties,The effect is equivalent to Object.getOwnPropertyDescriptors
+ * @param {Object} obj
+ */
+function getOwnPropertyDescriptors(obj) {
+  const result = {};
+  for (let key of Reflect.ownKeys(obj)) {
+    result[key] = Object.getOwnPropertyDescriptor(obj, key);
+  }
+  return result;
 }
 
 /**

@@ -16,6 +16,7 @@ import spread from './helpers/spread.js';
 import isAxiosError from './helpers/isAxiosError.js';
 import AxiosHeaders from "./core/AxiosHeaders.js";
 import HttpStatusCode from './helpers/HttpStatusCode.js';
+import FormData from './env/classes/FormData.js'
 
 /**
  * Create an instance of Axios
@@ -81,6 +82,8 @@ axios.formToJSON = thing => formDataToJSON(utils.isHTMLForm(thing) ? new FormDat
 axios.HttpStatusCode = HttpStatusCode;
 
 axios.default = axios;
+
+axios.FormData = FormData
 
 // this module should only have a default export
 export default axios

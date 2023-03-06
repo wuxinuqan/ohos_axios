@@ -18,7 +18,8 @@ const {
   AxiosHeaders,
   HttpStatusCode,
   formToJSON,
-  mergeConfig
+  mergeConfig,
+  FormData
 } = axios;
 
 export {
@@ -37,5 +38,6 @@ export {
   AxiosHeaders,
   HttpStatusCode,
   formToJSON,
-  mergeConfig
+  mergeConfig,
+  FormData
 }

@@ -339,6 +339,8 @@ export interface AxiosRequestConfig<D = any> {
   transitional?: TransitionalOptions;
   signal?: GenericAbortSignal;
   insecureHTTPParser?: boolean;
+  context?: any;
+  filePath?: string;
   env?: {
     FormData?: new (...args: any[]) => object;
   };
@@ -536,8 +538,17 @@ export interface AxiosStatic extends AxiosInstance {
   formToJSON: typeof formToJSON;
   CanceledError: typeof CanceledError;
   AxiosHeaders: typeof AxiosHeaders;
+  FormData: typeof FormData;
 }
 
+export class FormData {
+  append(name:string, value:any, option?: any): void;
+  get(name:string):any;
+  has(name:string):boolean;
+  delete(name:string):boolean;
+  set(name:string, value:any, option?:any): void;
+  forEach(callback:(value:any, key?:string, option?: any)=>void): void;
+}
 declare const axios: AxiosStatic;
 
 export default axios;

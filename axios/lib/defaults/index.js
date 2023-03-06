@@ -7,6 +7,7 @@ import toFormData from '../helpers/toFormData.js';
 import toURLEncodedForm from '../helpers/toURLEncodedForm.js';
 import platform from '../platform/index.js';
 import formDataToJSON from '../helpers/formDataToJSON.js';
+import FormData from '../platform/node/classes/FormData.js'
 
 const DEFAULT_CONTENT_TYPE = {
   'Content-Type': undefined
@@ -41,7 +42,7 @@ const defaults = {
 
   transitional: transitionalDefaults,
 
-  adapter: ['xhr', 'http'],
+  adapter: ['ohos'],
 
   transformRequest: [function transformRequest(data, headers) {
     const contentType = headers.getContentType() || '';
@@ -58,7 +59,7 @@ const defaults = {
       if (!hasJSONContentType) {
         return data;
       }
-      return hasJSONContentType ? JSON.stringify(formDataToJSON(data)) : data;
+      return JSON.stringify(formDataToJSON(data))
     }
 
     if (utils.isArrayBuffer(data) ||
