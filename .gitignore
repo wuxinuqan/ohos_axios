@@ -6,4 +6,5 @@
 /ohos_axios/node_modules
 /build-profile.json5
 /ohos/ohos_axios/node_modules
-/axios
+/entry/node_modules
+/axios/node_modules
