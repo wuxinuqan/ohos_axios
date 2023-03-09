@@ -3,7 +3,9 @@
 /.idea
 **/build
 /.hvigor
-/ohos_axios/node_modules
 /build-profile.json5
-/ohos/ohos_axios/node_modules
-/axios
+/axios/node_modules
+/axios/test
+/axios/dist
+/axios/examples
+/ohos_axios/node_modules
