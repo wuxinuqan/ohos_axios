@@ -1,0 +1,14 @@
+{
+  "hvigorVersion": "file:../dependencies/hvigor-2.0.0-s.tgz",
+  "dependencies": {
+    "@ohos/coverage": "file:../dependencies/coverage-1.0.5.tgz",
+    "@ohos/hos-sdkmanager-common": "file:../dependencies/hos-sdkmanager-common-2.5.0-s.tgz",
+    "@ohos/hvigor-arkts-base": "file:../dependencies/hvigor-arkts-base-2.0.0-s.tgz",
+    "@ohos/hvigor-arkts-compose": "file:../dependencies/hvigor-arkts-compose-2.0.0-s.tgz",
+    "@ohos/hvigor-ohos-plugin": "file:../dependencies/hvigor-ohos-plugin-2.0.0-s.tgz",
+    "@ohos/resolve": "file:../dependencies/resolve-1.0.0.tgz",
+    "rollup": "file:../dependencies/rollup.tgz",
+    "@ohos/rollup-plugin-resolve": "file:../dependencies/rollup-plugin-resolve-1.0.0.tgz",
+    "@ohos/sdkmanager-common": "file:../dependencies/sdkmanager-common-2.5.0-s.tgz",
+  }
+}

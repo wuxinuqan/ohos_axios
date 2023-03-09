@@ -1,9 +1,14 @@
 /node_modules
+/oh_modules
 /local.properties
 /.idea
 **/build
 /.hvigor
-/ohos_axios/node_modules
 /build-profile.json5
-/ohos/ohos_axios/node_modules
-/axios
+/axios/node_modules
+/axios/oh_modules
+/axios/test
+/axios/dist
+/axios/examples
+/ohos_axios/node_modules
+/dependencies

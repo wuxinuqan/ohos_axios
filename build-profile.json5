@@ -35,6 +35,18 @@
           ]
         }
       ]
+    },
+    {
+      "name": "axios",
+      "srcPath": "./axios",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
     }
   ]
 }
