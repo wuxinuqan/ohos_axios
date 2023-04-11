@@ -1,6 +1,6 @@
 # Changelog
 
-## [v2.0.0] 2023-03
+## [v2.0.0] 2023-04
 ### 新增
 基于[axios](https://github.com/axios/axios) 原库v1.3.4版本进行适配，已适配以下功能：
 - 发送 http 请求 ，自动转换JSON data 数据
@@ -8,6 +8,7 @@
 - request 和 response 拦截器
 - 默认设置功能
 - Promise API
+- 包管理工具切换为OHPM
 
 ### 移除
 - 移除依赖的follow-redirects、form-data、proxy-from-env库

@@ -2,7 +2,7 @@
 
 ## 简介
 
-[Axios](https://github.com/axios/axios) ，是一个基于 promise 的网络请求库，可以运行 node.js 和浏览器中。本库基于[Axios](https://github.com/axios/axios) 原库进行适配，使其可以运行在 OpenHarmony，并沿用其现有用法和特性。
+[Axios](https://github.com/axios/axios) ，是一个基于 promise 的网络请求库，可以运行 node.js 和浏览器中。本库基于[Axios](https://github.com/axios/axios) 原库v1.3.4版本进行适配，使其可以运行在 OpenHarmony，并沿用其现有用法和特性。
 
 - http 请求
 - Promise API
@@ -15,14 +15,14 @@
 ## 下载安装
 
 ```javascript
-npm install @ohos/axios --save
+ohpm install @ohos/axios
 ```
 
-OpenHarmony npm 环境配置等更多内容，请参考[如何安装 OpenHarmony npm 包](https://gitee.com/openharmony-tpc/docs/blob/master/OpenHarmony_npm_usage.md)
+OpenHarmony ohpm 环境配置等更多内容，请参考[如何安装 OpenHarmony ohpm 包](https://gitee.com/openharmony-tpc/docs/blob/master/OpenHarmony_har_usage.md)
 
 ## 使用说明
 ```javascript
-import { axios } from '@ohos/axios'
+import axios from '@ohos/axios'
 ```
 
 ## 需要权限
@@ -49,9 +49,9 @@ axios({
 ##### axios(url[, config])
 ```javascript
 axios('http://www.xxx.com/info').then(res => {
-   console.info('result:' + JSON.stringify(res.data));
+  console.info('result:' + JSON.stringify(res.data));
 }).catch(error => {
-   console.error(error);
+  console.error(error);
 })
 ```
 
@@ -93,11 +93,11 @@ headers: {'Content-Type': 'application/json'},
 // `params` 是即将与请求一起发送的 URL 参数
 // 必须是一个无格式对象(plain object)，其他对象如 URLSearchParams ，必须使用 paramsSerializer 进行序列化
 params: {
-   ID: 12345
+  ID: 12345
 },
 // `paramsSerializer` 是一个负责 `params` 序列化的函数
 paramsSerializer: function(params) {
-   return params
+  return params
 },
 
 // `data` 是作为请求主体被发送的数据
@@ -106,21 +106,21 @@ paramsSerializer: function(params) {
 // - string, plain object, ArrayBuffer
 
 data: {
-   firstName: 'Fred'
+  firstName: 'Fred'
 },
 
 // `transformRequest` 允许在向服务器发送前，修改请求数据
 // 只能用在 'PUT', 'POST' 和 'PATCH' 这几个请求方法
 // 后面数组中的函数必须返回一个字符串，或 ArrayBuffer，或 Stream
 transformRequest: [function (data, headers) {
-   // 对 data 进行任意转换处理
-   return data;
+  // 对 data 进行任意转换处理
+  return data;
 }],
 
 // `transformResponse` 在传递给 then/catch 前，允许修改响应数据
 transformResponse: [function (data) {
-   // 对 data 进行任意转换处理
-   return data;
+  // 对 data 进行任意转换处理
+  return data;
 }],
 
 // `timeout` 指定请求超时的毫秒数(0 表示无超时时间)
@@ -129,12 +129,12 @@ timeout: 1000,
 
 // `onUploadProgress` 允许为上传处理进度事件
 onUploadProgress: function (progressEvent) {
-   // 对原生进度事件的处理
+  // 对原生进度事件的处理
 },
 
 // `onDownloadProgress` 允许为下载处理进度事件
 onDownloadProgress: function (progressEvent) {
-   // 对原生进度事件的处理
+  // 对原生进度事件的处理
 },
 
 
@@ -174,9 +174,9 @@ axios({
   method: "get",
   url: 'http://www.xxx.com/info'
 }).then(res => {
-   console.info('result:' + JSON.stringify(res.data));
+  console.info('result:' + JSON.stringify(res.data));
 }).catch(error => {
-   console.error(error);
+  console.error(error);
 })
 
 // 方式2，通过别名来创建请求
@@ -194,13 +194,13 @@ axios.get("http://www.xxx.com/info", { params: { key: "value" } })
 
 ```javascript
 axios({
-   url: 'http://www.xxx.com/post',
-   method: 'post',
-   data: {titleId: 2, typeId: 1},
+  url: 'http://www.xxx.com/post',
+  method: 'post',
+  data: {titleId: 2, typeId: 1},
 }).then(res=>{
-   console.info('result: ' + JSON.stringify(res.data));
+  console.info('result: ' + JSON.stringify(res.data));
 }).catch((error)=>{
-   console.info('error: ' +　JSON.stringify(error));
+  console.info('error: ' +　JSON.stringify(error));
 })
 
 ```
@@ -213,65 +213,67 @@ axios({
 #### 当上传的内容为ArrayBuffer时，必须指定文件名，用法如下
 
 ```javascript
-import { axios, FormData } from '@ohos/axios'
+import axios from '@ohos/axios'
+import { FormData } from '@ohos/axios'
 import fileio from '@ohos.fileio';
 
 // ArrayBuffer
-  var formData = new FormData()
-  let cacheDir = (getContext(this) as any).cacheDir
-  try {
-    // 写入
-    let path = cacheDir + '/hello.txt';
-    let fd = fileio.openSync(path, 0o100 | 0o2, 0o666);
-    fileio.writeSync(fd, "hello, world");
-    fileio.fsyncSync(fd);
-    fileio.closeSync(fd);
+var formData = new FormData()
+let cacheDir = (getContext(this) as any).cacheDir
+try {
+  // 写入
+  let path = cacheDir + '/hello.txt';
+  let fd = fileio.openSync(path, 0o100 | 0o2, 0o666);
+  fileio.writeSync(fd, "hello, world");
+  fileio.fsyncSync(fd);
+  fileio.closeSync(fd);
 
-    // 读取
-    let fd2 = fileio.openSync(path, 0o2);
-    let stat = fileio.lstatSync(path);
-    let buf2 = new ArrayBuffer(stat.size);
-    fileio.readSync(fd2, buf2);
-    fileio.fsyncSync(fd2);
-    fileio.closeSync(fd2);
+  // 读取
+  let fd2 = fileio.openSync(path, 0o2);
+  let stat = fileio.lstatSync(path);
+  let buf2 = new ArrayBuffer(stat.size);
+  fileio.readSync(fd2, buf2);
+  fileio.fsyncSync(fd2);
+  fileio.closeSync(fd2);
 
-    formData.append('file', buf2, 'hello.txt');
-  }catch(err){
-    console.info('err:' + JSON.stringify(err));
-  }
-  // 发送请求
-   axios.post('http://www.xxx.com/upload', formData, {
-       headers: { 'Content-Type': 'multipart/form-data' },
-       context: getContext(this),
-       onUploadProgress:(uploadedSize: number, total:number):void=> {
-          console.info(Math.ceil(uploadedSize/total * 100) + '%');
-       },
-   }).then((res) => {
-       console.info("result" + JSON.stringify(res.data));
-   }).catch(error => {
-       console.error("error:" + JSON.stringify(error));
-   })
+  formData.append('file', buf2, 'hello.txt');
+}catch(err){
+  console.info('err:' + JSON.stringify(err));
+}
+// 发送请求
+axios.post('http://www.xxx.com/upload', formData, {
+  headers: { 'Content-Type': 'multipart/form-data' },
+  context: getContext(this),
+  onUploadProgress:(uploadedSize: number, total:number):void=> {
+  console.info(Math.ceil(uploadedSize/total * 100) + '%');
+},
+}).then((res) => {
+  console.info("result" + JSON.stringify(res.data));
+}).catch(error => {
+  console.error("error:" + JSON.stringify(error));
+})
 ```
 
 #### 当上传的uri时，用法如下
 
 ```javascript
-import { axios, FormData } from '@ohos/axios'
+import axios from '@ohos/axios'
+import { FormData } from '@ohos/axios'
 
 var formData = new FormData()
 formData.append('file', 'internal://cache/blue.jpg')
 
 // 发送请求
 axios.post('http://www.xxx.com/upload', formData, {
-   headers: { 'Content-Type': 'multipart/form-data' },
-   context: getContext(this),
-   onUploadProgress:(uploadedSize: number, total:number):void=> {
-      console.info(Math.ceil(uploadedSize/total * 100) + '%');
-   },
+  headers: { 'Content-Type': 'multipart/form-data' },
+  context: getContext(this),
+  onUploadProgress:(uploadedSize: number, total:number):void=> {
+  console.info(Math.ceil(uploadedSize/total * 100) + '%');
+},
 }).then((res) => {
-   console.info("result" + JSON.stringify(res.data));
+  console.info("result" + JSON.stringify(res.data));
 }).catch(error => {
-   console.error("error:" + JSON.stringify(error));
+  console.error("error:" + JSON.stringify(error));
 })
 ```
 
@@ -288,21 +290,21 @@ filePath:'workspace/'：默认路径下创建workspace路径，并将文件存�
 let filePath = (getContext(this) as any).cacheDir + '/blue.jpg'
 // 下载。如果文件已存在，则先删除文件。
 try {
-   fileio.accessSync(filePath);
-   fileio.unlinkSync(filePath);
+  fileio.accessSync(filePath);
+  fileio.unlinkSync(filePath);
 } catch(err) {}
 
 axios({
-   url: 'http://www.xxx.com/blue.jpg',
-   method: 'get',
-   context: getContext(this),
-   filePath: filePath ,
-   onDownloadProgress:  (receivedSize: number, total:number):void=> {
-       console.info(Math.ceil( receivedSize/total * 100 ) + '%');
-   },
-   }).then((res)=>{
-      console.info("result: " + JSON.stringify(res.data));
-   }).catch((error)=>{=
+  url: 'http://www.xxx.com/blue.jpg',
+  method: 'get',
+  context: getContext(this),
+  filePath: filePath ,
+  onDownloadProgress:  (receivedSize: number, total:number):void=> {
+  console.info(Math.ceil( receivedSize/total * 100 ) + '%');
+},
+}).then((res)=>{
+  console.info("result: " + JSON.stringify(res.data));
+}).catch((error)=>{=
       console.error(t"error:" + JSON.stringify(error));
    })
 ```
@@ -312,21 +314,21 @@ axios({
 ```javascript
 // 添加请求拦截器
 axios.interceptors.request.use(config => {
-   // 对请求数据做点什么
-   return config;
+  // 对请求数据做点什么
+  return config;
 }, error => {
-   // 对请求错误做些什么
-    return Promise.reject(error);
+  // 对请求错误做些什么
+  return Promise.reject(error);
 });
 
 
 // 添加响应拦截器
 axios.interceptors.response.use(function (response) {
-   // 对响应数据做点什么
-   return response;
+  // 对响应数据做点什么
+  return response;
 }, function (error) {
-   // 对响应错误做点什么
-   return Promise.reject(error);
+  // 对响应错误做点什么
+  return Promise.reject(error);
 });
 
 ```
@@ -347,25 +349,32 @@ const instance = axios.create({
 });
 ```
 
-## 常见问题解答
-**1. 编译过程提示会出现"Can't resolve normalizeHeaderName..."错误，如果解决?**
-解决方法：删除高版本的axios: **npm uninstall axios**，安装指定的axios版本: **npm install axios@0.27.2 --save**。因为@ohos/axios依赖原生axios，版本为0.27.2。如您在安装过程中axios版本高于0.27.2，可能会出现此问题。
+## 约束与限制
 
-## 兼容性
+在下述版本验证通过：
+DevEco Studio: 3.1 Beta2(3.1.0.400), SDK: API9 Release(3.2.11.9)
 
-- [DevEco Studio](https://developer.harmonyos.com/cn/develop/deveco-studio#download?ha_linker=eyJ0cyI6MTY3Njk1MTA3ODA1NywiaWQiOiI1ZjI2NzhjMGM5NTAxMzJhOGE3Yjc2YmQzZTNjNWI5OCJ9) 版本：DevEco Studio 3.1 Beta1及以上版本。
-- OpenHarmony SDK版本：API version 9 及以上版本。
 
 ## 目录结构
 ```javascript
-|---- ohos_axios
+|---- axios
+|     |---- AppScrope  # 示例代码文件夹
 |     |---- entry  # 示例代码文件夹
 |     |---- screenshots #截图
-|     |---- ohos_axios  # ohos_axios 库文件夹
-|           |---- src  # ohos_axios 网络请求核心代码
-|           |---- index.d.ts  # ohos_axios 接口类型定义
-|           |---- index.js    # ohos_axios 适配axios源码
-|     |---- README.MD  # 安装使用方法
+|     |---- axios  # axios库文件夹
+|           |---- build  # axios模块打包后的文件
+|           |---- src  # 模块代码
+|                |---- ets/components   # 模块代码
+|                     |---- lib         # axios 网络请求核心代码
+|                     |---- sandbox     # axios 网络请求sample代码
+|                     |---- templates   # axios 网络请求核心代码
+|                     |---- index.d.ts  # axios 接口类型定义
+|            |---- index.js        # 入口文件
+|            |---- index.d.ts      # 声明文件
+|            |---- *.json5      # 配置文件
+|     |---- README.md  # 安装使用方法
+|     |---- README.OpenSource  # 开源说明
+|     |---- CHANGELOG.md  # 更新日志
 ```
 
 ## 贡献代码
@@ -374,4 +383,4 @@ const instance = axios.create({
 
 ## 开源协议
 
-本项目基于 [Apache License 2.0](https://gitee.com/openharmony-sig/axios/blob/master/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [MIT](https://gitee.com/openharmony-sig/axios/blob/master/LICENSE) ，请自由地享受和参与开源。
