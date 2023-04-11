@@ -155,14 +155,6 @@
                     type="filename"/>
                 <filteritem
                     desc="原库代码"
-                    name="axios/lib/platform/browser/*"
-                    type="filename"/>
-                <filteritem
-                    desc="原库代码"
-                    name="axios/lib/platform/node/*"
-                    type="filename"/>
-                <filteritem
-                    desc="原库代码"
                     name="axios/lib/platform/index.js"
                     type="filename"/>
                 <filteritem
