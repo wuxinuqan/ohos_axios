@@ -140,7 +140,7 @@ onDownloadProgress: function (progressEvent) {
 
 ```
 #### 错误码
-- 网络请求异常时，catch方法接收到异常，异常错误码 [请点击查看](https://curl.se/libcurl/c/libcurl-errors.html)
+- 网络请求异常时，catch方法接收到异常，异常错误码 [请点击查看](https://docs.openharmony.cn/pages/v3.2/zh-cn/application-dev/reference/errorcodes/errorcode-net-http.md/)
 - 错误常量
 
 | 名称 | 参数类型 | 可读 | 可写 | 说明 |
