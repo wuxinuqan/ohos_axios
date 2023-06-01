@@ -20,15 +20,111 @@ ohpm install @ohos/axios
 
 OpenHarmony ohpm 环境配置等更多内容，请参考[如何安装 OpenHarmony ohpm 包](https://gitee.com/openharmony-tpc/docs/blob/master/OpenHarmony_har_usage.md)
 
-## 使用说明
-```javascript
-import axios from '@ohos/axios'
-```
-
 ## 需要权限
 ```
 ohos.permission.INTERNET
 ```
+
+## 接口和属性列表
+接口列表
+
+| **接口**                            | 参数                                     | 功能         |
+|-----------------------------------|----------------------------------------|------------|
+| axios(config)                     | [config](#请求配置)：请求配置                   | 发送请求       |
+| axios.create(config)              | [config](#请求配置)：请求配置                   | 创建实例       |
+| axios.request(config)             | [config](#请求配置)：请求配置                   | 发送请求       |
+| axios.get(url[, config])          | url：请求地址<br/>[config](#请求配置)：请求配置      | 发送get请求    |
+| axios.delete(url[, config])       | url：请求地址<br/>[config](#请求配置)：请求配置      | 发送delete请求 |
+| axios.post(url[, data[, config]]) | url：请求地址<br/>data：发送请求体数据<br/>[config](#请求配置)：请求配置 | 发送post请求   |
+| axios.put(url[, data[, config]])  | url：请求地址<br/>data：发送请求体数据<br/>[config](#请求配置)：请求配置      | 发送put请求    |
+
+属性列表
+
+| **属性**                           | 描述                                                                        |
+|----------------------------------|---------------------------------------------------------------------------|
+| axios.defaults['xxx']            | 默认设置 。值为请求配置 [config](#请求配置) 中的配置项 <br/>例如 axios.defaults.headers 获取头部信息 |
+| axios.interceptors              | 拦截器。参考 [拦截器](#拦截器)  的使用                                                  |
+
+## 使用示例
+发起一个 GET 请求
+
+```javascript
+import axios from '@ohos/axios'
+
+// 向给定ID的用户发起请求
+axios.get('/user?ID=12345')
+  .then((response)=> {
+    // 处理成功情况
+    console.info(JSON.stringify(response));
+  })
+  .catch(function (error) {
+    // 处理错误情况
+    console.info(JSON.stringify(error));
+  })
+  .then(function () {
+    // 总是会执行
+  });
+
+// 上述请求也可以按以下方式完成（可选）
+axios.get('/user', {
+  params: {
+    ID: 12345
+  }
+})
+  .then(function (response) {
+    console.info(JSON.stringify(response));
+  })
+  .catch(function (error) {
+    console.info(JSON.stringify(error));
+  })
+  .then(function () {
+    // 总是会执行
+  });
+
+// 支持async/await用法
+async function getUser() {
+  try {
+    const response = await axios.get('/user?ID=12345');
+    console.log(JSON.stringify(error));
+  } catch (error) {
+    console.error(JSON.stringify(error));
+  }
+}
+```
+
+发送一个 POST 请求
+```javascript
+axios.post('/user', {
+    firstName: 'Fred',
+    lastName: 'Flintstone'
+  })
+  .then(function (response) {
+    console.info(JSON.stringify(response));
+  })
+  .catch(function (error) {
+    console.info(JSON.stringify(error));
+  });
+```
+
+发起多个并发请求
+
+```javascript
+function getUserAccount() {
+  return axios.get('/user/12345');
+}
+
+function getUserPermissions() {
+  return axios.get('/user/12345/permissions');
+}
+
+Promise.all([getUserAccount(), getUserPermissions()])
+  .then(function (results) {
+    const acct = results[0];
+    const perm = results[1];
+  });
+```
+
+## 使用说明
 
 ### axios API
 
@@ -36,9 +132,10 @@ ohos.permission.INTERNET
 
 ##### axios(config)
 ```javascript
+// 发送一个get请求
 axios({
   method: "get",
-  url: 'http://www.xxx.com/info'
+  url: 'https://www.xxx.com/info'
 }).then(res => {
    console.info('result:' + JSON.stringify(res.data));
 }).catch(error => {
@@ -48,15 +145,18 @@ axios({
 
 ##### axios(url[, config])
 ```javascript
-axios('http://www.xxx.com/info').then(res => {
-  console.info('result:' + JSON.stringify(res.data));
-}).catch(error => {
-  console.error(error);
-})
+// 发送一个get请求（默认请求方式）
+axios.get("https://www.xxx.com/info", { params: { key: "value" } })
+  .then(function (response) {
+    console.info("result:" + JSON.stringify(response.data));
+  })
+  .catch(function (error) {
+    console.error(error);
+  });
 ```
 
 #### 请求方法的 别名方式 来创建请求
-为方便起见，为所有支持的请求方法提供了别名
+为方便起见，为所有支持的请求方法提供了别名。
 
 - axios.request(config)
 - axios.get(url[, config])
@@ -64,9 +164,12 @@ axios('http://www.xxx.com/info').then(res => {
 - axios.post(url[, data[, config]])
 - axios.put(url[, data[, config]])
 
-代码示例：
+> 注意:
+在使用别名方法时， url、method、data 这些属性都不必在配置中指定。
+
 ```javascript
-axios.get("http://www.xxx.com/info", { params: { key: "value" } })
+// 发送get请求
+axios.get("https://www.xxx.com/info", { params: { key: "value" } })
   .then(function (response) {
     console.info("result:" + JSON.stringify(response.data));
   })
@@ -74,143 +177,237 @@ axios.get("http://www.xxx.com/info", { params: { key: "value" } })
     console.error(error);
   });
 ```
-#### 请求配置
+
+### axios 实例
+
+#### 创建一个实例
+您可以使用自定义配置新建一个实例。<br/>
+axios.create([config])
+```javascript
+const instance = axios.create({
+  baseURL: 'https://www.xxx.com/info',
+  timeout: 1000,
+  headers: {'X-Custom-Header': 'foobar'}
+});
+```
+
+#### 实例方法
+- axios#request(config)
+- axios#get(url[, config])
+- axios#delete(url[, config])
+- axios#post(url[, data[, config]])
+- axios#put(url[, data[, config]])
+
+### 请求配置<span id=config></span>
 这些是创建请求时可以用的配置选项。只有 url 是必需的。如果没有指定 method，请求将默认使用 get 方法。
-```javascript
-// `url` 是用于请求的服务器 URL
-url: '/user',
 
-// `method` 是创建请求时使用的方法 支持post/get/put/delete方法，不区分大小写，默认为get方法
-method: 'get', // default
+  ```javascript
+{
+    // `url` 是用于请求的服务器 URL
+    url: '/user',
+    
+    // `method` 是创建请求时使用的方法 支持post/get/put/delete方法，不区分大小写，默认为get方法
+    method: 'get', // default
+    
+    // `baseURL` 将自动加在 `url` 前面，除非 `url` 是一个绝对 URL。
+    // 它可以通过设置一个 `baseURL` 便于为 axios 实例的方法传递相对 URL
+    baseURL: 'https://www.xxx.com/info',
+    
+    // `transformRequest` 允许在向服务器发送前，修改请求数据
+    // 它只能用于 'PUT', 'POST' 和 'PATCH' 这几个请求方法
+    // 数组中最后一个函数必须返回一个字符串， 一个Buffer实例，ArrayBuffer，FormData，或 Stream
+    // 你可以修改请求头。
+    transformRequest: [function (data, headers) {
+      // 对发送的 data 进行任意转换处理
+      return data;
+    }],
 
-// `baseURL` 将自动加在 `url` 前面，除非 `url` 是一个绝对 URL。
-// 它可以通过设置一个 `baseURL` 便于为 axios 实例的方法传递相对 URL
-baseURL: 'https://some-domain.com/api/',
-// `headers` 是即将被发送的自定义请求头
+    // `transformResponse` 在传递给 then/catch 前，允许修改响应数据
+    transformResponse: [function (data) {
+      // 对接收的 data 进行任意转换处理
+      return data;
+    }],
 
-headers: {'Content-Type': 'application/json'},
+    // `headers` 是即将被发送的自定义请求头
+    headers: {'Content-Type': 'application/json'},
+    
+    // `params` 是即将与请求一起发送的 URL 参数
+    // 必须是一个无格式对象(plain object)，其他对象如 URLSearchParams ，必须使用 paramsSerializer 进行序列化
+    params: {
+      ID: 12345
+    },
 
-// `params` 是即将与请求一起发送的 URL 参数
-// 必须是一个无格式对象(plain object)，其他对象如 URLSearchParams ，必须使用 paramsSerializer 进行序列化
-params: {
-  ID: 12345
-},
-// `paramsSerializer` 是一个负责 `params` 序列化的函数
-paramsSerializer: function(params) {
-  return params
-},
+    // `paramsSerializer` 是一个负责 `params` 序列化的函数
+    paramsSerializer: function(params) {
+      return params
+    },
+    
+    // `data` 是作为请求主体被发送的数据
+    // 只适用于这些请求方法 'PUT', 'POST', 和 'PATCH'
+    // 在没有设置 `transformRequest` 时，必须是以下类型之一，其他类型使用 transformRequest 转换处理
+    // - string, plain object, ArrayBuffer
+    data: {
+      firstName: 'Fred'
+    },
 
-// `data` 是作为请求主体被发送的数据
-// 只适用于这些请求方法 'PUT', 'POST', 和 'PATCH'
-// 在没有设置 `transformRequest` 时，必须是以下类型之一，其他类型使用 transformRequest 转换处理
-// - string, plain object, ArrayBuffer
+    // 发送请求体数据的可选语法
+    // 请求方式 post
+    // 只有 value 会被发送，key 则不会
+    data: 'Country=Brasil&City=Belo Horizonte',
 
-data: {
-  firstName: 'Fred'
-},
+    // `timeout` 指定请求超时的毫秒数(0 表示无超时时间)
+    // 如果请求超过 `timeout` 的时间，请求将被中断
+    timeout: 1000,
 
-// `transformRequest` 允许在向服务器发送前，修改请求数据
-// 只能用在 'PUT', 'POST' 和 'PATCH' 这几个请求方法
-// 后面数组中的函数必须返回一个字符串，或 ArrayBuffer，或 Stream
-transformRequest: [function (data, headers) {
-  // 对 data 进行任意转换处理
-  return data;
-}],
+    // `adapter` 允许自定义处理请求，这使测试更加容易。
+    // 返回一个 promise 并提供一个有效的响应 （参见 lib/adapters/README.md）。
+    adapter: function (config) {
+      /* ... */
+    },
+    
+    // `onUploadProgress` 允许为上传处理进度事件
+    onUploadProgress: function (progressEvent) {
+      // 对原生进度事件的处理
+    },
+    
+    // `onDownloadProgress` 允许为下载处理进度事件
+    onDownloadProgress: function (progressEvent) {
+      // 对原生进度事件的处理
+    },
 
-// `transformResponse` 在传递给 then/catch 前，允许修改响应数据
-transformResponse: [function (data) {
-  // 对 data 进行任意转换处理
-  return data;
-}],
+    // 基于应用程序的上下文，只适用于上传/下载请求
+    context: context,
 
-// `timeout` 指定请求超时的毫秒数(0 表示无超时时间)
-// 如果请求超过 `timeout` 的时间，请求将被中断
-timeout: 1000,
-
-// `onUploadProgress` 允许为上传处理进度事件
-onUploadProgress: function (progressEvent) {
-  // 对原生进度事件的处理
-},
-
-// `onDownloadProgress` 允许为下载处理进度事件
-onDownloadProgress: function (progressEvent) {
-  // 对原生进度事件的处理
-},
+    // 下载路径。此参数，只适用于下载请求，
+    // Stage模型下使用AbilityContext 类获取文件路径，比如：'${globalThis.abilityContext.tempDir}/test.txt’并将文件存储在此路径下
+    filePath: context,
+}
 
 
 ```
-#### 错误码
-- 网络请求异常时，catch方法接收到异常，异常错误码 [请点击查看](https://docs.openharmony.cn/pages/v3.2/zh-cn/application-dev/reference/errorcodes/errorcode-net-http.md/)
-- 错误常量
 
-| 名称 | 参数类型 | 可读 | 可写 | 说明 |
-| -------- | -------- | -------- | -------- | -------- |
-| NETWORK_MOBILE | number | 是 | 否 | 使用蜂窝网络时允许下载的位标志。 |
-| NETWORK_WIFI | number | 是 | 否 | 使用WLAN时允许下载的位标志。 |
-| ERROR_CANNOT_RESUME<sup>7+</sup> | number | 是 | 否 | 某些临时错误导致的恢复下载失败。 |
-| ERROR_DEVICE_NOT_FOUND<sup>7+</sup> | number | 是 | 否 | 找不到SD卡等存储设备。 |
-| ERROR_FILE_ALREADY_EXISTS<sup>7+</sup> | number | 是 | 否 | 要下载的文件已存在，下载会话不能覆盖现有文件。 |
-| ERROR_FILE_ERROR<sup>7+</sup> | number | 是 | 否 | 文件操作失败。 |
-| ERROR_HTTP_DATA_ERROR<sup>7+</sup> | number | 是 | 否 | HTTP传输失败。 |
-| ERROR_INSUFFICIENT_SPACE<sup>7+</sup> | number | 是 | 否 | 存储空间不足。 |
-| ERROR_TOO_MANY_REDIRECTS<sup>7+</sup> | number | 是 | 否 | 网络重定向过多导致的错误。 |
-| ERROR_UNHANDLED_HTTP_CODE<sup>7+</sup> | number | 是 | 否 | 无法识别的HTTP代码。 |
-| ERROR_UNKNOWN<sup>7+</sup> | number | 是 | 否 | 未知错误。 |
-| PAUSED_QUEUED_FOR_WIFI<sup>7+</sup> | number | 是 | 否 | 下载被暂停并等待WLAN连接，因为文件大小超过了使用蜂窝网络的会话允许的最大值。 |
-| PAUSED_UNKNOWN<sup>7+</sup> | number | 是 | 否 | 未知原因导致暂停下载。 |
-| PAUSED_WAITING_FOR_NETWORK<sup>7+</sup> | number | 是 | 否 | 由于网络问题（例如网络断开）而暂停下载。 |
-| PAUSED_WAITING_TO_RETRY<sup>7+</sup> | number | 是 | 否 | 发生网络错误，将重试下载会话。 |
-| SESSION_FAILED<sup>7+</sup> | number | 是 | 否 | 下载会话已失败，将不会重试。 |
-| SESSION_PAUSED<sup>7+</sup> | number | 是 | 否 | 下载会话已暂停。 |
-| SESSION_PENDING<sup>7+</sup> | number | 是 | 否 | 正在调度下载会话。 |
-| SESSION_RUNNING<sup>7+</sup> | number | 是 | 否 | 下载会话正在进行中。 |
-| SESSION_SUCCESSFUL<sup>7+</sup> | number | 是 | 否 | 下载会话已完成。 |
-
-### GET 请求方法示例
+### 响应结构
+一个请求的响应包含以下信息。
 
 ```javascript
-// 方式1，通过向 axios 传递相关配置来创建请求
-axios({
-  method: "get",
-  url: 'http://www.xxx.com/info'
-}).then(res => {
-  console.info('result:' + JSON.stringify(res.data));
-}).catch(error => {
-  console.error(error);
-})
+{
+  // `data` 由服务器提供的响应
+  data: {},
 
-// 方式2，通过别名来创建请求
-axios.get("http://www.xxx.com/info", { params: { key: "value" } })
+  // `status` 来自服务器响应的 HTTP 状态码
+  status: 200,
+
+  // `statusText` 来自服务器响应的 HTTP 状态信息
+  statusText: 'OK',
+
+  // `headers` 是服务器响应头
+  // 所有的 header 名称都是小写，而且可以使用方括号语法访问
+  // 例如: `response.headers['content-type']`
+  headers: {},
+
+  // `config` 是 `axios` 请求的配置信息
+  config: {},
+
+  // `request` 是生成此响应的请求
+  request: {}
+}
+```
+
+当使用 then 时，您将接收如下响应:
+
+```javascript
+axios.get('/user/12345')
   .then(function (response) {
-    console.info("result:" + JSON.stringify(response.data));
-  })
-  .catch(function (error) {
-    console.error(error);
+    console.log(response.data);
+    console.log(response.status);
+    console.log(response.statusText);
+    console.log(response.headers);
+    console.log(response.config);
   });
 
 ```
 
-### POST 请求方法示例
+### 默认配置
+您可以指定默认配置，它将作用于每个请求。
+
+#### 全局 axios 默认值
+```javascript
+axios.defaults.baseURL = 'https://www.xxx.com';
+axios.defaults.headers.common['Authorization'] = AUTH_TOKEN;
+axios.defaults.headers.post['Content-Type'] = 'application/x-www-form-urlencoded';
+```
+
+#### 自定义实例默认值
+```javascript
+// 创建实例时配置默认值
+const instance = axios.create({
+  baseURL: 'https://www.xxx.com'
+});
+
+// 创建实例后修改默认值
+instance.defaults.headers.common['Authorization'] = AUTH_TOKEN;
+```
+配置的优先级
+配置将会按优先级进行合并。它的顺序是：在lib/defaults.js中找到的库默认值，然后是实例的 defaults 属性，最后是请求的 config 参数。后面的优先级要高于前面的。下面有一个例子。
 
 ```javascript
-axios({
-  url: 'http://www.xxx.com/post',
-  method: 'post',
-  data: {titleId: 2, typeId: 1},
-}).then(res=>{
-  console.info('result: ' + JSON.stringify(res.data));
-}).catch((error)=>{
-  console.info('error: ' +　JSON.stringify(error));
-})
+// 使用库提供的默认配置创建实例
+// 此时超时配置的默认值是 `0`
+const instance = axios.create();
+
+// 重写库的超时默认值
+// 现在，所有使用此实例的请求都将等待2.5秒，然后才会超时
+instance.defaults.timeout = 2500;
+
+// 重写此请求的超时时间，因为该请求需要很长时间
+instance.get('/longRequest', {
+  timeout: 5000
+});
+```
+
+### 拦截器<span id=interceptors><span>
+在请求或响应被 then 或 catch 处理前拦截它们。
+
+```javascript
+// 添加请求拦截器
+axios.interceptors.request.use(config => {
+  // 对请求数据做点什么
+  return config;
+}, error => {
+  // 对请求错误做些什么
+  return Promise.reject(error);
+});
+
+
+// 添加响应拦截器
+axios.interceptors.response.use(function (response) {
+  // 对响应数据做点什么
+  return response;
+}, function (error) {
+  // 对响应错误做点什么
+  return Promise.reject(error);
+});
 
 ```
 
-### 上传文件示例
+移除拦截器
+```javascript
+const myInterceptor = axios.interceptors.request.use(function () {/*...*/});
+axios.interceptors.request.eject(myInterceptor);
+```
+可以给自定义的 axios 实例添加拦截器
+```javascript
+const instance = axios.create();
+instance.interceptors.request.use(function () {/*...*/});
+```
+
+### 上传下载文件
+#### 上传文件示例
 - 上传文件需要单独导入FormData模块
 - 当前版本只支持 Stage 模型
 - 上传类型支持uri和ArrayBuffer，uri支持“dataability”和“internal”两种协议类型，但“internal”仅支持临时目录， 示例： dataability:///com.domainname.dataability.persondata/person/10/file.txt ;internal://cache/path/to/file.txt
 
-#### 当上传的内容为ArrayBuffer时，必须指定文件名，用法如下
+##### 当上传的内容为ArrayBuffer时，必须指定文件名，用法如下
 
 ```javascript
 import axios from '@ohos/axios'
@@ -241,7 +438,7 @@ try {
   console.info('err:' + JSON.stringify(err));
 }
 // 发送请求
-axios.post('http://www.xxx.com/upload', formData, {
+axios.post('https://www.xxx.com/upload', formData, {
   headers: { 'Content-Type': 'multipart/form-data' },
   context: getContext(this),
   onUploadProgress:(uploadedSize: number, total:number):void=> {
@@ -254,7 +451,7 @@ axios.post('http://www.xxx.com/upload', formData, {
 })
 ```
 
-#### 当上传的uri时，用法如下
+##### 当上传的uri时，用法如下
 
 ```javascript
 import axios from '@ohos/axios'
@@ -264,7 +461,7 @@ var formData = new FormData()
 formData.append('file', 'internal://cache/blue.jpg')
 
 // 发送请求
-axios.post('http://www.xxx.com/upload', formData, {
+axios.post('https://www.xxx.com/upload', formData, {
   headers: { 'Content-Type': 'multipart/form-data' },
   context: getContext(this),
   onUploadProgress:(uploadedSize: number, total:number):void=> {
@@ -277,11 +474,12 @@ axios.post('http://www.xxx.com/upload', formData, {
 })
 ```
 
-### 下载文件示例
-设置下载路径filePath（默认在'internal://cache/'路径下）。
-filePath:'workspace/test.txt'：默认路径下创建workspace路径，并将文件存储在workspace路径下。
-filePath:'test.txt'：将文件存储在默认路径下。
-filePath:'workspace/'：默认路径下创建workspace路径，并将文件存储在workspace路径下。
+#### 下载文件示例
+设置下载路径filePath（默认在'internal://cache/'路径下）。<br/>
+> 关于filePath<br/>
+filePath:'workspace/test.txt'：默认路径下创建workspace路径，并将文件存储在workspace路径下。<br/>
+filePath:'test.txt'：将文件存储在默认路径下。<br/>
+filePath:'workspace/'：默认路径下创建workspace路径，并将文件存储在workspace路径下。<br/>
 
 - 当前版本只支持 Stage 模型
   下载文件时，如果filePath已存在该文件则下载失败，下载之前需要先删除文件。
@@ -295,7 +493,7 @@ try {
 } catch(err) {}
 
 axios({
-  url: 'http://www.xxx.com/blue.jpg',
+  url: 'https://www.xxx.com/blue.jpg',
   method: 'get',
   context: getContext(this),
   filePath: filePath ,
@@ -309,51 +507,49 @@ axios({
    })
 ```
 
-### 拦截器示例
+### 错误处理
 
+####  错误处理示例代码
 ```javascript
-// 添加请求拦截器
-axios.interceptors.request.use(config => {
-  // 对请求数据做点什么
-  return config;
-}, error => {
-  // 对请求错误做些什么
-  return Promise.reject(error);
-});
-
-
-// 添加响应拦截器
-axios.interceptors.response.use(function (response) {
-  // 对响应数据做点什么
-  return response;
-}, function (error) {
-  // 对响应错误做点什么
-  return Promise.reject(error);
-});
-
+axios.get('/user/12345')
+  .catch(function (error) {
+    console.log(JSON.stringify(error.message));
+    console.log(JSON.stringify(error.code));
+    console.log(JSON.stringify(error.config));
+  });
 ```
 
-### 默认设置示例
-#### 全局axios默认值
-```javascript
-axios.defaults.baseURL = 'http://www.xxx.com';
-axios.defaults.headers['Authorization'] = 'Admin-Token';
-```
+#### 错误码
+- 网络请求异常时，catch方法接收到异常，异常错误码 [请点击查看](https://docs.openharmony.cn/pages/v3.2/zh-cn/application-dev/reference/errorcodes/errorcode-net-http.md/)
+- 错误常量
 
-#### 自定义实例默认值
-```javascript
-const instance = axios.create({
-  baseURL: 'http://www.xxx.com',
-  timeout: 1000,
-  headers: {'Content-Type': 'application/json'}
-});
-```
+| 名称 | 参数类型 | 可读 | 可写 | 说明 |
+| -------- | -------- | -------- | -------- | -------- |
+| NETWORK_MOBILE | number | 是 | 否 | 使用蜂窝网络时允许下载的位标志。 |
+| NETWORK_WIFI | number | 是 | 否 | 使用WLAN时允许下载的位标志。 |
+| ERROR_CANNOT_RESUME<sup>7+</sup> | number | 是 | 否 | 某些临时错误导致的恢复下载失败。 |
+| ERROR_DEVICE_NOT_FOUND<sup>7+</sup> | number | 是 | 否 | 找不到SD卡等存储设备。 |
+| ERROR_FILE_ALREADY_EXISTS<sup>7+</sup> | number | 是 | 否 | 要下载的文件已存在，下载会话不能覆盖现有文件。 |
+| ERROR_FILE_ERROR<sup>7+</sup> | number | 是 | 否 | 文件操作失败。 |
+| ERROR_HTTP_DATA_ERROR<sup>7+</sup> | number | 是 | 否 | HTTP传输失败。 |
+| ERROR_INSUFFICIENT_SPACE<sup>7+</sup> | number | 是 | 否 | 存储空间不足。 |
+| ERROR_TOO_MANY_REDIRECTS<sup>7+</sup> | number | 是 | 否 | 网络重定向过多导致的错误。 |
+| ERROR_UNHANDLED_HTTP_CODE<sup>7+</sup> | number | 是 | 否 | 无法识别的HTTP代码。 |
+| ERROR_UNKNOWN<sup>7+</sup> | number | 是 | 否 | 未知错误。 |
+| PAUSED_QUEUED_FOR_WIFI<sup>7+</sup> | number | 是 | 否 | 下载被暂停并等待WLAN连接，因为文件大小超过了使用蜂窝网络的会话允许的最大值。 |
+| PAUSED_UNKNOWN<sup>7+</sup> | number | 是 | 否 | 未知原因导致暂停下载。 |
+| PAUSED_WAITING_FOR_NETWORK<sup>7+</sup> | number | 是 | 否 | 由于网络问题（例如网络断开）而暂停下载。 |
+| PAUSED_WAITING_TO_RETRY<sup>7+</sup> | number | 是 | 否 | 发生网络错误，将重试下载会话。 |
+| SESSION_FAILED<sup>7+</sup> | number | 是 | 否 | 下载会话已失败，将不会重试。 |
+| SESSION_PAUSED<sup>7+</sup> | number | 是 | 否 | 下载会话已暂停。 |
+| SESSION_PENDING<sup>7+</sup> | number | 是 | 否 | 正在调度下载会话。 |
+| SESSION_RUNNING<sup>7+</sup> | number | 是 | 否 | 下载会话正在进行中。 |
+| SESSION_SUCCESSFUL<sup>7+</sup> | number | 是 | 否 | 下载会话已完成。 |
 
 ## 约束与限制
 
 在下述版本验证通过：
 DevEco Studio: 3.1 Beta2(3.1.0.400), SDK: API9 Release(3.2.11.9)
-
 
 ## 目录结构
 ```javascript
