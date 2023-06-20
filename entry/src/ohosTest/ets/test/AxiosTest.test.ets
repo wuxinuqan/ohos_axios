@@ -115,6 +115,40 @@ export default function DiskLruCacheTest() {
       })
     })
 
+    // upload_buffer
+    it('upload_with_buffer', 6, async () => {
+
+      var formData = new FormData()
+      let cacheDir = globalThis.cacheDir
+      try {
+        // 写入
+        let path = cacheDir + '/test.txt';
+        let file =  fs.openSync(path , fs.OpenMode.CREATE | fs.OpenMode.READ_WRITE)
+        fs.writeSync(file.fd, "hello, world");
+        fs.fsyncSync(file.fd);
+        fs.closeSync(file.fd);
+
+        // 读取
+        let file2 = fs.openSync(path, 0o2);
+        let stat = fs.lstatSync(path);
+        let buf2 = new ArrayBuffer(stat.size);
+        fs.readSync(file2.fd, buf2);
+        fs.fsyncSync(file2.fd);
+        fs.closeSync(file2.fd);
+
+        formData.append('file', buf2, 'test.txt');
+      }catch(err){
+        console.info('err:' + JSON.stringify(err));
+      }
+      // 发送请求
+      axios.post(config.uploadUrl, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+        context: globalThis.context,
+      }).then((res) => {
+        expect(res.data === 'upload success!').assertTrue()
+      })
+    })
+
     // defaultSetting
     it('defaultSetting', 2, async () => {
       axios.defaults.baseURL = config.defaultUrl
