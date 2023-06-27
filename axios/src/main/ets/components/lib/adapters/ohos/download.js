@@ -62,7 +62,7 @@ function download(config, resolve, reject) {
         options.filePath = config.filePath
     }
     // 发送下载请求
-    request.download(context, options).then((data) => {
+    request.downloadFile(context, options).then((data) => {
 
         downloadTask = data
         if (typeof config.onDownloadProgress === 'function') {
@@ -77,7 +77,7 @@ function download(config, resolve, reject) {
 
         // 下载失败
         downloadTask.on('fail', function callBack(err) {
-            reject(new AxiosError(err, null, config, request, request));
+            reject(new AxiosError(err.toString(), null, config, request, request));
         });
         // 完成下载
         downloadTask.on('complete', () => {

@@ -20,8 +20,9 @@ import buildFullPath from '../../../lib/core/buildFullPath'
 import settle from "../../../lib/core/settle"
 import AxiosError from '../../../lib/core/AxiosError'
 import request from '@ohos.request';
-import fileio from '@ohos.fileio';
+import fs from '@ohos.file.fs';
 
+const axios_temp = 'axios_temp'
 /**
  * 获取 file 和 data
  * 1.如果是uri，直接从config.data中取值并且返回
@@ -29,7 +30,6 @@ import fileio from '@ohos.fileio';
  * 3.如果是字符，存储到本地临时目录并且返回路径
  * @param requestData
  * @param reject
- * @param context
  */
 function getFileList(requestData, reject, cacheDir){
 
@@ -53,24 +53,25 @@ function getFileList(requestData, reject, cacheDir){
             }
 
             // 将arrayBuffer暂时保存至本地目录
-            let path = `${cacheDir}/axios_temp`;
+            let path = `${cacheDir}/${axios_temp}`;
+            let name = typeof (option) === 'string' ? option  : option.fileName
             // axios_temp目录不存在则创建
             try {
-                fileio.accessSync(path);
+                let res = fs.accessSync(path);
+                if (!res) {
+                    fs.mkdirSync(path);
+                }
+                let file = fs.openSync(path + '/' + name, fs.OpenMode.CREATE | fs.OpenMode.READ_WRITE);
+                let num = fs.writeSync(file.fd, value);
+                fs.fsyncSync(file.fd);
+                fs.closeSync(file);
             } catch(err) {
-                fileio.mkdirSync(path);
+                reject(new AxiosError('The file operation failed with error message: ' + JSON.stringify(err), AxiosError.ERR_BAD_OPTION, null, null, null));
             }
-
-            let name = typeof(option) === 'string' ? option : option.fileName
-            let fd = fileio.openSync(path + '/' + name, 0o100 | 0o2, 0o666);
-            let num = fileio.writeSync(fd, value);
-            fileio.fsyncSync(fd);
-            fileio.closeSync(fd);
-
             files.push({
-                filename: getFileNameByPath(value) || '',
+                filename: name,
                 name: key,
-                uri: "internal://cache/axios_temp/" + name,
+                uri: `internal://cache/${axios_temp}/${name}`,
                 type: ''
             })
         }else{
@@ -89,38 +90,36 @@ function getFileList(requestData, reject, cacheDir){
 
 /**
  *  清理临时目录文件
+ * @param cacheDir 暂存目录
  * @param options request配置项
  */
 function clean(cacheDir, options ){
-    let path_temp = cacheDir + '/axios_temp/'
+    let path_temp = `${cacheDir}/${axios_temp}/`;
     try{
         if(options){ //删除指定文件
             options&&options.files.forEach(item=>{
-                item.uri && fileio.unlink(item.uri.replace('internal://cache/axios_temp/', path_temp))
+                item.uri && fs.unlink(item.uri.replace(`internal://cache/${axios_temp}/`, path_temp));
             })
         }else { // 删除超过12小时的文件
-            let dir = fileio.opendirSync(path_temp);
-            let dirent = dir.readSync()
-            let now = Date.now()
-            while (dirent) {
-                try {
-                    let path = path_temp + '/' + dirent.name
-                    let stat = fileio.statSync(path);
-                    if (now - stat.atime >= 12 * 60 * 60 * 1000) {
-                        fileio.unlink(path)
-                    }
-                    dirent = dir.readSync()
-                } catch (err) {
-                    dir.closeSync();
-                    break
+            let filenames = fs.listFileSync(path_temp);
+            let now = Date.now();
+            for (let i = 0; i < filenames.length; i++) {
+                let path = path_temp + filenames[i];
+                let stat = fs.statSync(path);
+                if (now - stat.atime * 1000 >= 1 * 60 * 60 * 1000) {
+                    fs.unlink(path);
                 }
             }
         }
-    }catch(err){}
+    }
+    catch(err){
+        console.info("clean file failed with error message: " + err.message + ", error code: " + err.code);
+    }
 }
 
 /**
- * 根据 已知文件路径，获取文件名xxx.doc
+ * 根据已知文件路径，获取文件名。例如输入: internal://cache/temp.jpg, 输出: temp.jpg
+ * path: 文件路径
  */
 function getFileNameByPath(path) {
     var index = path.lastIndexOf("/");
@@ -168,7 +167,7 @@ async function upload(config, resolve, reject){
         data: list.data,
     }
     // 发送upload请求
-    request.upload(context , options).then((data)=>{
+    request.uploadFile(context , options).then((data)=>{
         uploadTask = data
         if (typeof config.onUploadProgress === 'function') {
             uploadTask.on('progress', (loaded, total)=>{

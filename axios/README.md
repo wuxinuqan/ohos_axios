@@ -95,9 +95,9 @@ async function getUser() {
 发送一个 POST 请求
 ```javascript
 axios.post('/user', {
-    firstName: 'Fred',
-    lastName: 'Flintstone'
-  })
+  firstName: 'Fred',
+  lastName: 'Flintstone'
+})
   .then(function (response) {
     console.info(JSON.stringify(response));
   })
@@ -137,9 +137,9 @@ axios({
   method: "get",
   url: 'https://www.xxx.com/info'
 }).then(res => {
-   console.info('result:' + JSON.stringify(res.data));
+  console.info('result:' + JSON.stringify(res.data));
 }).catch(error => {
-   console.error(error);
+  console.error(error);
 })
 ```
 
@@ -222,65 +222,65 @@ const instance = axios.create({
       return data;
     }],
 
-    // `transformResponse` 在传递给 then/catch 前，允许修改响应数据
-    transformResponse: [function (data) {
-      // 对接收的 data 进行任意转换处理
-      return data;
-    }],
+// `transformResponse` 在传递给 then/catch 前，允许修改响应数据
+transformResponse: [function (data) {
+  // 对接收的 data 进行任意转换处理
+  return data;
+}],
 
-    // `headers` 是即将被发送的自定义请求头
-    headers: {'Content-Type': 'application/json'},
-    
-    // `params` 是即将与请求一起发送的 URL 参数
-    // 必须是一个无格式对象(plain object)，其他对象如 URLSearchParams ，必须使用 paramsSerializer 进行序列化
-    params: {
-      ID: 12345
-    },
+// `headers` 是即将被发送的自定义请求头
+headers: {'Content-Type': 'application/json'},
 
-    // `paramsSerializer` 是一个负责 `params` 序列化的函数
-    paramsSerializer: function(params) {
-      return params
-    },
-    
-    // `data` 是作为请求主体被发送的数据
-    // 只适用于这些请求方法 'PUT', 'POST', 和 'PATCH'
-    // 在没有设置 `transformRequest` 时，必须是以下类型之一，其他类型使用 transformRequest 转换处理
-    // - string, plain object, ArrayBuffer
-    data: {
-      firstName: 'Fred'
-    },
+// `params` 是即将与请求一起发送的 URL 参数
+// 必须是一个无格式对象(plain object)，其他对象如 URLSearchParams ，必须使用 paramsSerializer 进行序列化
+params: {
+  ID: 12345
+},
 
-    // 发送请求体数据的可选语法
-    // 请求方式 post
-    // 只有 value 会被发送，key 则不会
-    data: 'Country=Brasil&City=Belo Horizonte',
+// `paramsSerializer` 是一个负责 `params` 序列化的函数
+paramsSerializer: function(params) {
+  return params
+},
 
-    // `timeout` 指定请求超时的毫秒数(0 表示无超时时间)
-    // 如果请求超过 `timeout` 的时间，请求将被中断
-    timeout: 1000,
+// `data` 是作为请求主体被发送的数据
+// 只适用于这些请求方法 'PUT', 'POST', 和 'PATCH'
+// 在没有设置 `transformRequest` 时，必须是以下类型之一，其他类型使用 transformRequest 转换处理
+// - string, plain object, ArrayBuffer
+data: {
+  firstName: 'Fred'
+},
 
-    // `adapter` 允许自定义处理请求，这使测试更加容易。
-    // 返回一个 promise 并提供一个有效的响应 （参见 lib/adapters/README.md）。
-    adapter: function (config) {
-      /* ... */
-    },
-    
-    // `onUploadProgress` 允许为上传处理进度事件
-    onUploadProgress: function (progressEvent) {
-      // 对原生进度事件的处理
-    },
-    
-    // `onDownloadProgress` 允许为下载处理进度事件
-    onDownloadProgress: function (progressEvent) {
-      // 对原生进度事件的处理
-    },
+// 发送请求体数据的可选语法
+// 请求方式 post
+// 只有 value 会被发送，key 则不会
+data: 'Country=Brasil&City=Belo Horizonte',
 
-    // 基于应用程序的上下文，只适用于上传/下载请求
-    context: context,
+// `timeout` 指定请求超时的毫秒数(0 表示无超时时间)
+// 如果请求超过 `timeout` 的时间，请求将被中断
+timeout: 1000,
 
-    // 下载路径。此参数，只适用于下载请求，
-    // Stage模型下使用AbilityContext 类获取文件路径，比如：'${globalThis.abilityContext.tempDir}/test.txt’并将文件存储在此路径下
-    filePath: context,
+// `adapter` 允许自定义处理请求，这使测试更加容易。
+// 返回一个 promise 并提供一个有效的响应 （参见 lib/adapters/README.md）。
+adapter: function (config) {
+  /* ... */
+},
+
+// `onUploadProgress` 允许为上传处理进度事件
+onUploadProgress: function (progressEvent) {
+  // 对原生进度事件的处理
+},
+
+// `onDownloadProgress` 允许为下载处理进度事件
+onDownloadProgress: function (progressEvent) {
+  // 对原生进度事件的处理
+},
+
+// 基于应用程序的上下文，只适用于上传/下载请求
+context: context,
+
+// 下载路径。此参数，只适用于下载请求，
+// Stage模型下使用AbilityContext 类获取文件路径，比如：'${globalThis.abilityContext.tempDir}/test.txt’并将文件存储在此路径下
+filePath: context,
 }
 
 
@@ -412,7 +412,7 @@ instance.interceptors.request.use(function () {/*...*/});
 ```javascript
 import axios from '@ohos/axios'
 import { FormData } from '@ohos/axios'
-import fileio from '@ohos.fileio';
+import fs from '@ohos.file.fs';
 
 // ArrayBuffer
 var formData = new FormData()
@@ -420,18 +420,18 @@ let cacheDir = (getContext(this) as any).cacheDir
 try {
   // 写入
   let path = cacheDir + '/hello.txt';
-  let fd = fileio.openSync(path, 0o100 | 0o2, 0o666);
-  fileio.writeSync(fd, "hello, world");
-  fileio.fsyncSync(fd);
-  fileio.closeSync(fd);
+  let file =  fs.openSync(path , fs.OpenMode.CREATE | fs.OpenMode.READ_WRITE)
+  fs.writeSync(file.fd, "hello, world"); // 以同步方法将数据写入文件
+  fs.fsyncSync(file.fd); // 以同步方法同步文件数据。
+  fs.closeSync(file.fd);
 
   // 读取
-  let fd2 = fileio.openSync(path, 0o2);
-  let stat = fileio.lstatSync(path);
+  let file2 = fs.openSync(path, 0o2);
+  let stat = fs.lstatSync(path);
   let buf2 = new ArrayBuffer(stat.size);
-  fileio.readSync(fd2, buf2);
-  fileio.fsyncSync(fd2);
-  fileio.closeSync(fd2);
+  fs.readSync(file2.fd, buf2); // 以同步方法从流文件读取数据。
+  fs.fsyncSync(file2.fd);
+  fs.closeSync(file2.fd);
 
   formData.append('file', buf2, 'hello.txt');
 }catch(err){
@@ -441,8 +441,8 @@ try {
 axios.post('https://www.xxx.com/upload', formData, {
   headers: { 'Content-Type': 'multipart/form-data' },
   context: getContext(this),
-  onUploadProgress:(uploadedSize: number, total:number):void=> {
-  console.info(Math.ceil(uploadedSize/total * 100) + '%');
+  onUploadProgress:(progressEvent: any ):void=> {
+  console.info(Math.ceil(progressEvent.loaded/progressEvent.total * 100) + '%');
 },
 }).then((res) => {
   console.info("result" + JSON.stringify(res.data));
@@ -464,8 +464,8 @@ formData.append('file', 'internal://cache/blue.jpg')
 axios.post('https://www.xxx.com/upload', formData, {
   headers: { 'Content-Type': 'multipart/form-data' },
   context: getContext(this),
-  onUploadProgress:(uploadedSize: number, total:number):void=> {
-  console.info(Math.ceil(uploadedSize/total * 100) + '%');
+  onUploadProgress:(progressEvent: any ):void=> {
+  console.info(Math.ceil(progressEvent.loaded/progressEvent.total * 100) + '%');
 },
 }).then((res) => {
   console.info("result" + JSON.stringify(res.data));
@@ -473,6 +473,7 @@ axios.post('https://www.xxx.com/upload', formData, {
   console.error("error:" + JSON.stringify(error));
 })
 ```
+
 
 #### 下载文件示例
 设置下载路径filePath（默认在'internal://cache/'路径下）。<br/>
@@ -488,8 +489,8 @@ filePath:'workspace/'：默认路径下创建workspace路径，并将文件存�
 let filePath = (getContext(this) as any).cacheDir + '/blue.jpg'
 // 下载。如果文件已存在，则先删除文件。
 try {
-  fileio.accessSync(filePath);
-  fileio.unlinkSync(filePath);
+  fs.accessSync(filePath);
+  fs.unlinkSync(filePath);
 } catch(err) {}
 
 axios({
@@ -497,9 +498,9 @@ axios({
   method: 'get',
   context: getContext(this),
   filePath: filePath ,
-  onDownloadProgress:  (receivedSize: number, total:number):void=> {
-  console.info(Math.ceil( receivedSize/total * 100 ) + '%');
-},
+  onDownloadProgress: (progressEvent:any):void=> {
+  console.info(Math.ceil( progressEvent.loaded/progressEvent.total * 100 ))
+}
 }).then((res)=>{
   console.info("result: " + JSON.stringify(res.data));
 }).catch((error)=>{=
@@ -549,7 +550,7 @@ axios.get('/user/12345')
 ## 约束与限制
 
 在下述版本验证通过：
-DevEco Studio: 3.1 Beta2(3.1.0.400), SDK: API9 Release(3.2.11.9)
+DevEco Studio: 4.0 Carry1(4.0.3.212), SDK: API10 Release(4.0.8.3)
 
 ## 目录结构
 ```javascript

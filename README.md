@@ -412,7 +412,7 @@ instance.interceptors.request.use(function () {/*...*/});
 ```javascript
 import axios from '@ohos/axios'
 import { FormData } from '@ohos/axios'
-import fileio from '@ohos.fileio';
+import fs from '@ohos.file.fs';
 
 // ArrayBuffer
 var formData = new FormData()
@@ -420,18 +420,18 @@ let cacheDir = (getContext(this) as any).cacheDir
 try {
   // 写入
   let path = cacheDir + '/hello.txt';
-  let fd = fileio.openSync(path, 0o100 | 0o2, 0o666);
-  fileio.writeSync(fd, "hello, world");
-  fileio.fsyncSync(fd);
-  fileio.closeSync(fd);
+  let file =  fs.openSync(path , fs.OpenMode.CREATE | fs.OpenMode.READ_WRITE)
+  fs.writeSync(file.fd, "hello, world"); // 以同步方法将数据写入文件
+  fs.fsyncSync(file.fd); // 以同步方法同步文件数据。
+  fs.closeSync(file.fd);
 
   // 读取
-  let fd2 = fileio.openSync(path, 0o2);
-  let stat = fileio.lstatSync(path);
+  let file2 = fs.openSync(path, 0o2);
+  let stat = fs.lstatSync(path);
   let buf2 = new ArrayBuffer(stat.size);
-  fileio.readSync(fd2, buf2);
-  fileio.fsyncSync(fd2);
-  fileio.closeSync(fd2);
+  fs.readSync(file2.fd, buf2); // 以同步方法从流文件读取数据。
+  fs.fsyncSync(file2.fd);
+  fs.closeSync(file2.fd);
 
   formData.append('file', buf2, 'hello.txt');
 }catch(err){
@@ -441,8 +441,8 @@ try {
 axios.post('https://www.xxx.com/upload', formData, {
   headers: { 'Content-Type': 'multipart/form-data' },
   context: getContext(this),
-  onUploadProgress:(uploadedSize: number, total:number):void=> {
-  console.info(Math.ceil(uploadedSize/total * 100) + '%');
+  onUploadProgress:(progressEvent: any ):void=> {
+  console.info(Math.ceil(progressEvent.loaded/progressEvent.total * 100) + '%');
 },
 }).then((res) => {
   console.info("result" + JSON.stringify(res.data));
@@ -464,8 +464,8 @@ formData.append('file', 'internal://cache/blue.jpg')
 axios.post('https://www.xxx.com/upload', formData, {
   headers: { 'Content-Type': 'multipart/form-data' },
   context: getContext(this),
-  onUploadProgress:(uploadedSize: number, total:number):void=> {
-  console.info(Math.ceil(uploadedSize/total * 100) + '%');
+  onUploadProgress:(progressEvent: any ):void=> {
+  console.info(Math.ceil(progressEvent.loaded/progressEvent.total * 100) + '%');
 },
 }).then((res) => {
   console.info("result" + JSON.stringify(res.data));
@@ -473,6 +473,7 @@ axios.post('https://www.xxx.com/upload', formData, {
   console.error("error:" + JSON.stringify(error));
 })
 ```
+
 
 #### 下载文件示例
 设置下载路径filePath（默认在'internal://cache/'路径下）。<br/>
@@ -488,8 +489,8 @@ filePath:'workspace/'：默认路径下创建workspace路径，并将文件存�
 let filePath = (getContext(this) as any).cacheDir + '/blue.jpg'
 // 下载。如果文件已存在，则先删除文件。
 try {
-  fileio.accessSync(filePath);
-  fileio.unlinkSync(filePath);
+  fs.accessSync(filePath);
+  fs.unlinkSync(filePath);
 } catch(err) {}
 
 axios({
@@ -497,9 +498,9 @@ axios({
   method: 'get',
   context: getContext(this),
   filePath: filePath ,
-  onDownloadProgress:  (receivedSize: number, total:number):void=> {
-  console.info(Math.ceil( receivedSize/total * 100 ) + '%');
-},
+  onDownloadProgress: (progressEvent:any):void=> {
+    console.info(Math.ceil( progressEvent.loaded/progressEvent.total * 100 ))
+  }
 }).then((res)=>{
   console.info("result: " + JSON.stringify(res.data));
 }).catch((error)=>{=
@@ -549,7 +550,7 @@ axios.get('/user/12345')
 ## 约束与限制
 
 在下述版本验证通过：
-DevEco Studio: 3.1 Beta2(3.1.0.400), SDK: API9 Release(3.2.11.9)
+DevEco Studio: 4.0 Carry1(4.0.3.212), SDK: API10 Release(4.0.8.3)
 
 ## 目录结构
 ```javascript

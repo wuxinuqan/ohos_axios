@@ -1,5 +1,10 @@
 # Changelog
 
+## [v2.0.1] 2023-06
+## 更新
+- 适配DevEco Studio: 4.0 Carry1(4.0.3.212)
+- 适配SDK: API10(4.0.8.3)
+
 ## [v2.0.0] 2023-04
 ### 新增
 基于[axios](https://github.com/axios/axios) 原库v1.3.4版本进行适配，已适配以下功能：
