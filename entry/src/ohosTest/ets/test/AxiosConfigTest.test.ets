@@ -40,7 +40,7 @@ export default function AxiosConfigTest() {
       config = {
         url: '/knowledge/college/searchCollege',
         method: 'post',
-        baseURL: 'http://175.27.154.52:9066',
+        baseURL: 'https://www.openharmony.cn/backend',
         headers: {
           "Content-Type": "application/json"
         },
