@@ -416,7 +416,7 @@ import fs from '@ohos.file.fs';
 
 // ArrayBuffer
 var formData = new FormData()
-let cacheDir = (getContext(this) as any).cacheDir
+let cacheDir = globalThis.abilityContext.cacheDir
 try {
   // 写入
   let path = cacheDir + '/hello.txt';
@@ -440,7 +440,7 @@ try {
 // 发送请求
 axios.post('https://www.xxx.com/upload', formData, {
   headers: { 'Content-Type': 'multipart/form-data' },
-  context: getContext(this),
+  context: globalThis.abilityContext,
   onUploadProgress:(progressEvent: any ):void=> {
   console.info(Math.ceil(progressEvent.loaded/progressEvent.total * 100) + '%');
 },
@@ -463,7 +463,7 @@ formData.append('file', 'internal://cache/blue.jpg')
 // 发送请求
 axios.post('https://www.xxx.com/upload', formData, {
   headers: { 'Content-Type': 'multipart/form-data' },
-  context: getContext(this),
+  context: globalThis.abilityContext,
   onUploadProgress:(progressEvent: any ):void=> {
   console.info(Math.ceil(progressEvent.loaded/progressEvent.total * 100) + '%');
 },
@@ -486,7 +486,7 @@ filePath:'workspace/'：默认路径下创建workspace路径，并将文件存�
   下载文件时，如果filePath已存在该文件则下载失败，下载之前需要先删除文件。
 
 ```javascript
-let filePath = (getContext(this) as any).cacheDir + '/blue.jpg'
+let filePath = globalThis.abilityContext.cacheDir + '/blue.jpg'
 // 下载。如果文件已存在，则先删除文件。
 try {
   fs.accessSync(filePath);
@@ -496,15 +496,15 @@ try {
 axios({
   url: 'https://www.xxx.com/blue.jpg',
   method: 'get',
-  context: getContext(this),
+  context: globalThis.abilityContext,
   filePath: filePath ,
   onDownloadProgress: (progressEvent:any):void=> {
-  console.info(Math.ceil( progressEvent.loaded/progressEvent.total * 100 ))
+  console.info("progress: " + Math.ceil( progressEvent.loaded/progressEvent.total * 100 ))
 }
 }).then((res)=>{
   console.info("result: " + JSON.stringify(res.data));
-}).catch((error)=>{=
-      console.error(t"error:" + JSON.stringify(error));
+}).catch((error)=>{
+      console.error("error:" + JSON.stringify(error));
    })
 ```
 
