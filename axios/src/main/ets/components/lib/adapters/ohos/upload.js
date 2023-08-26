@@ -176,24 +176,25 @@ async function upload(config, resolve, reject){
                     total: total
                 })
             })
-
-            // upload complete
-            uploadTask.on('complete',(err)=>{
-                let response = {
-                    data: 'upload success!',
-                    status: 200,
-                    statusText: "",
-                    headers: config.header,
-                    config: config,
-                    request: request
-                };
-                settle(function _resolve(value) {
-                    resolve(value);
-                }, function _reject(err) {
-                    reject(err);
-                }, response);
-                clean(cacheDir, options)
-            })
+            // headerReceive
+            uploadTask.on('headerReceive', (header)=>{
+                if( header) {
+                    let response = {
+                        data: header.body || '',
+                        status: 200,
+                        statusText: "",
+                        headers: header.headers || '',
+                        config: config,
+                        request: request
+                    };
+                    settle(function _resolve(value) {
+                        resolve(value);
+                    }, function _reject(err) {
+                        reject(err);
+                    }, response);
+                    clean(cacheDir, options)
+                }
+            });
             // upload fail
             uploadTask.on('fail',(err)=>{
                 let message = err && err[0] ? err[0].message : '';

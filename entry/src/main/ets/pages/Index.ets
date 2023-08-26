@@ -26,11 +26,11 @@ struct Index {
   @State progress: string = ''
   @State downloadProgress: number = 0
   @State uploadProgress: number = 0
-  @State baseUrl: string = 'http://10.100.195.234:3000'
-  @State getUrl: string = 'http://10.100.195.234:3000/tpc/get'
-  @State postUrl: string = 'http://10.100.195.234:3000/tpc/post'
-  @State downloadUrl: string = 'http://10.100.195.234:3000/tpc/download/blue.jpg'
-  @State uploadUrl: string = 'http://10.100.195.234:3000/tpc/upload'
+  @State baseUrl: string = 'http://139.9.199.99:3000'
+  @State getUrl: string = 'http://139.9.199.99:3000/tpc/get'
+  @State postUrl: string = 'http://139.9.199.99:3000/tpc/post'
+  @State downloadUrl: string = 'http://139.9.199.99:3000/tpc/download/blue.jpg'
+  @State uploadUrl: string = 'http://139.9.199.99:3000/tpc/upload'
 
   build() {
     Column() {
@@ -205,10 +205,7 @@ struct Index {
       url: this.postUrl,
       method: 'post',
       data: {
-        newDate: 1,
-        pageNum : 1,
-        pageSize: 4
-
+       id: 591
       },
     }).then(res=>{
       this.status = res.status
@@ -275,7 +272,7 @@ struct Index {
   download(){
     this.clear()
 
-    let filePath = (getContext(this) as any).cacheDir + '/0404.jpg'
+    let filePath = (getContext(this) as any).cacheDir + '/blue.jpg'
     // 下载。如果文件已存在，则先删除文件。
     try {
       fs.accessSync(filePath);
@@ -306,7 +303,7 @@ struct Index {
     // formData.append('name', 'admin')
 
     // uri
-    formData.append('file', 'internal://cache/0404.jpg');
+    formData.append('file', 'internal://cache/blue.jpg');
 
     axios.post(this.uploadUrl,formData ,{
       headers: { 'Content-Type': 'multipart/form-data' },

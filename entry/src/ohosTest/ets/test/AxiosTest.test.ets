@@ -33,7 +33,7 @@ export default function DiskLruCacheTest() {
         getUrl: 'https://growing.openharmony.cn/backend/knowledge/learningPractices/pageList?id=53&pageSize=9&pageNum=1',
         postUrl: 'https://www.openharmony.cn/backend/knowledge/college/searchCollege',
         downloadUrl: 'http://images.openharmony.cn/330-%E8%BF%90%E8%90%A5%E5%9B%BE/Samples/icon1026/%E6%99%BA%E8%83%BD%E5%85%BB%E8%8A%B1%E6%9C%BA.png',
-        uploadUrl: 'http://81.71.17.188:8082/uploadFile',
+        uploadUrl: 'http://139.9.199.99:3000/tpc/upload',
       }
     })
     // get method
@@ -111,7 +111,7 @@ export default function DiskLruCacheTest() {
           }
         }
       }).then((res) => {
-        expect(res.data === 'upload success!').assertTrue()
+        expect(res.data.msg === 'success').assertTrue()
       })
     })
 
