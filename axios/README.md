@@ -265,12 +265,12 @@ adapter: function (config) {
   /* ... */
 },
 
-// `onUploadProgress` 允许为上传处理进度事件
+// `onUploadProgress` 允许为上传处理进度事件，上传文件必须设置该事件
 onUploadProgress: function (progressEvent) {
   // 对原生进度事件的处理
 },
 
-// `onDownloadProgress` 允许为下载处理进度事件
+// `onDownloadProgress` 允许为下载处理进度事件，下载文件必须设置该事件
 onDownloadProgress: function (progressEvent) {
   // 对原生进度事件的处理
 },
@@ -405,7 +405,9 @@ instance.interceptors.request.use(function () {/*...*/});
 #### 上传文件示例
 - 上传文件需要单独导入FormData模块
 - 当前版本只支持 Stage 模型
-- 上传类型支持uri和ArrayBuffer，uri支持“dataability”和“internal”两种协议类型，但“internal”仅支持临时目录， 示例： dataability:///com.domainname.dataability.persondata/person/10/file.txt ;internal://cache/path/to/file.txt
+- 上传类型支持uri和ArrayBuffer，uri支持“internal”协议类型，仅支持"internal"协议类型，"internal://cache/"为必填字段，示例： internal://cache/path/to/file.txt
+- 上传文件必须设置onUploadProgress方法
+- 请求的表单数据值为string类型
 
 ##### 当上传的内容为ArrayBuffer时，必须指定文件名，用法如下
 
