@@ -4,11 +4,4 @@
 /.idea
 **/build
 /.hvigor
-/build-profile.json5
-/axios/node_modules
-/axios/oh_modules
-/axios/test
-/axios/dist
-/axios/examples
-/ohos_axios/node_modules
-/dependencies
+/oh-package-lock.json5
