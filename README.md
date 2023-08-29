@@ -552,7 +552,7 @@ axios.get('/user/12345')
 ## 约束与限制
 
 在下述版本验证通过：
-DevEco Studio: 4.0 Carry1(4.0.3.212), SDK: API10 Release(4.0.8.3)
+DevEco Studio: 4.0 Release(4.0.3.413), SDK: API10(4.0.10.3)
 
 ## 目录结构
 ```javascript
