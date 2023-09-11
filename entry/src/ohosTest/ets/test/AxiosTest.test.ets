@@ -13,16 +13,17 @@
  * all copies or substantial portions of the Software.
  */
 import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from '@ohos/hypium'
-import axios from '@ohos/axios';
-import { FormData } from '@ohos/axios'
+import axios, { AxiosError } from '@ohos/axios';
+import { FormData, AxiosResponse,AxiosProgressEvent, InternalAxiosRequestConfig } from '@ohos/axios'
 import fs from '@ohos.file.fs';
-
+import { ConfigModel, normalResultModel, postDataModel, downLoadResultModel, uploadResultModel} from '../../../main/ets/types/types'
+import { GlobalContext } from '../testability/GlobalContext';
 
 export default function DiskLruCacheTest() {
-  let config;
+  let config: ConfigModel;
 
 
-  describe('AxiosTest', function () {
+  describe('AxiosTest', ()=> {
 
     beforeAll(() => {
       // Presets an action, which is performed only once before all test cases of the test suite start.
@@ -38,10 +39,10 @@ export default function DiskLruCacheTest() {
     })
     // get method
     it('get', 0, async () => {
-      await axios({
+      await axios<normalResultModel, AxiosResponse<normalResultModel>, null>({
         method: 'get',
         url: config.getUrl,
-      }).then((res) => {
+      }).then((res:AxiosResponse<normalResultModel>) => {
         expect(res.data.msg === '成功')
           .assertTrue()
       })
@@ -49,7 +50,7 @@ export default function DiskLruCacheTest() {
 
     // post method
     it('post', 1, async () => {
-      await axios({
+      await axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>({
         method: 'post',
         url: config.postUrl,
         data: {
@@ -57,7 +58,7 @@ export default function DiskLruCacheTest() {
           "pageSize": 4,
           "newDate": 1
         }
-      }).then((res) => {
+      }).then((res:AxiosResponse<normalResultModel>) => {
         expect(res.data.msg === '成功')
           .assertTrue()
       })
@@ -65,24 +66,26 @@ export default function DiskLruCacheTest() {
 
     // download
     it('download_onDownloadProgress', 3, async () => {
-      let filePath = globalThis.cacheDir + '/334455.jpg'
+      let cacheDir:string = GlobalContext.getContext().getObject("cacheDir") as string
+      let filePath = cacheDir + '/334455.jpg'
       // 下载。如果文件已存在，则先删除文件。
       try {
         fs.accessSync(filePath);
         fs.unlinkSync(filePath);
       } catch (err) {
       }
-      await axios({
+      let context:Context = GlobalContext.getContext().getObject("context") as Context
+      await axios<string, AxiosResponse<string>, null>({
         url: config.downloadUrl,
         method: 'get',
-        context: globalThis.context,
+        context: context,
         filePath: filePath,
-        onDownloadProgress: (progressEvent: any): void => {
+        onDownloadProgress: (progressEvent: AxiosProgressEvent): void => {
           if (progressEvent.loaded == progressEvent.total) {
             expect(true).assertTrue()
           }
         }
-      }).then((res) => {
+      }).then((res:AxiosResponse<string>) => {
         expect(res.data === 'download success!')
           .assertTrue()
       })
@@ -90,8 +93,8 @@ export default function DiskLruCacheTest() {
 
     // upload
     it('upload_onUploadProgress', 4, async () => {
-
-      let filePath = globalThis.cacheDir + "/6677.txt";
+      let cacheDir:string = GlobalContext.getContext().getObject("cacheDir") as string
+      let filePath = cacheDir + "/6677.txt";
       let file = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE)
       fs.writeSync(file.fd, 'hello world')
       fs.fsyncSync(file.fd);
@@ -99,18 +102,18 @@ export default function DiskLruCacheTest() {
 
       let formData = new FormData()
       formData.append('file', 'internal://cache/6677.txt');
-
-      await axios.post( config.uploadUrl, formData, {
+      let context:Context = GlobalContext.getContext().getObject("context") as Context
+      await axios.post<uploadResultModel, AxiosResponse<uploadResultModel>, FormData>( config.uploadUrl, formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         },
-        context: globalThis.context,
-        onUploadProgress: (progressEvent: any): void => {
+        context: context,
+        onUploadProgress: (progressEvent: AxiosProgressEvent): void => {
           if (progressEvent.loaded == progressEvent.total) {
             expect(true).assertTrue()
           }
         }
-      }).then((res) => {
+      }).then((res:AxiosResponse<uploadResultModel>) => {
         expect(res.data.msg === 'success').assertTrue()
       })
     })
@@ -118,8 +121,8 @@ export default function DiskLruCacheTest() {
     // upload_buffer
     it('upload_with_buffer', 6, async () => {
 
-      var formData = new FormData()
-      let cacheDir = globalThis.cacheDir
+      let formData = new FormData()
+      let cacheDir:string = GlobalContext.getContext().getObject("cacheDir") as string
       try {
         // 写入
         let path = cacheDir + '/test.txt';
@@ -140,12 +143,13 @@ export default function DiskLruCacheTest() {
       }catch(err){
         console.info('err:' + JSON.stringify(err));
       }
+      let context:Context = GlobalContext.getContext().getObject("context") as Context
       // 发送请求
-      axios.post(config.uploadUrl, formData, {
+      axios.post<uploadResultModel, AxiosResponse<uploadResultModel>, FormData>(config.uploadUrl, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
-        context: globalThis.context,
-      }).then((res) => {
-        expect(res.data === 'upload success!').assertTrue()
+        context: context,
+      }).then((res: AxiosResponse<uploadResultModel>) => {
+        expect(res.data.msg === 'upload success!').assertTrue()
       })
     })
 
@@ -154,37 +158,37 @@ export default function DiskLruCacheTest() {
       axios.defaults.baseURL = config.defaultUrl
       axios.defaults.headers['customer-header'] = 'customer-value'
       axios.defaults.method = 'post'
-      await axios({
+      await axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>({
         url: config.path,
         data: {
           "pageNum": 1,
           "pageSize": 4,
           "newDate": 1
         }
-      }).then((res) => {
+      }).then((res:AxiosResponse<normalResultModel>) => {
         expect(res.data.msg === '成功').assertTrue()
       })
     })
 
     // interceptors
     it('interceptors', 5, async () => {
-      axios.interceptors.request.use(function (config) {
+      axios.interceptors.request.use( (config: InternalAxiosRequestConfig<null>)=> {
         expect(config.baseURL === config.baseURL).assertTrue()
         return config;
-      }, function (error) {
+      },  (error:AxiosError)=> {
         return Promise.reject(error);
       })
       // response interceptors
-      axios.interceptors.response.use(function (response) {
+      axios.interceptors.response.use( (response: AxiosResponse)=> {
         response.data = 'hello world'
         return response;
-      }, function (error) {
+      },  (error:AxiosError)=> {
         return Promise.reject(error);
       })
-      await axios({
+      await axios<string, AxiosResponse<string>, null>({
         method: 'get',
         url: config.getUrl,
-      }).then((res) => {
+      }).then((res:AxiosResponse<string>) => {
         expect(res.data === 'hello world').assertTrue()
       })
     })
