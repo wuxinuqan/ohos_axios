@@ -12,11 +12,14 @@
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
  */
-import axios from '@ohos/axios'
+import axios, { AxiosError, AxiosResponse, AxiosProgressEvent, InternalAxiosRequestConfig } from '@ohos/axios'
 import { FormData } from '@ohos/axios'
 import fs from '@ohos.file.fs';
+import { idModel, infoModel, uploadModel } from '../types/types'
 
 axios.defaults.headers['authorization'] = 'customer-auto'
+
+
 @Entry
 @Component
 struct Index {
@@ -49,7 +52,7 @@ struct Index {
             .borderStyle(BorderStyle.Solid)
             .borderWidth(1)
             .borderColor('#E6E7E8')
-            .padding({top: 5, bottom: 5, left: 10, right: 10})
+            .padding({ top: 5, bottom: 5, left: 10, right: 10 })
             .margin({ right: 10 })
           Button('get').width(120).onClick((e) => {
             this.get()
@@ -67,7 +70,7 @@ struct Index {
             .borderStyle(BorderStyle.Solid)
             .borderWidth(1)
             .borderColor('#E6E7E8')
-            .padding({top: 5, bottom: 5, left: 10, right: 10})
+            .padding({ top: 5, bottom: 5, left: 10, right: 10 })
             .margin({ right: 10 })
           Button('post').width(120).onClick((e) => {
             this.post()
@@ -85,7 +88,7 @@ struct Index {
             .borderStyle(BorderStyle.Solid)
             .borderWidth(1)
             .borderColor('#E6E7E8')
-            .padding({top: 5, bottom: 5, left: 10, right: 10})
+            .padding({ top: 5, bottom: 5, left: 10, right: 10 })
             .margin({ right: 10 })
           Button('拦截器').width(120).onClick((e) => {
             this.interceptors()
@@ -103,7 +106,7 @@ struct Index {
             .borderStyle(BorderStyle.Solid)
             .borderWidth(1)
             .borderColor('#E6E7E8')
-            .padding({top: 5, bottom: 5, left: 10, right: 10})
+            .padding({ top: 5, bottom: 5, left: 10, right: 10 })
             .margin({ right: 10 })
           Button('默认设置').width(120).onClick((e) => {
             this.defaultSetting()
@@ -113,7 +116,7 @@ struct Index {
 
       Row() {
         Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
-          Column(){
+          Column() {
             Text(this.downloadUrl)
               .width('100%')
               .fontSize(14)
@@ -122,7 +125,7 @@ struct Index {
               .borderStyle(BorderStyle.Solid)
               .borderWidth(1)
               .borderColor('#E6E7E8')
-              .padding({top: 5, bottom: 5, left: 10, right: 10})
+              .padding({ top: 5, bottom: 5, left: 10, right: 10 })
               .margin({ right: 10 })
             Progress({ value: this.downloadProgress, type: ProgressType.Linear })
               .color('#009BE8').width('100%')
@@ -130,15 +133,16 @@ struct Index {
               .style({ strokeWidth: 10 })
 
           }.width('75%').borderStyle(BorderStyle.Solid)
-          Button('下载').width(120).onClick((e)=>{
+
+          Button('下载').width(120).onClick((e) => {
             this.download()
           })
         }
-      }.padding({ left: 20, right: 20, bottom: 20, top: 0})
+      }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
 
       Row() {
         Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
-          Column(){
+          Column() {
             Text(this.uploadUrl)
               .width('100%')
               .fontSize(14)
@@ -147,22 +151,23 @@ struct Index {
               .borderStyle(BorderStyle.Solid)
               .borderWidth(1)
               .borderColor('#E6E7E8')
-              .padding({top: 5, bottom: 5, left: 10, right: 10})
+              .padding({ top: 5, bottom: 5, left: 10, right: 10 })
               .margin({ right: 10 })
             Progress({ value: this.uploadProgress, type: ProgressType.Linear })
               .color('#009BE8').width('100%')
               .margin({ top: 8, right: 10 })
               .style({ strokeWidth: 10 })
           }.width('75%').borderStyle(BorderStyle.Solid)
-          Button('上传').width(120).onClick((e)=>{
+
+          Button('上传').width(120).onClick((e) => {
             this.upload()
           })
         }
-      }.padding({ left: 20, right: 20, bottom: 20, top: 0})
+      }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
 
       Row() {
-        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start}) {
-          Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Start, }){
+        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
+          Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Start, }) {
             Text("status: " + this.status)
               .width('100%')
               .fontSize(14)
@@ -173,125 +178,129 @@ struct Index {
               .fontSize(14)
               .fontWeight(700)
               .fontColor('#000000')
-          }.width('75%').padding(10)
+          }
+          .width('75%')
+          .padding(10)
           .height(200)
-          .margin({right: 10})
+          .margin({ right: 10 })
           .borderStyle(BorderStyle.Solid)
           .borderWidth(1)
           .borderColor('#E6E7E8')
-          Button('clear').width(120).onClick((e)=>{
+
+          Button('clear').width(120).onClick((e) => {
             this.clear()
           })
         }
-      }.padding({ left: 20, right: 20, bottom: 20, top: 0})
+      }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
     }
   }
 
   // get请求
-  get(){
+  get() {
     this.clear()
-    axios.get(this.getUrl).then(res=>{
-      this.status = res.status
-      this.message =  JSON.stringify(res.data);
-    }).catch(err=>{
+    axios.get<string, AxiosResponse<string>, null>(this.getUrl).then((res: AxiosResponse) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
+    }).catch((err: AxiosError) => {
       this.message = err.message;
     })
   }
 
   // post请求
-  post(){
+  post() {
     this.clear()
-    axios({
+    axios<infoModel, AxiosResponse<infoModel>, idModel>({
       url: this.postUrl,
       method: 'post',
       data: {
-       id: 591
+        id: 591
       },
-    }).then(res=>{
-      this.status = res.status
-      this.message = JSON.stringify(res.data);
-    }).catch(err=>{
+    }).then((res: AxiosResponse<infoModel>) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
+    }).catch((err: AxiosError) => {
       this.status = ''
       this.message = err.message;
     })
   }
 
   // 拦截器
-  interceptors(){
+  interceptors() {
     this.clear()
 
-    const myInterceptor = axios.interceptors.response.use(function (response) {
+    const myInterceptor = axios.interceptors.response.use((response: AxiosResponse) => {
       // 对响应数据做点什么
       response.data = '在拦截器中，内容被更改了'
       return response;
-    }, function (error) {
+    }, (error: AxiosError) => {
       // 对响应错误做点什么
       return Promise.reject(error);
     });
 
-    axios({
+    axios<infoModel[], AxiosResponse<infoModel[]>, null>({
       url: this.getUrl,
       method: 'get',
-    }).then(res=>{
-      this.status = res.status
-      this.message =  JSON.stringify(res.data);
+    }).then((res: AxiosResponse<infoModel[]>) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
       // 移除拦截器
       axios.interceptors.response.eject(myInterceptor);
-    }).catch(err=>{
+    }).catch((err: AxiosError) => {
       this.status = ''
-      this.message =  err.message;
+      this.message = err.message;
       // 移除拦截器
       axios.interceptors.response.eject(myInterceptor);
     })
   }
 
   // 默认设置
-  defaultSetting(){
+  defaultSetting() {
     this.clear()
     axios.defaults.baseURL = this.baseUrl
     axios.defaults.headers['customer-header'] = 'customer-value'
     axios.defaults.method = 'get'
-    axios({
+    axios<infoModel, AxiosResponse<infoModel>, null>({
       url: this.getUrl,
-    }).then(res=>{
+    }).then((res: AxiosResponse<infoModel>) => {
       this.status = res.status
       this.message = JSON.stringify(res.data);
       axios.defaults.baseURL = ''
       axios.defaults.method = ''
-      delete axios.defaults.headers['customer-header']
-    }).catch(err=>{
+      axios.defaults.headers['customer-header'] = null
+    }).catch((err: AxiosError) => {
       this.status = ''
       this.message = err.message;
       axios.defaults.baseURL = ''
       axios.defaults.method = ''
-      delete axios.defaults.headers['customer-header']
+      axios.defaults.headers['customer-header'] = null
     })
   }
 
   // 下载
-  download(){
+  download() {
     this.clear()
 
-    let filePath = (getContext(this) as any).cacheDir + '/blue.jpg'
+    let filePath = getContext(this).cacheDir + '/blue.jpg'
     // 下载。如果文件已存在，则先删除文件。
     try {
       fs.accessSync(filePath);
       fs.unlinkSync(filePath);
-    } catch(err) {}
-    axios({
+    } catch (err) {
+    }
+    axios<string, AxiosResponse<string>, null>({
       url: this.downloadUrl,
       method: 'get',
       context: getContext(this),
       filePath: filePath,
-      onDownloadProgress: (progressEvent:any):void=> {
-        this.downloadProgress = Math.ceil( progressEvent.loaded/progressEvent.total * 100 )
+      onDownloadProgress: (progressEvent: AxiosProgressEvent): void => {
+        this.downloadProgress = progressEvent && progressEvent.loaded && progressEvent.total ? Math.ceil(progressEvent.loaded / progressEvent.total * 100) : 0;
       }
-    }).then(res=>{
-      this.status = res.status
-      this.message =  JSON.stringify(res.data);
-    }).catch(err=>{
+    }).then((res: AxiosResponse<string>) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
+    }).catch((err: AxiosError) => {
       this.status = ''
-      this.message =  err.message;
+      this.message = err.message;
     })
   }
 
@@ -305,23 +314,23 @@ struct Index {
     // uri
     formData.append('file', 'internal://cache/blue.jpg');
 
-    axios.post(this.uploadUrl,formData ,{
+    axios.post<uploadModel, AxiosResponse<uploadModel>, FormData>(this.uploadUrl, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
       context: getContext(this),
-      onUploadProgress:(progressEvent: any ) :void=> {
+      onUploadProgress: (progressEvent: AxiosProgressEvent): void => {
         console.info(JSON.stringify(progressEvent))
-        this.uploadProgress =  Math.ceil( progressEvent.loaded/progressEvent.total * 100 );
+        this.uploadProgress = progressEvent && progressEvent.loaded && progressEvent.total ? Math.ceil(progressEvent.loaded / progressEvent.total * 100) : 0;
       },
-    }).then(res=>{
-      this.status = res.status
-      this.message = JSON.stringify(res.data);
-    }).catch(err=>{
+    }).then((res: AxiosResponse<uploadModel>) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
+    }).catch((err: AxiosError) => {
       this.status = ''
-      this.message =  err.message;
+      this.message = err.message;
     })
   }
 
-  clear(){
+  clear() {
     this.uploadProgress = 0;
     this.downloadProgress = 0
     this.message = '';

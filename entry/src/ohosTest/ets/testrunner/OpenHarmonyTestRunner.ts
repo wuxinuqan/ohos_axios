@@ -16,9 +16,8 @@
 import hilog from '@ohos.hilog';
 import TestRunner from '@ohos.application.testRunner';
 import AbilityDelegatorRegistry from '@ohos.app.ability.abilityDelegatorRegistry';
-
-var abilityDelegator = undefined
-var abilityDelegatorArguments = undefined
+var abilityDelegator:AbilityDelegatorRegistry.AbilityDelegator
+var abilityDelegatorArguments:AbilityDelegatorRegistry.AbilityDelegatorArgs
 
 async function onAbilityCreateCallback() {
     hilog.info(0x0000, 'testTag', '%{public}s', 'onAbilityCreateCallback');

@@ -15,9 +15,6 @@ export default class EntryAbility extends UIAbility {
     onWindowStageCreate(windowStage: window.WindowStage) {
         // Main window is created, set main page for this ability
         hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
-        globalThis.abilityContext = this.context
-        globalThis.cacheDir = this.context.cacheDir
-        globalThis.filesDir = this.context.filesDir
 
         windowStage.loadContent('pages/Index', (err, data) => {
             if (err.code) {

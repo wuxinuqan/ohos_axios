@@ -14,26 +14,15 @@
  */
 import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from '@ohos/hypium'
 import axios from '@ohos/axios';
-import { AxiosRequestConfig, Axios } from '@ohos/axios'
+import { AxiosRequestConfig, Axios, AxiosResponse } from '@ohos/axios'
+import { normalResultModel, postDataModel } from '../../../main/ets/types/types'
 
 export default function AxiosConfigTest() {
   let config: AxiosRequestConfig;
 
 
-  describe('AxiosConfigTest', function () {
+  describe('AxiosConfigTest', () => {
 
-
-    // it('setAsync', 2, async () => {
-    //   var cache = DiskLruCache.create(globalThis.context);
-    //   let value: string = "Hello World Simple Example."
-    //   await cache.setAsync('testsetAsync', value)
-    //   await cache.getAsync('testsetAsync').then((data) => {
-    //     console.log('1213112 ' + String.fromCharCode.apply(null, new Uint8Array(data)));
-    //     expect(String.fromCharCode.apply(null, new Uint8Array(data)) == "Hello World Simple Example.").assertTrue()
-    //   })
-    //   expect(String.fromCharCode.apply(null, new Uint8Array(cache.get('testsetAsync'))) == "Hello World Simple Example.")
-    //     .assertTrue()
-    // })
     beforeAll(() => {
       // Presets an action, which is performed only once before all test cases of the test suite start.
       // This API supports only one parameter: preset action function.
@@ -54,7 +43,7 @@ export default function AxiosConfigTest() {
     })
     // config url
     it('url', 0, async () => {
-      await axios(config).then((res) => {
+      await axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
         expect(res.config.url === config.url)
           .assertTrue()
       })
@@ -62,7 +51,7 @@ export default function AxiosConfigTest() {
 
     // config data
     it('method', 1, async () => {
-      await axios(config).then((res) => {
+      await axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
         expect(res.config.method === config.method)
           .assertTrue()
       })
@@ -70,7 +59,7 @@ export default function AxiosConfigTest() {
 
     // config headers
     it('baseURL', 2, async () => {
-      await axios(config).then((res) => {
+      await axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
         expect(res.config.baseURL === config.baseURL)
           .assertTrue()
       })
@@ -78,15 +67,15 @@ export default function AxiosConfigTest() {
 
     // config headers
     it('headers', 3, async () => {
-      await axios(config).then((res) => {
-        expect(res.config.headers['Content-Type'] === config.headers['Content-Type'])
+      await axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
+        expect(res && res.config && res.config.headers && config && config.headers && (res.config.headers['Content-Type'] === config.headers['Content-Type']))
           .assertTrue()
       })
     })
 
     // config timeout
     it('timeout', 4, async () => {
-      await axios(config).then((res) => {
+      await axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
         expect(res.config.timeout === config.timeout)
           .assertTrue()
       })
