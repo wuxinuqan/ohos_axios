@@ -50,43 +50,50 @@ ohos.permission.INTERNET
 
 ```javascript
 import axios from '@ohos/axios'
+interface userInfo{
+  id: number
+  name: string,
+  phone: number
+}
 
 // 向给定ID的用户发起请求
-axios.get('/user?ID=12345')
-  .then((response)=> {
-    // 处理成功情况
-    console.info(JSON.stringify(response));
-  })
-  .catch(function (error) {
-    // 处理错误情况
-    console.info(JSON.stringify(error));
-  })
-  .then(function () {
-    // 总是会执行
-  });
+axios.get<userInfo, AxiosResponse<userInfo>, null>('/user?ID=12345')
+.then((response: AxiosResponse<userInfo>)=> {
+  // 处理成功情况
+  console.info("id" + response.data.id)
+  console.info(JSON.stringify(response));
+})
+.catch((error: AxiosError)=> {
+  // 处理错误情况
+  console.info(JSON.stringify(error));
+})
+.then(()=> {
+  // 总是会执行
+});
 
 // 上述请求也可以按以下方式完成（可选）
-axios.get('/user', {
+axios.get<userInfo, AxiosResponse<userInfo>, null>('/user', {
   params: {
     ID: 12345
   }
 })
-  .then(function (response) {
-    console.info(JSON.stringify(response));
-  })
-  .catch(function (error) {
-    console.info(JSON.stringify(error));
-  })
-  .then(function () {
-    // 总是会执行
-  });
+.then((response:AxiosResponse<userInfo>) => {
+  console.info("id" + response.data.id)
+  console.info(JSON.stringify(response));
+})
+.catch((error:AxiosError) => {
+  console.info(JSON.stringify(error));
+})
+.then(() => {
+  // 总是会执行
+});
 
 // 支持async/await用法
 async function getUser() {
   try {
-    const response = await axios.get('/user?ID=12345');
-    console.log(JSON.stringify(error));
-  } catch (error) {
+        const response:AxiosResponse = await axios.get<string, AxiosResponse<string>, null>(this.getUrl);
+        console.log(JSON.stringify(response));
+      } catch (error) {
     console.error(JSON.stringify(error));
   }
 }
@@ -94,34 +101,38 @@ async function getUser() {
 
 发送一个 POST 请求
 ```javascript
-axios.post('/user', {
-  firstName: 'Fred',
-  lastName: 'Flintstone'
-})
-  .then(function (response) {
-    console.info(JSON.stringify(response));
-  })
-  .catch(function (error) {
-    console.info(JSON.stringify(error));
-  });
+interface user {
+  firstName: string,
+  lastName: string
+}
+   axios.post<string, AxiosResponse<string>, user>('/user', {
+     firstName: 'Fred',
+     lastName: 'Flintstone'
+   })
+   .then((response: AxiosResponse<string>) => {
+     console.info(JSON.stringify(response));
+   })
+   .catch((error) => {
+  console.info(JSON.stringify(error));
+});
 ```
 
 发起多个并发请求
 
 ```javascript
-function getUserAccount() {
-  return axios.get('/user/12345');
-}
+ const getUserAccount = ():Promise<AxiosResponse> => {
+      return axios.get<string, AxiosResponse<string>, null>('/user/12345');
+    }
 
-function getUserPermissions() {
-  return axios.get('/user/12345/permissions');
-}
+ const getUserPermissions = ():Promise<AxiosResponse> => {
+      return axios.get<string, AxiosResponse<string>, null>('/user/12345/permissions');
+    }
 
-Promise.all([getUserAccount(), getUserPermissions()])
-  .then(function (results) {
-    const acct = results[0];
-    const perm = results[1];
-  });
+ Promise.all<AxiosResponse>([getUserAccount(), getUserPermissions()])
+ .then((results:AxiosResponse[]) => {
+        const acct = results[0].data as string;
+        const perm = results[1].data as string;
+      });
 ```
 
 ## 使用说明
@@ -133,26 +144,26 @@ Promise.all([getUserAccount(), getUserPermissions()])
 ##### axios(config)
 ```javascript
 // 发送一个get请求
-axios({
+axios<string, AxiosResponse<string>, null>({
   method: "get",
   url: 'https://www.xxx.com/info'
-}).then(res => {
+}).then((res: AxiosResponse) => {
   console.info('result:' + JSON.stringify(res.data));
-}).catch(error => {
-  console.error(error);
+}).catch((error: AxiosError) => {
+  console.error(error.message);
 })
 ```
 
 ##### axios(url[, config])
 ```javascript
 // 发送一个get请求（默认请求方式）
-axios.get("https://www.xxx.com/info", { params: { key: "value" } })
-  .then(function (response) {
-    console.info("result:" + JSON.stringify(response.data));
-  })
-  .catch(function (error) {
-    console.error(error);
-  });
+axios.get<string, AxiosResponse<string>, null>('https://www.xxx.com/info', { params: { key: "value" } })
+.then((response: AxiosResponse) => {
+  console.info("result:" + JSON.stringify(response.data));
+})
+.catch((error: AxiosError) => {
+  console.error("result:" + error.message);
+});
 ```
 
 #### 请求方法的 别名方式 来创建请求
@@ -169,13 +180,13 @@ axios.get("https://www.xxx.com/info", { params: { key: "value" } })
 
 ```javascript
 // 发送get请求
-axios.get("https://www.xxx.com/info", { params: { key: "value" } })
-  .then(function (response) {
-    console.info("result:" + JSON.stringify(response.data));
-  })
-  .catch(function (error) {
-    console.error(error);
-  });
+axios.get<string, AxiosResponse<string>, null>('https://www.xxx.com/info', { params: { key: "value" } })
+.then((response: AxiosResponse) => {
+  console.info("result:" + JSON.stringify(response.data));
+})
+.catch((error: AxiosError) => {
+  console.error("result:" + error.message);
+});
 ```
 
 ### axios 实例
@@ -221,67 +232,67 @@ const instance = axios.create({
       // 对发送的 data 进行任意转换处理
       return data;
     }],
-
-// `transformResponse` 在传递给 then/catch 前，允许修改响应数据
-transformResponse: [function (data) {
-  // 对接收的 data 进行任意转换处理
-  return data;
-}],
-
-// `headers` 是即将被发送的自定义请求头
-headers: {'Content-Type': 'application/json'},
-
-// `params` 是即将与请求一起发送的 URL 参数
-// 必须是一个无格式对象(plain object)，其他对象如 URLSearchParams ，必须使用 paramsSerializer 进行序列化
-params: {
-  ID: 12345
-},
-
-// `paramsSerializer` 是一个负责 `params` 序列化的函数
-paramsSerializer: function(params) {
-  return params
-},
-
-// `data` 是作为请求主体被发送的数据
-// 只适用于这些请求方法 'PUT', 'POST', 和 'PATCH'
-// 在没有设置 `transformRequest` 时，必须是以下类型之一，其他类型使用 transformRequest 转换处理
-// - string, plain object, ArrayBuffer
-data: {
-  firstName: 'Fred'
-},
-
-// 发送请求体数据的可选语法
-// 请求方式 post
-// 只有 value 会被发送，key 则不会
-data: 'Country=Brasil&City=Belo Horizonte',
-
-// `timeout` 指定请求超时的毫秒数(0 表示无超时时间)
-// 如果请求超过 `timeout` 的时间，请求将被中断
-timeout: 1000,
-
-// `adapter` 允许自定义处理请求，这使测试更加容易。
-// 返回一个 promise 并提供一个有效的响应 （参见 lib/adapters/README.md）。
-adapter: function (config) {
-  /* ... */
-},
-
-// `onUploadProgress` 允许为上传处理进度事件，上传文件必须设置该事件
-onUploadProgress: function (progressEvent) {
-  // 对原生进度事件的处理
-},
-
-// `onDownloadProgress` 允许为下载处理进度事件，下载文件必须设置该事件
-onDownloadProgress: function (progressEvent) {
-  // 对原生进度事件的处理
-},
-
-// 基于应用程序的上下文，只适用于上传/下载请求
-context: context,
-
-// 下载路径。此参数，只适用于下载请求，
-// Stage模型下使用AbilityContext 类获取文件路径，比如：'${globalThis.abilityContext.tempDir}/test.txt’并将文件存储在此路径下
-filePath: context,
-}
+    
+    // `transformResponse` 在传递给 then/catch 前，允许修改响应数据
+    transformResponse: [function (data) {
+      // 对接收的 data 进行任意转换处理
+      return data;
+    }],
+    
+    // `headers` 是即将被发送的自定义请求头
+    headers: {'Content-Type': 'application/json'},
+    
+    // `params` 是即将与请求一起发送的 URL 参数
+    // 必须是一个无格式对象(plain object)，其他对象如 URLSearchParams ，必须使用 paramsSerializer 进行序列化
+    params: {
+      ID: 12345
+    },
+    
+    // `paramsSerializer` 是一个负责 `params` 序列化的函数
+    paramsSerializer: function(params) {
+      return params
+    },
+    
+    // `data` 是作为请求主体被发送的数据
+    // 只适用于这些请求方法 'PUT', 'POST', 和 'PATCH'
+    // 在没有设置 `transformRequest` 时，必须是以下类型之一，其他类型使用 transformRequest 转换处理
+    // - string, plain object, ArrayBuffer
+    data: {
+      firstName: 'Fred'
+    },
+    
+    // 发送请求体数据的可选语法
+    // 请求方式 post
+    // 只有 value 会被发送，key 则不会
+    data: 'Country=Brasil&City=Belo Horizonte',
+    
+    // `timeout` 指定请求超时的毫秒数(0 表示无超时时间)
+    // 如果请求超过 `timeout` 的时间，请求将被中断
+    timeout: 1000,
+    
+    // `adapter` 允许自定义处理请求，这使测试更加容易。
+    // 返回一个 promise 并提供一个有效的响应 （参见 lib/adapters/README.md）。
+    adapter: function (config) {
+      /* ... */
+    },
+    
+    // `onUploadProgress` 允许为上传处理进度事件，上传文件必须设置该事件
+    onUploadProgress: function (progressEvent) {
+      // 对原生进度事件的处理
+    },
+    
+    // `onDownloadProgress` 允许为下载处理进度事件，下载文件必须设置该事件
+    onDownloadProgress: function (progressEvent) {
+      // 对原生进度事件的处理
+    },
+    
+    // 基于应用程序的上下文，只适用于上传/下载请求
+    context: context,
+    
+    // 下载路径。此参数，只适用于下载请求，
+    // Stage模型下使用AbilityContext 类获取文件路径，比如：'${getContext(this).cacheDir}/test.txt’并将文件存储在此路径下
+    filePath: context,
+    }
 
 
 ```
@@ -305,25 +316,25 @@ filePath: context,
   // 例如: `response.headers['content-type']`
   headers: {},
 
-// `config` 是 `axios` 请求的配置信息
-config: {},
-
-// `request` 是生成此响应的请求
-request: {}
+  // `config` 是 `axios` 请求的配置信息
+  config: {},
+  
+  // `request` 是生成此响应的请求
+  request: {}
 }
 ```
 
 当使用 then 时，您将接收如下响应:
 
 ```javascript
-axios.get('/user/12345')
-  .then(function (response) {
-    console.log(response.data);
-    console.log(response.status);
-    console.log(response.statusText);
-    console.log(response.headers);
-    console.log(response.config);
-  });
+axios.get<string, AxiosResponse<string>, null>(this.getUrl)
+ .then( (response:AxiosResponse<string>)=> {
+   console.log("result data: " + response.data);
+   console.log("result status: " + response.status);
+   console.log("result statusText: " + response.statusText);
+   console.log("result headers: " + response.headers);
+   console.log("result config: " + response.config);
+ });
 
 ```
 
@@ -360,9 +371,9 @@ const instance = axios.create();
 instance.defaults.timeout = 2500;
 
 // 重写此请求的超时时间，因为该请求需要很长时间
-instance.get('/longRequest', {
+instance.get<string, AxiosResponse<string>, null>(this.getUrl, {
   timeout: 5000
-});
+})
 ```
 
 ### 拦截器<span id=interceptors><span>
@@ -370,20 +381,20 @@ instance.get('/longRequest', {
 
 ```javascript
 // 添加请求拦截器
-axios.interceptors.request.use(config => {
+axios.interceptors.request.use((config:InternalAxiosRequestConfig) => {
   // 对请求数据做点什么
   return config;
-}, error => {
+}, (error:AxiosError) => {
   // 对请求错误做些什么
   return Promise.reject(error);
 });
 
 
 // 添加响应拦截器
-axios.interceptors.response.use(function (response) {
+axios.interceptors.response.use((response:AxiosResponse)=> {
   // 对响应数据做点什么
   return response;
-}, function (error) {
+}, (error:AxiosError)=> {
   // 对响应错误做点什么
   return Promise.reject(error);
 });
@@ -392,13 +403,13 @@ axios.interceptors.response.use(function (response) {
 
 移除拦截器
 ```javascript
-const myInterceptor = axios.interceptors.request.use(function () {/*...*/});
+const myInterceptor = axios.interceptors.request.use((response: AxiosResponse)=> {/*...*/});
 axios.interceptors.request.eject(myInterceptor);
 ```
 可以给自定义的 axios 实例添加拦截器
 ```javascript
 const instance = axios.create();
-instance.interceptors.request.use(function () {/*...*/});
+instance.interceptors.request.use((config:InternalAxiosRequestConfig)=> {/*...*/});
 ```
 
 ### 上传下载文件
@@ -417,12 +428,12 @@ import { FormData } from '@ohos/axios'
 import fs from '@ohos.file.fs';
 
 // ArrayBuffer
-var formData = new FormData()
-let cacheDir = globalThis.abilityContext.cacheDir
+let formData = new FormData()
+let cacheDir = getContext(this).cacheDir
 try {
   // 写入
   let path = cacheDir + '/hello.txt';
-  let file =  fs.openSync(path , fs.OpenMode.CREATE | fs.OpenMode.READ_WRITE)
+  let file = fs.openSync(path, fs.OpenMode.CREATE | fs.OpenMode.READ_WRITE)
   fs.writeSync(file.fd, "hello, world"); // 以同步方法将数据写入文件
   fs.fsyncSync(file.fd); // 以同步方法同步文件数据。
   fs.closeSync(file.fd);
@@ -436,19 +447,19 @@ try {
   fs.closeSync(file2.fd);
 
   formData.append('file', buf2, 'hello.txt');
-}catch(err){
+} catch (err) {
   console.info('err:' + JSON.stringify(err));
 }
 // 发送请求
-axios.post('https://www.xxx.com/upload', formData, {
+axios.post<string, AxiosResponse<string>, FormData>(this.uploadUrl, formData, {
   headers: { 'Content-Type': 'multipart/form-data' },
-  context: globalThis.abilityContext,
-  onUploadProgress:(progressEvent: any ):void=> {
-  console.info(Math.ceil(progressEvent.loaded/progressEvent.total * 100) + '%');
+  context: getContext(this),
+  onUploadProgress: (progressEvent: AxiosProgressEvent): void => {
+  console.info(progressEvent && progressEvent.loaded && progressEvent.total ? Math.ceil(progressEvent.loaded / progressEvent.total * 100) + '%' : '0%');
 },
-}).then((res) => {
+}).then((res: AxiosResponse) => {
   console.info("result" + JSON.stringify(res.data));
-}).catch(error => {
+}).catch((error: AxiosError) => {
   console.error("error:" + JSON.stringify(error));
 })
 ```
@@ -459,20 +470,20 @@ axios.post('https://www.xxx.com/upload', formData, {
 import axios from '@ohos/axios'
 import { FormData } from '@ohos/axios'
 
-var formData = new FormData()
+let formData = new FormData()
 formData.append('file', 'internal://cache/blue.jpg')
 
 // 发送请求
-axios.post('https://www.xxx.com/upload', formData, {
+axios.post<string, AxiosResponse<string>, FormData>('https://www.xxx.com/upload', formData, {
   headers: { 'Content-Type': 'multipart/form-data' },
-  context: globalThis.abilityContext,
-  onUploadProgress:(progressEvent: any ):void=> {
-  console.info(Math.ceil(progressEvent.loaded/progressEvent.total * 100) + '%');
-},
-}).then((res) => {
+  context: getContext(this),
+  onUploadProgress: (progressEvent: AxiosProgressEvent): void => {
+    console.info(progressEvent && progressEvent.loaded && progressEvent.total ? Math.ceil(progressEvent.loaded / progressEvent.total * 100) + '%' : '0%');
+  },
+}).then((res: AxiosResponse<string>) => {
   console.info("result" + JSON.stringify(res.data));
-}).catch(error => {
-  console.error("error:" + JSON.stringify(error));
+}).catch((err: AxiosError) => {
+  console.error("error:" + JSON.stringify(err));
 })
 ```
 
@@ -488,7 +499,7 @@ filePath:'workspace/'：默认路径下创建workspace路径，并将文件存�
   下载文件时，如果filePath已存在该文件则下载失败，下载之前需要先删除文件。
 
 ```javascript
-let filePath = globalThis.abilityContext.cacheDir + '/blue.jpg'
+let filePath = getContext(this).cacheDir + '/blue.jpg'
 // 下载。如果文件已存在，则先删除文件。
 try {
   fs.accessSync(filePath);
@@ -498,11 +509,11 @@ try {
 axios({
   url: 'https://www.xxx.com/blue.jpg',
   method: 'get',
-  context: globalThis.abilityContext,
+  context: getContext(this),
   filePath: filePath ,
-  onDownloadProgress: (progressEvent:any):void=> {
-  console.info("progress: " + Math.ceil( progressEvent.loaded/progressEvent.total * 100 ))
-}
+  onDownloadProgress: (progressEvent: AxiosProgressEvent): void => {
+    console.info("progress: " + progressEvent && progressEvent.loaded && progressEvent.total ? Math.ceil(progressEvent.loaded / progressEvent.total * 100) : 0)
+  }
 }).then((res)=>{
   console.info("result: " + JSON.stringify(res.data));
 }).catch((error)=>{
@@ -514,8 +525,8 @@ axios({
 
 ####  错误处理示例代码
 ```javascript
-axios.get('/user/12345')
-  .catch(function (error) {
+axios.get<string, AxiosResponse<string>, null>('/user/12345')
+  .catch((error:AxiosError)=> {
     console.log(JSON.stringify(error.message));
     console.log(JSON.stringify(error.code));
     console.log(JSON.stringify(error.config));
@@ -565,9 +576,6 @@ DevEco Studio: 4.0 Release(4.0.3.413), SDK: API10(4.0.10.3)
 |           |---- src  # 模块代码
 |                |---- ets/components   # 模块代码
 |                     |---- lib         # axios 网络请求核心代码
-|                     |---- sandbox     # axios 网络请求sample代码
-|                     |---- templates   # axios 网络请求核心代码
-|                     |---- index.d.ts  # axios 接口类型定义
 |            |---- index.js        # 入口文件
 |            |---- index.d.ts      # 声明文件
 |            |---- *.json5      # 配置文件
