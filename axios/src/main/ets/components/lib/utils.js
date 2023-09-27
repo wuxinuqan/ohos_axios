@@ -280,7 +280,7 @@ function findKey(obj, key) {
 
 const _global = (() => {
   /*eslint no-undef:0*/
-  return undefined
+  return {}
 })();
 
 const isContextDefined = (context) => !isUndefined(context) && context !== _global;
