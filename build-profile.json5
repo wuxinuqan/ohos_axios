@@ -6,7 +6,7 @@
         "signingConfig": "default",
         "compileSdkVersion": 10,
         //指定OpenHarmony应用/服务编译时的版本
-        "compatibleSdkVersion": 10,
+        "compatibleSdkVersion": 9,
         //指定OpenHarmony应用/服务兼容的最低版本。
         "targetSdkVersion": 10
         //指定OpenHarmony应用/服务目标版本。若没有设置，默认为compatibleSdkVersion
