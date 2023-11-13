@@ -49,7 +49,7 @@ export default function AxiosConfigTest() {
     it('url', 0, async () => {
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
-        await axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
+        axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
           if (index < HTTP_COUNT) {
             configUrlTest(index + 1)
           } else {
@@ -68,7 +68,7 @@ export default function AxiosConfigTest() {
     it('method', 1, async () => {
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
-        await axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
+        axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
           if (index < HTTP_COUNT) {
             configUrlTest(index + 1)
           } else {
@@ -87,7 +87,7 @@ export default function AxiosConfigTest() {
     it('baseURL', 2, async () => {
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
-        await axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
+        axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
           if (index < HTTP_COUNT) {
             configUrlTest(index + 1)
           } else {
@@ -106,7 +106,7 @@ export default function AxiosConfigTest() {
     it('headers', 3, async () => {
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
-        await await axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
+        axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
           if (index < HTTP_COUNT) {
             configUrlTest(index + 1)
           } else {
@@ -124,7 +124,7 @@ export default function AxiosConfigTest() {
     // config timeout
     it('timeout', 4, async () => {
       let startTime = new Date().getTime()
-      await axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
+      axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
         let endTime = new Date().getTime()
         let averageTime = (endTime - startTime) / HTTP_COUNT
         hilog.info(DOMAIN, TAG, " timeout averageTime: " + averageTime + ' μs');
