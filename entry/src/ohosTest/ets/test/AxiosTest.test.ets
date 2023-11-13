@@ -53,7 +53,7 @@ export default function DiskLruCacheTest() {
     it('get', 0, async () => {
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
-        await axios.get<normalResultModel, AxiosResponse<normalResultModel>, null>(config.getUrl).then((res: AxiosResponse<normalResultModel>) => {
+        axios.get<normalResultModel, AxiosResponse<normalResultModel>, null>(config.getUrl).then((res: AxiosResponse<normalResultModel>) => {
           if (index < HTTP_COUNT) {
             configUrlTest(index + 1)
           } else {
@@ -77,7 +77,7 @@ export default function DiskLruCacheTest() {
         newDate: 1
       }
       let configUrlTest: (index: number) => void = async (index) => {
-        await axios.post<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config.postUrl, data).then((res: AxiosResponse<normalResultModel>) => {
+        axios.post<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config.postUrl, data).then((res: AxiosResponse<normalResultModel>) => {
           if (index < HTTP_COUNT) {
             configUrlTest(index + 1)
           } else {
@@ -104,7 +104,7 @@ export default function DiskLruCacheTest() {
       }
       let context: Context = GlobalContext.getContext().getObject("context") as Context
       let startTime = new Date().getTime()
-      await axios<string, AxiosResponse<string>, null>({
+      axios<string, AxiosResponse<string>, null>({
         url: config.downloadUrl,
         method: 'get',
         context: context,
@@ -136,7 +136,7 @@ export default function DiskLruCacheTest() {
       formData.append('file', 'internal://cache/6677.txt');
       let context: Context = GlobalContext.getContext().getObject("context") as Context
       let startTime = new Date().getTime()
-      await axios.post<uploadResultModel, AxiosResponse<uploadResultModel>, FormData>(config.uploadUrl, formData, {
+      axios.post<uploadResultModel, AxiosResponse<uploadResultModel>, FormData>(config.uploadUrl, formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         },
@@ -206,7 +206,7 @@ export default function DiskLruCacheTest() {
         newDate: 1
       }
       let configUrlTest: (index: number) => void = async (index) => {
-        await axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>({
+        axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>({
           url: config.path,
           data: data
         }).then((res: AxiosResponse<normalResultModel>) => {
@@ -244,7 +244,7 @@ export default function DiskLruCacheTest() {
       })
 
       let configUrlTest: (index: number) => void = async (index) => {
-        await axios<string, AxiosResponse<string>, null>({
+        axios<string, AxiosResponse<string>, null>({
           method: 'get',
           url: config.getUrl,
         }).then((res: AxiosResponse<string>) => {
