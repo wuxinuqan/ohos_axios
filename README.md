@@ -237,7 +237,7 @@ const instance = axios.create({
       // 对发送的 data 进行任意转换处理
       return data;
     }],
-    
+
     // `transformResponse` 在传递给 then/catch 前，允许修改响应数据
     transformResponse: [function (data) {
       // 对接收的 data 进行任意转换处理
@@ -280,6 +280,15 @@ const instance = axios.create({
     adapter: function (config) {
       /* ... */
     },
+    // 如果设置了此参数，系统将使用用户指定路径的CA证书，(开发者需保证该路径下CA证书的可访问性)，否则将使用系统预设CA证书，系统预设CA证书位置：/etc/ssl/certs/cacert.pem。证书路径为沙箱映射路径（开发者可通过Global.getContext().filesDir获取应用沙箱路径）。目前仅支持后缀名为.pem的文本格式证书。
+    caPath: '',
+
+    // 优先级，范围[1,1000]，默认是1，值越大，优先级越高；
+    priority: 1,
+
+    //  `responseType` 指定返回数据的类型，默认无此字段。如果设置了此参数，系统将优先返回指定的类型。
+    // 选项包括: string:字符串类型; object:对象类型; array_buffer:二进制数组类型。
+    responseType: 'string', 
     
     // `onUploadProgress` 允许为上传处理进度事件，上传文件必须设置该事件
     onUploadProgress: function (progressEvent) {
@@ -417,6 +426,59 @@ const instance = axios.create();
 instance.interceptors.request.use((config:InternalAxiosRequestConfig)=> {/*...*/});
 ```
 
+### 指定返回数据的类型
+`responseType` 指定返回数据的类型，默认无此字段。如果设置了此参数，系统将优先返回指定的类型。
+选项包括: string:字符串类型; object:对象类型; array_buffer:二进制数组类型。
+```javascript
+ axios<string, AxiosResponse<string>, null>({
+    url: 'https://www.xxx.com/info',
+    method: 'get',
+    responseType: 'array_buffer', 
+  }).then((res: AxiosResponse) => {
+   // 处理请求成功的逻辑
+  })
+```
+
+> 注意：也可以通过重写transformResponse方法，修改返回数据；
+```javascript
+ axios<string, AxiosResponse<string>, null>({
+    url: 'https://www.xxx.com/info',
+    method: 'get',
+    responseType: 'array_buffer', 
+    transformResponse:(data)=>{
+      return data
+    }
+  }).then((res: AxiosResponse) => {
+   // 处理请求成功的逻辑
+  })
+```
+### 指定自定义证书路径
+将证书放置在resoueces rawfile目录下，目前仅支持后缀名为.pem的文本格式证书。
+```javascript
+  let context: Context = getContext(this);
+    context.resourceManager.getRawFileContent("ca.pem", (error, value: Uint8Array) => {
+      if (error != null) {
+        console.log("error is " + error);
+      } else {
+        let filesDir: string = context.filesDir
+        let filePath = filesDir + "/ca.pem";
+        let file = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+        fs.writeSync(file.fd, value.buffer);
+        fs.fsyncSync(file.fd);
+        fs.closeSync(file);
+
+        axios<infoModel, AxiosResponse<infoModel>, null>({
+          url: 'https://1.94.37.200:8080/user/getUserByUuid?userUuid=1',
+          method: 'get',
+          caPath: filePath,
+        }).then((res: AxiosResponse<infoModel>) => {
+          // 
+        }).catch((err: AxiosError) => {
+          //
+        })
+      }
+    });
+```
 ### 上传下载文件
 #### 上传文件示例
 - 上传文件需要单独导入FormData模块

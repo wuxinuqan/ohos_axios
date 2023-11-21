@@ -204,13 +204,12 @@ export type Method =
     | 'link' | 'LINK'
     | 'unlink' | 'UNLINK';
 
+
 export type ResponseType =
-    | 'arraybuffer'
-    | 'blob'
-    | 'document'
-    | 'json'
-    | 'text'
-    | 'stream';
+  | 'string' | 'STRING'
+  | 'object' | 'OBJECT'
+  | 'array_buffer' | 'ARRAY_BUFFER'
+
 
 export type responseEncoding =
     | 'ascii' | 'ASCII'
@@ -315,36 +314,35 @@ export interface AxiosRequestConfig<D = any> {
   data?: D;
   timeout?: Milliseconds;
   timeoutErrorMessage?: string;
-  withCredentials?: boolean;
+  // withCredentials?: boolean;
   adapter?: AxiosAdapterConfig | AxiosAdapterConfig[];
-  auth?: AxiosBasicCredentials;
+  // auth?: AxiosBasicCredentials;
   responseType?: ResponseType;
   responseEncoding?: responseEncoding | string;
-  xsrfCookieName?: string;
-  xsrfHeaderName?: string;
+  // xsrfCookieName?: string;
+  // xsrfHeaderName?: string;
   onUploadProgress?: (progressEvent: AxiosProgressEvent) => void;
   onDownloadProgress?: (progressEvent: AxiosProgressEvent) => void;
-  maxContentLength?: number;
+  // maxContentLength?: number;
   validateStatus?: ((status: number) => boolean) | null;
-  maxBodyLength?: number;
-  maxRedirects?: number;
-  maxRate?: number | [MaxUploadRate, MaxDownloadRate];
-  beforeRedirect?: (options: Record<string, any>, responseDetails: {headers: Record<string, string>}) => void;
-  socketPath?: string | null;
-  httpAgent?: any;
-  httpsAgent?: any;
-  proxy?: AxiosProxyConfig | false;
-  cancelToken?: CancelToken;
-  decompress?: boolean;
-  transitional?: TransitionalOptions;
-  signal?: GenericAbortSignal;
-  insecureHTTPParser?: boolean;
+  // maxBodyLength?: number;
+  // maxRedirects?: number;
+  // maxRate?: number | [MaxUploadRate, MaxDownloadRate];
+  // beforeRedirect?: (options: Record<string, any>, responseDetails: {headers: Record<string, string>}) => void;
+  // socketPath?: string | null;
+  // httpAgent?: any;
+  // httpsAgent?: any;
+  // proxy?: AxiosProxyConfig | false;
+  // cancelToken?: CancelToken;
+  // decompress?: boolean;
+  // transitional?: TransitionalOptions;
+  // signal?: GenericAbortSignal;
+  // insecureHTTPParser?: boolean;
   context?: any;
   filePath?: string;
-  env?: {
-    FormData?: new (...args: any[]) => object;
-  };
   formSerializer?: FormSerializerOptions;
+  priority?: number,
+  caPath?: string;
 }
 
 // Alias

@@ -38,8 +38,6 @@ export default function DiskLruCacheTest() {
     const DOMAIN = 0x0001
 
     beforeAll(() => {
-      // Presets an action, which is performed only once before all test cases of the test suite start.
-      // This API supports only one parameter: preset action function.
       config = {
         defaultUrl: 'https://www.openharmony.cn/backend',
         path: '/knowledge/college/searchCollege',
@@ -50,7 +48,7 @@ export default function DiskLruCacheTest() {
       }
     })
     // get method
-    it('get', 0, async () => {
+    it('get', 0, async (done: Function) => {
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
         axios.get<normalResultModel, AxiosResponse<normalResultModel>, null>(config.getUrl).then((res: AxiosResponse<normalResultModel>) => {
@@ -60,8 +58,8 @@ export default function DiskLruCacheTest() {
             let endTime = new Date().getTime()
             let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
             hilog.info(DOMAIN, TAG, " get method averageTime: " + averageTime + ' μs');
-            expect(res.data.msg === '成功')
-              .assertTrue()
+            expect(res.data.msg).assertEqual('查询成功')
+            done()
           }
         })
       }
@@ -69,7 +67,7 @@ export default function DiskLruCacheTest() {
     })
 
     // post method
-    it('post', 1, async () => {
+    it('post', 1, async (done: Function) => {
       let startTime = new Date().getTime()
       let data: postDataModel = {
         pageNum: 1,
@@ -84,8 +82,8 @@ export default function DiskLruCacheTest() {
             let endTime = new Date().getTime()
             let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
             hilog.info(DOMAIN, TAG, " post method averageTime: " + averageTime + ' μs');
-            expect(res.data.msg === '成功')
-              .assertTrue()
+            expect(res.data.msg).assertEqual('成功')
+            done()
           }
         })
       }
@@ -93,7 +91,7 @@ export default function DiskLruCacheTest() {
     })
 
     // download
-    it('download_onDownloadProgress', 3, async () => {
+    it('download_onDownloadProgress', 2, async (done: Function) => {
       let cacheDir: string = GlobalContext.getContext().getObject("cacheDir") as string
       let filePath = cacheDir + '/334455.jpg'
       // 下载。如果文件已存在，则先删除文件。
@@ -120,11 +118,12 @@ export default function DiskLruCacheTest() {
         hilog.info(DOMAIN, TAG, " download_onDownloadProgress averageTime: " + averageTime + ' μs');
         expect(res.data === 'download success!')
           .assertTrue()
+        done()
       })
     })
 
     // upload
-    it('upload_onUploadProgress', 4, async () => {
+    it('upload_onUploadProgress', 3, async (done: Function) => {
       let cacheDir: string = GlobalContext.getContext().getObject("cacheDir") as string
       let filePath = cacheDir + "/6677.txt";
       let file = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE)
@@ -151,11 +150,12 @@ export default function DiskLruCacheTest() {
         let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
         hilog.info(DOMAIN, TAG, " upload_onUploadProgress averageTime: " + averageTime + ' μs');
         expect(res.data.msg === 'success').assertTrue()
+        done()
       })
     })
 
     // upload_buffer
-    it('upload_with_buffer', 6, async () => {
+    it('upload_with_buffer', 4, async (done: Function) => {
 
       let formData = new FormData()
       let cacheDir: string = GlobalContext.getContext().getObject("cacheDir") as string
@@ -178,6 +178,8 @@ export default function DiskLruCacheTest() {
         formData.append('file', buf2, 'test.txt');
       } catch (err) {
         console.info('err:' + JSON.stringify(err));
+        expect().assertFail()
+        done()
       }
       let context: Context = GlobalContext.getContext().getObject("context") as Context
       let startTime = new Date().getTime()
@@ -187,16 +189,25 @@ export default function DiskLruCacheTest() {
           'Content-Type': 'multipart/form-data'
         },
         context: context,
+        onUploadProgress: (progressEvent: AxiosProgressEvent): void => {
+          if (progressEvent.loaded == progressEvent.total) {
+            expect(true).assertTrue()
+          }
+        }
       }).then((res: AxiosResponse<uploadResultModel>) => {
         let endTime = new Date().getTime()
         let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
         hilog.info(DOMAIN, TAG, " upload_with_buffer averageTime: " + averageTime + ' μs');
-        expect(res.data.msg === 'upload success!').assertTrue()
+        expect(res.data.msg === 'success').assertTrue()
+        done()
+      }).catch((err:AxiosError)=>{
+        hilog.info(DOMAIN, TAG, " upload_with_buffer error: " + JSON.stringify(err));
+        expect().assertFail()
       })
     })
 
     // defaultSetting
-    it('defaultSetting', 2, async () => {
+    it('defaultSetting', 5, async (done: Function) => {
       axios.defaults.baseURL = config.defaultUrl
       axios.defaults.headers['customer-header'] = 'customer-value'
       axios.defaults.method = 'post'
@@ -218,6 +229,7 @@ export default function DiskLruCacheTest() {
             hilog.info(DOMAIN, TAG, " defaultSetting averageTime: " + averageTime + ' μs');
             expect(res.data.msg === '成功')
               .assertTrue()
+            done()
           }
         })
       }
@@ -227,16 +239,16 @@ export default function DiskLruCacheTest() {
 
 
     // interceptors
-    it('interceptors', 5, async () => {
+    it('interceptors', 6, async (done: Function) => {
       let startTime = new Date().getTime()
-      axios.interceptors.request.use((config: InternalAxiosRequestConfig<null>) => {
+      const myRequestInterceptor = axios.interceptors.request.use((config: InternalAxiosRequestConfig<null>) => {
         expect(config.baseURL === config.baseURL).assertTrue()
         return config;
       }, (error: AxiosError) => {
         return Promise.reject(error);
       })
       // response interceptors
-      axios.interceptors.response.use((response: AxiosResponse) => {
+      const myResponseInterceptor = axios.interceptors.response.use((response: AxiosResponse) => {
         response.data = 'hello world'
         return response;
       }, (error: AxiosError) => {
@@ -256,6 +268,9 @@ export default function DiskLruCacheTest() {
             hilog.info(DOMAIN, TAG, " interceptors averageTime: " + averageTime + ' μs');
             expect(res.data === 'hello world')
               .assertTrue()
+            done()
+            axios.interceptors.request.eject(myRequestInterceptor);
+            axios.interceptors.response.eject(myResponseInterceptor);
           }
         })
       }
@@ -264,7 +279,7 @@ export default function DiskLruCacheTest() {
 
 
     // create instance
-    it('create_100', 0, async () => {
+    it('create_100', 7, async (done: Function) => {
       let startTime = new Date().getTime()
       for (let i = 0; i < BASE_COUNT; i++) {
         axios.create({})
@@ -274,6 +289,7 @@ export default function DiskLruCacheTest() {
       hilog.info(DOMAIN, TAG, " create instance averageTime: " + averageTime + ' μs');
       expect(averageTime < BASELINE_REQUEST)
         .assertTrue()
+      done()
     })
   })
 }

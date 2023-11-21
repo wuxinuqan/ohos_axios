@@ -6,10 +6,10 @@
             <policy name="projectPolicy" desc="">
                 <policyitem type="copyright" name="Copyright (c) " path=".*" rule="may" group="defaultGroup" filefilter="copyrightPolicyFilter" desc=""/>
                 <policyitem type="license" name="MIT" path=".*" rule="may" group="defaultGroup" filefilter="defaultPolicyFilter" desc=""/>
+                <policyitem type="filetype" name="!archive" path=".*" rule="must" group="defaultGroup" filefilter="binaryFileTypePolicyFilter" desc=""/>
             </policy>
         </policylist>
         <filefilterlist>
-
             <filefilter name="defaultPolicyFilter" desc="Filters for compatibility，license header policies">
                 <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="*.json5" type="filename"/>
                 <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="*.json5.ftl" type="filename"/>
@@ -36,34 +36,39 @@
                 <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/axios.js" type="filepath"/>
                 <filteritem desc="依赖库" name="entry/oh_modules/.*" type="filepath"/>
             </filefilter>
-                <filefilter
-                    desc="Filters for compatibility，license header policies"
-                    name="copyrightPolicyFilter">
-                    <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="*.json5" type="filename"/>
-                    <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="*.json5.ftl" type="filename"/>
-                    <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="hvigor-wrapper.js" type="filename"/>
-                    <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="hvigorw" type="filename"/>
-                    <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="hvigorw.bat" type="filename"/>
-                    <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="hvigorfile.ts" type="filename"/>
-                    <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="*.json" type="filename"/>
-                    <filteritem desc="license file" name="index" type="filename"/>
-                    <filteritem desc="版权免责声明文件，无需修改" name="index" type="filename"/>
-                    <filteritem desc="license file" name="LICENSE-Apache" type="filepath"/>
-                    <filteritem desc="license file" name="LICENSE-MIT" type="filepath"/>
-                    <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/defaults/.*" type="filepath"/>
-                    <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/helpers/.*" type="filepath"/>
-                    <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/platform/.*" type="filepath"/>
-                    <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/cancel/.*" type="filepath"/>
-                    <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/core/.*" type="filepath"/>
-                    <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/adapters/.*" type="filepath"/>
-                    <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/env/data.js" type="filepath"/>
-                    <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/env/axios.js" type="filepath"/>
-                    <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/utils.js" type="filepath"/>
-                    <filteritem desc="源库文件" name="axios/index.d.cts" type="filepath"/>
-                    <filteritem desc="源库文件" name="axios/index.d.ts" type="filepath"/>
-                    <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/axios.js" type="filepath"/>
-                    <filteritem desc="依赖库" name="entry/oh_modules/.*" type="filepath"/>
-                </filefilter>
+            <filefilter
+                desc="Filters for compatibility，license header policies"
+                name="copyrightPolicyFilter">
+                <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="*.json5" type="filename"/>
+                <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="*.json5.ftl" type="filename"/>
+                <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="hvigor-wrapper.js" type="filename"/>
+                <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="hvigorw" type="filename"/>
+                <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="hvigorw.bat" type="filename"/>
+                <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="hvigorfile.ts" type="filename"/>
+                <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="*.json" type="filename"/>
+                <filteritem desc="license file" name="index" type="filename"/>
+                <filteritem desc="版权免责声明文件，无需修改" name="index" type="filename"/>
+                <filteritem desc="license file" name="LICENSE-Apache" type="filepath"/>
+                <filteritem desc="license file" name="LICENSE-MIT" type="filepath"/>
+                <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/defaults/.*" type="filepath"/>
+                <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/helpers/.*" type="filepath"/>
+                <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/platform/.*" type="filepath"/>
+                <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/cancel/.*" type="filepath"/>
+                <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/core/.*" type="filepath"/>
+                <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/adapters/.*" type="filepath"/>
+                <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/env/data.js" type="filepath"/>
+                <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/env/axios.js" type="filepath"/>
+                <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/utils.js" type="filepath"/>
+                <filteritem desc="源库文件" name="axios/index.d.cts" type="filepath"/>
+                <filteritem desc="源库文件" name="axios/index.d.ts" type="filepath"/>
+                <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/axios.js" type="filepath"/>
+                <filteritem desc="依赖库" name="entry/oh_modules/.*" type="filepath"/>
+            </filefilter>
+            <filefilter
+                desc="Filters for compatibility，license header policies"
+                name="binaryFileTypePolicyFilter">
+                <filteritem desc="资源文件" name="ca.pem" type="filename"/>
+            </filefilter>
         </filefilterlist>
     </oatconfig>
 </configuration>

@@ -15,9 +15,13 @@
 import abilityTest from './Ability.test'
 import AxiosTest from './AxiosTest.test'
 import AxiosConfigTest from './AxiosConfigTest.test'
+import AxiosResponseTest from './AxiosResponseTest.test'
+import AxiosCertificate from './AxiosCertificate.test'
 
 export default function testsuite() {
   abilityTest()
+  AxiosCertificate()
   AxiosTest()
   AxiosConfigTest()
+  AxiosResponseTest()
 }

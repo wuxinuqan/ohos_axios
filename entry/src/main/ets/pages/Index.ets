@@ -12,7 +12,13 @@
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
  */
-import axios, { AxiosError, AxiosResponse, AxiosProgressEvent, InternalAxiosRequestConfig } from '@ohos/axios'
+import axios, {
+  AxiosError,
+  AxiosResponse,
+  AxiosProgressEvent,
+  InternalAxiosRequestConfig,
+  AxiosRequestConfig
+} from '@ohos/axios'
 import { FormData } from '@ohos/axios'
 import fs from '@ohos.file.fs';
 import { idModel, infoModel, uploadModel } from '../types/types'
@@ -23,6 +29,7 @@ axios.defaults.headers['authorization'] = 'customer-auto'
 @Entry
 @Component
 struct Index {
+  scroller: Scroller = new Scroller()
   @State status: string | number = ''
   @State message: string = ''
   @State filename: string = 'blue.jpg'
@@ -36,89 +43,17 @@ struct Index {
   @State uploadUrl: string = 'http://139.9.199.99:3000/tpc/upload'
 
   build() {
-    Column() {
-      Text('axios')
-        .fontSize(28)
-        .fontWeight(700)
-        .fontColor('#000000')
-        .margin({ top: 20, bottom: 25 })
-      Row() {
-        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
-          Text(this.getUrl)
-            .width('75%')
-            .fontSize(14)
-            .fontWeight(700)
-            .fontColor('#000000')
-            .borderStyle(BorderStyle.Solid)
-            .borderWidth(1)
-            .borderColor('#E6E7E8')
-            .padding({ top: 5, bottom: 5, left: 10, right: 10 })
-            .margin({ right: 10 })
-          Button('get').width(120).onClick((e) => {
-            this.get()
-          })
-        }
-      }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
-
-      Row() {
-        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
-          Text(this.postUrl)
-            .width('75%')
-            .fontSize(14)
-            .fontWeight(700)
-            .fontColor('#000000')
-            .borderStyle(BorderStyle.Solid)
-            .borderWidth(1)
-            .borderColor('#E6E7E8')
-            .padding({ top: 5, bottom: 5, left: 10, right: 10 })
-            .margin({ right: 10 })
-          Button('post').width(120).onClick((e) => {
-            this.post()
-          })
-        }
-      }.padding({ left: 20, right: 20, bottom: 10, top: 0 })
-
-      Row() {
-        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
-          Text(this.getUrl)
-            .width('75%')
-            .fontSize(14)
-            .fontWeight(700)
-            .fontColor('#000000')
-            .borderStyle(BorderStyle.Solid)
-            .borderWidth(1)
-            .borderColor('#E6E7E8')
-            .padding({ top: 5, bottom: 5, left: 10, right: 10 })
-            .margin({ right: 10 })
-          Button('拦截器').width(120).onClick((e) => {
-            this.interceptors()
-          })
-        }
-      }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
-
-      Row() {
-        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
-          Text(this.getUrl)
-            .width('75%')
-            .fontSize(14)
-            .fontWeight(700)
-            .fontColor('#000000')
-            .borderStyle(BorderStyle.Solid)
-            .borderWidth(1)
-            .borderColor('#E6E7E8')
-            .padding({ top: 5, bottom: 5, left: 10, right: 10 })
-            .margin({ right: 10 })
-          Button('默认设置').width(120).onClick((e) => {
-            this.defaultSetting()
-          })
-        }
-      }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
-
-      Row() {
-        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
-          Column() {
-            Text(this.downloadUrl)
-              .width('100%')
+    Scroll(this.scroller) {
+      Column() {
+        Text('axios')
+          .fontSize(28)
+          .fontWeight(700)
+          .fontColor('#000000')
+          .margin({ top: 20, bottom: 25 })
+        Row() {
+          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
+            Text(this.getUrl)
+              .width('75%')
               .fontSize(14)
               .fontWeight(700)
               .fontColor('#000000')
@@ -127,72 +62,193 @@ struct Index {
               .borderColor('#E6E7E8')
               .padding({ top: 5, bottom: 5, left: 10, right: 10 })
               .margin({ right: 10 })
-            Progress({ value: this.downloadProgress, type: ProgressType.Linear })
-              .color('#009BE8').width('100%')
-              .margin({ top: 8, right: 10 })
-              .style({ strokeWidth: 10 })
-
-          }.width('75%').borderStyle(BorderStyle.Solid)
-
-          Button('下载').width(120).onClick((e) => {
-            this.download()
-          })
-        }
-      }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
-
-      Row() {
-        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
-          Column() {
-            Text(this.uploadUrl)
-              .width('100%')
-              .fontSize(14)
-              .fontWeight(700)
-              .fontColor('#000000')
-              .borderStyle(BorderStyle.Solid)
-              .borderWidth(1)
-              .borderColor('#E6E7E8')
-              .padding({ top: 5, bottom: 5, left: 10, right: 10 })
-              .margin({ right: 10 })
-            Progress({ value: this.uploadProgress, type: ProgressType.Linear })
-              .color('#009BE8').width('100%')
-              .margin({ top: 8, right: 10 })
-              .style({ strokeWidth: 10 })
-          }.width('75%').borderStyle(BorderStyle.Solid)
-
-          Button('上传').width(120).onClick((e) => {
-            this.upload()
-          })
-        }
-      }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
-
-      Row() {
-        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
-          Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Start, }) {
-            Text("status: " + this.status)
-              .width('100%')
-              .fontSize(14)
-              .fontWeight(700)
-              .fontColor('#000000')
-            Text("data: " + this.message)
-              .width('100%')
-              .fontSize(14)
-              .fontWeight(700)
-              .fontColor('#000000')
+            Button('get').width(120).onClick((e) => {
+              this.get()
+            })
           }
-          .width('75%')
-          .padding(10)
-          .height(200)
-          .margin({ right: 10 })
-          .borderStyle(BorderStyle.Solid)
-          .borderWidth(1)
-          .borderColor('#E6E7E8')
+          .width('100%')
+        }.padding({ left: 20, right: 20, bottom: 20, top: 0 }).width('100%')
 
-          Button('clear').width(120).onClick((e) => {
-            this.clear()
-          })
-        }
-      }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+        Row() {
+          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
+            Text(this.postUrl)
+              .width('75%')
+              .fontSize(14)
+              .fontWeight(700)
+              .fontColor('#000000')
+              .borderStyle(BorderStyle.Solid)
+              .borderWidth(1)
+              .borderColor('#E6E7E8')
+              .padding({ top: 5, bottom: 5, left: 10, right: 10 })
+              .margin({ right: 10 })
+            Button('post').width(120).onClick((e) => {
+              this.post()
+            })
+          }
+        }.padding({ left: 20, right: 20, bottom: 10, top: 0 })
+
+        Row() {
+          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
+            Text(this.getUrl)
+              .width('75%')
+              .fontSize(14)
+              .fontWeight(700)
+              .fontColor('#000000')
+              .borderStyle(BorderStyle.Solid)
+              .borderWidth(1)
+              .borderColor('#E6E7E8')
+              .padding({ top: 5, bottom: 5, left: 10, right: 10 })
+              .margin({ right: 10 })
+            Button('拦截器').width(120).onClick((e) => {
+              this.interceptors()
+            })
+          }
+        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+
+        Row() {
+          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
+            Text(this.getUrl)
+              .width('75%')
+              .fontSize(14)
+              .fontWeight(700)
+              .fontColor('#000000')
+              .borderStyle(BorderStyle.Solid)
+              .borderWidth(1)
+              .borderColor('#E6E7E8')
+              .padding({ top: 5, bottom: 5, left: 10, right: 10 })
+              .margin({ right: 10 })
+            Button('默认设置').width(120).onClick((e) => {
+              this.defaultSetting()
+            })
+          }
+        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+
+        Row() {
+          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
+            Column() {
+              Text(this.downloadUrl)
+                .width('100%')
+                .fontSize(14)
+                .fontWeight(700)
+                .fontColor('#000000')
+                .borderStyle(BorderStyle.Solid)
+                .borderWidth(1)
+                .borderColor('#E6E7E8')
+                .padding({ top: 5, bottom: 5, left: 10, right: 10 })
+                .margin({ right: 10 })
+              Progress({ value: this.downloadProgress, type: ProgressType.Linear })
+                .color('#009BE8').width('100%')
+                .margin({ top: 8, right: 10 })
+                .style({ strokeWidth: 10 })
+
+            }.width('75%').borderStyle(BorderStyle.Solid)
+
+            Button('下载').width(120).onClick((e) => {
+              this.download()
+            })
+          }
+        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+
+        Row() {
+          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
+            Column() {
+              Text(this.uploadUrl)
+                .width('100%')
+                .fontSize(14)
+                .fontWeight(700)
+                .fontColor('#000000')
+                .borderStyle(BorderStyle.Solid)
+                .borderWidth(1)
+                .borderColor('#E6E7E8')
+                .padding({ top: 5, bottom: 5, left: 10, right: 10 })
+                .margin({ right: 10 })
+              Progress({ value: this.uploadProgress, type: ProgressType.Linear })
+                .color('#009BE8').width('100%')
+                .margin({ top: 8, right: 10 })
+                .style({ strokeWidth: 10 })
+            }.width('75%').borderStyle(BorderStyle.Solid)
+
+            Button('上传').width(120).onClick((e) => {
+              this.upload()
+            })
+          }
+        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+
+        Row() {
+          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
+            Column() {
+              Text(this.uploadUrl)
+                .width('100%')
+                .fontSize(14)
+                .fontWeight(700)
+                .fontColor('#000000')
+                .borderStyle(BorderStyle.Solid)
+                .borderWidth(1)
+                .borderColor('#E6E7E8')
+                .padding({ top: 5, bottom: 5, left: 10, right: 10 })
+                .margin({ right: 10 })
+            }.width('75%').borderStyle(BorderStyle.Solid)
+
+            Button('设置单向证书').width(120).onClick((e) => {
+              this.settingCaPath()
+            })
+          }
+        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+
+        Row() {
+          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
+            Column() {
+              Text(this.uploadUrl)
+                .width('100%')
+                .fontSize(14)
+                .fontWeight(700)
+                .fontColor('#000000')
+                .borderStyle(BorderStyle.Solid)
+                .borderWidth(1)
+                .borderColor('#E6E7E8')
+                .padding({ top: 5, bottom: 5, left: 10, right: 10 })
+                .margin({ right: 10 })
+            }.width('75%').borderStyle(BorderStyle.Solid)
+
+            Button('设置响应类型').width(120).onClick((e) => {
+              this.settingResponseType()
+            })
+          }
+        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+
+        Row() {
+          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
+            Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Start, }) {
+              Text("status: " + this.status)
+                .width('100%')
+                .fontSize(14)
+                .fontWeight(700)
+                .fontColor('#000000')
+              Text("data: " + this.message)
+                .width('100%')
+                .fontSize(14)
+                .fontWeight(700)
+                .fontColor('#000000')
+            }
+            .width('75%')
+            .padding(10)
+            .height(200)
+            .margin({ right: 10 })
+            .borderStyle(BorderStyle.Solid)
+            .borderWidth(1)
+            .borderColor('#E6E7E8')
+
+            Button('clear').width(120).onClick((e) => {
+              this.clear()
+            })
+          }
+        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+
+      }
+
     }
+    .scrollable(ScrollDirection.Vertical) // 滚动方向纵向
+    .scrollBar(BarState.On) // 滚动条常驻显示
   }
 
   // get请求
@@ -202,6 +258,7 @@ struct Index {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
     }).catch((err: AxiosError) => {
+      this.status = ''
       this.message = err.message;
     })
   }
@@ -324,6 +381,54 @@ struct Index {
     }).then((res: AxiosResponse<uploadModel>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
+    }).catch((err: AxiosError) => {
+      this.status = ''
+      this.message = err.message;
+    })
+  }
+
+  // 设置单向证书
+  settingCaPath() {
+    this.clear()
+    let context: Context = getContext(this);
+    context.resourceManager.getRawFileContent("ca.pem", (error, value: Uint8Array) => {
+      if (error != null) {
+        console.log("error is " + error);
+      } else {
+        let filesDir: string = context.filesDir
+        let filePath = filesDir + "/ca.pem";
+        let file = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+        fs.writeSync(file.fd, value.buffer);
+        fs.fsyncSync(file.fd);
+        fs.closeSync(file);
+
+        axios<infoModel, AxiosResponse<infoModel>, null>({
+          url: 'https://1.94.37.200:8080/user/getUserByUuid?userUuid=1',
+          method: 'get',
+          caPath: filePath,
+        }).then((res: AxiosResponse<infoModel>) => {
+          this.status = res ? res.status : '';
+          this.message = res ? JSON.stringify(res.data) : '';
+        }).catch((err: AxiosError) => {
+          this.status = '';
+          this.message = err.message;
+        })
+      }
+    });
+  }
+
+  // 设置响应类型
+  settingResponseType() {
+    this.clear()
+    axios({
+      url: this.getUrl,
+      method: 'get',
+      responseType: 'array_buffer'
+    }).then((res: AxiosResponse) => {
+      this.status = res ? res.status : '';
+      if (res.data instanceof ArrayBuffer) {
+        this.message = res ? 'responseType设置成功' : '';
+      }
     }).catch((err: AxiosError) => {
       this.status = ''
       this.message = err.message;

@@ -19,24 +19,56 @@ import buildFullPath from '../../../lib/core/buildFullPath'
 import settle from "../../../lib/core/settle"
 import AxiosError from '../../../lib/core/AxiosError'
 import http from '@ohos.net.http'
+import utils from '../../utils'
 
-export default (config, resolve, reject) => {
-    let requestData = config.data;
-    let fullPath = buildFullPath(config.baseURL, config.url);
-
-    // 每一个httpRequest对应一个http请求任务，不可复用
-    let httpRequest = http.createHttp();
-
+function setOptions(config){
     let options = {
         method: config.method.toUpperCase(),
         header: config.headers, // 开发者根据自身业务需要添加header字段
     }
-    if (requestData) { // 当使用POST请求时此字段用于传递内容
-        options.extraData = requestData
+    // 设置请求体
+    if (!utils.isUndefined(config.data)) { // 当使用POST请求时此字段用于传递内容
+        options.extraData = config.data
     }
-    if (config.timeout && typeof (config.timeout) === 'number') {
+    // 设置读取超时
+    if (utils.isNumber(config.timeout)) {
         options.readTimeout = config.timeout
     }
+    // 设置responseType
+    if(!utils.isUndefined(config.responseType)){
+        let responseType = config.responseType.toUpperCase()
+        switch (responseType) {
+            case 'STRING':
+                options.expectDataType = 0
+                break;
+            case 'OBJECT':
+                options.expectDataType = 1
+                break;
+            case 'ARRAY_BUFFER':
+                options.expectDataType = 2
+                break;
+        }
+    }
+
+    // 设置优先级
+    if(utils.isNumber(config.priority)){
+        options.priority = config.priority
+    }
+    // 设置caPath
+    if(config.caPath){
+        options.caPath = config.caPath
+    }
+    return options
+}
+
+
+export default (config, resolve, reject) => {
+    let fullPath = buildFullPath(config.baseURL, config.url);
+
+    // 每一个httpRequest对应一个http请求任务，不可复用
+    let httpRequest = http.createHttp();
+    let options = setOptions(config)
+
     if (!fullPath) {
         reject(new AxiosError("Cannot read properties of url!", AxiosError.ERR_BAD_OPTION, config, httpRequest, httpRequest));
         return

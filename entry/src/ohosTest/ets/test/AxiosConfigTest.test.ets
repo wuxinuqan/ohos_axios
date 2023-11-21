@@ -13,10 +13,10 @@
  * all copies or substantial portions of the Software.
  */
 import hilog from '@ohos.hilog';
-import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from '@ohos/hypium'
+import { describe, beforeAll, it, expect } from '@ohos/hypium'
 import axios from '@ohos/axios';
-import { AxiosRequestConfig, Axios, AxiosResponse } from '@ohos/axios'
-import { normalResultModel, postDataModel } from '../../../main/ets/types/types'
+import { AxiosRequestConfig, AxiosResponse } from '@ohos/axios'
+import { normalResultModel, postDataModel, } from '../../../main/ets/types/types'
 
 export default function AxiosConfigTest() {
   let config: AxiosRequestConfig;
@@ -28,8 +28,6 @@ export default function AxiosConfigTest() {
     const DOMAIN = 0x0001
 
     beforeAll(() => {
-      // Presets an action, which is performed only once before all test cases of the test suite start.
-      // This API supports only one parameter: preset action function.
       config = {
         url: '/knowledge/college/searchCollege',
         method: 'post',
@@ -46,7 +44,8 @@ export default function AxiosConfigTest() {
       }
     })
     // config url
-    it('url', 0, async () => {
+    it('url', 0, async (done: Function) => {
+
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
         axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
@@ -56,8 +55,8 @@ export default function AxiosConfigTest() {
             let endTime = new Date().getTime()
             let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
             hilog.info(DOMAIN, TAG, " url averageTime: " + averageTime + ' μs');
-            expect(res.config.url === config)
-              .assertTrue()
+            expect(res.config.url === config.url).assertTrue()
+            done()
           }
         })
       }
@@ -65,7 +64,7 @@ export default function AxiosConfigTest() {
     })
 
     // config data
-    it('method', 1, async () => {
+    it('method', 1, async (done: Function) => {
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
         axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
@@ -77,6 +76,7 @@ export default function AxiosConfigTest() {
             hilog.info(DOMAIN, TAG, " method averageTime: " + averageTime + ' μs');
             expect(res.config.method === config.method)
               .assertTrue()
+            done()
           }
         })
       }
@@ -84,7 +84,7 @@ export default function AxiosConfigTest() {
     })
 
     // config headers
-    it('baseURL', 2, async () => {
+    it('baseURL', 2, async (done: Function) => {
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
         axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
@@ -92,10 +92,11 @@ export default function AxiosConfigTest() {
             configUrlTest(index + 1)
           } else {
             let endTime = new Date().getTime()
-            let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
+            let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
             hilog.info(DOMAIN, TAG, " baseURL averageTime: " + averageTime + ' μs');
             expect(res.config.baseURL === config.baseURL)
               .assertTrue()
+            done()
           }
         })
       }
@@ -103,7 +104,7 @@ export default function AxiosConfigTest() {
     })
 
     // config headers
-    it('headers', 3, async () => {
+    it('headers', 3, async (done: Function) => {
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
         axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
@@ -111,10 +112,11 @@ export default function AxiosConfigTest() {
             configUrlTest(index + 1)
           } else {
             let endTime = new Date().getTime()
-            let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
+            let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
             hilog.info(DOMAIN, TAG, " headers averageTime: " + averageTime + ' μs');
             expect(res && res.config && res.config.headers && config && config.headers && (res.config.headers['Content-Type'] === config.headers['Content-Type']))
               .assertTrue()
+            done()
           }
         })
       }
@@ -122,7 +124,7 @@ export default function AxiosConfigTest() {
     })
 
     // config timeout
-    it('timeout', 4, async () => {
+    it('timeout', 4, async (done: Function) => {
       let startTime = new Date().getTime()
       axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
         let endTime = new Date().getTime()
@@ -130,6 +132,7 @@ export default function AxiosConfigTest() {
         hilog.info(DOMAIN, TAG, " timeout averageTime: " + averageTime + ' μs');
         expect(res.config.timeout === config.timeout)
           .assertTrue()
+        done()
       })
     })
   })
