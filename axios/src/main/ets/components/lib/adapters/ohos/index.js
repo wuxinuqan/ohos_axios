@@ -20,9 +20,12 @@ import fs from '@ohos.file.fs';
 import FormData from '../../env/classes/FormData.js'
 
 const isXHRAdapterSupported = true
+
 export default isXHRAdapterSupported && function (config) {
     return new Promise(function (resolve, reject) {
-        if (config.data && config.data instanceof FormData && config.method.toUpperCase() === 'POST') {
+        if (config.data && config.context
+            && config.data instanceof FormData
+            && config.method.toUpperCase() === 'POST') {
             // 上传
             upload(config, resolve, reject);
         } else if (config.filePath && config.method.toUpperCase() === 'GET') {
