@@ -25,6 +25,7 @@ function setOptions(config){
     let options = {
         method: config.method.toUpperCase(),
         header: config.headers, // 开发者根据自身业务需要添加header字段
+        maxLimit: -1 // 默认放开http request的5MB限制，在axios层的maxBodyLength进行长度限制
     }
     // 设置请求体
     if (!utils.isUndefined(config.data)) { // 当使用POST请求时此字段用于传递内容
