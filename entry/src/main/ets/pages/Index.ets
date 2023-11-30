@@ -25,7 +25,6 @@ import { idModel, infoModel, uploadModel } from '../types/types'
 
 axios.defaults.headers['authorization'] = 'customer-auto'
 
-
 @Entry
 @Component
 struct Index {
@@ -36,11 +35,13 @@ struct Index {
   @State progress: string = ''
   @State downloadProgress: number = 0
   @State uploadProgress: number = 0
-  @State baseUrl: string = 'http://139.9.199.99:3000'
-  @State getUrl: string = 'http://139.9.199.99:3000/tpc/get'
-  @State postUrl: string = 'http://139.9.199.99:3000/tpc/post'
-  @State downloadUrl: string = 'http://139.9.199.99:3000/tpc/download/blue.jpg'
-  @State uploadUrl: string = 'http://139.9.199.99:3000/tpc/upload'
+  baseUrl: string = 'http://139.9.199.99:3000'
+  getUrl: string = 'http://139.9.199.99:3000/tpc/get'
+  postUrl: string = 'http://139.9.199.99:3000/tpc/post'
+  downloadUrl: string = 'http://139.9.199.99:3000/tpc/download/blue.jpg'
+  uploadUrl: string = 'http://139.9.199.99:3000/tpc/upload'
+  clientCert_noPassword: string = 'https://1.94.37.200:8443/user/getUserByUuid?userUuid=1'
+  clientCert_hasPassword: string = 'https://1.94.37.200:9090/user/getUserByUuid?userUuid=1'
 
   build() {
     Scroll(this.scroller) {
@@ -177,7 +178,7 @@ struct Index {
         Row() {
           Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
             Column() {
-              Text(this.uploadUrl)
+              Text(this.clientCert_noPassword)
                 .width('100%')
                 .fontSize(14)
                 .fontWeight(700)
@@ -189,8 +190,29 @@ struct Index {
                 .margin({ right: 10 })
             }.width('75%').borderStyle(BorderStyle.Solid)
 
-            Button('设置单向证书').width(120).onClick((e) => {
-              this.settingCaPath()
+            Button('双向校验-无密码').width(120).onClick((e) => {
+              this.settingClientCert()
+            })
+          }
+        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+
+        Row() {
+          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
+            Column() {
+              Text(this.clientCert_hasPassword)
+                .width('100%')
+                .fontSize(14)
+                .fontWeight(700)
+                .fontColor('#000000')
+                .borderStyle(BorderStyle.Solid)
+                .borderWidth(1)
+                .borderColor('#E6E7E8')
+                .padding({ top: 5, bottom: 5, left: 10, right: 10 })
+                .margin({ right: 10 })
+            }.width('75%').borderStyle(BorderStyle.Solid)
+
+            Button('双向校验_有密码').width(120).onClick((e) => {
+              this.settingClientCert_password()
             })
           }
         }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
@@ -245,7 +267,6 @@ struct Index {
         }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
 
       }
-
     }
     .scrollable(ScrollDirection.Vertical) // 滚动方向纵向
     .scrollBar(BarState.On) // 滚动条常驻显示
@@ -387,40 +408,133 @@ struct Index {
     })
   }
 
-  // 设置单向证书
-  settingCaPath() {
+  // 设置双向证书校验(无密码）
+  settingClientCert() {
     this.clear()
-    let context: Context = getContext(this);
-    context.resourceManager.getRawFileContent("ca.pem", (error, value: Uint8Array) => {
-      if (error != null) {
-        console.log("error is " + error);
-      } else {
+
+    let path_ca = '' // 根证书路径
+    let path_client = '' // 客户端证书路径
+    let path_key = '' // 客户端密码路径
+
+    // 获取根证书、客户端证书、客户端密码沙箱路径
+    try {
+      let context: Context = getContext(this);
+      let ca: Uint8Array = context.resourceManager.getRawFileContentSync("oneWayAuth/ca.p12");
+      let client: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_noPassword/p12/client.p12");
+      let key: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_noPassword/p12/client.key");
+
+      if (ca != null) {
         let filesDir: string = context.filesDir
-        let filePath = filesDir + "/ca.pem";
-        let file = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-        fs.writeSync(file.fd, value.buffer);
+        path_ca = filesDir + "/ca.crt";
+        let file = fs.openSync(path_ca, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+        fs.writeSync(file.fd, ca.buffer);
         fs.fsyncSync(file.fd);
         fs.closeSync(file);
-
-        axios<infoModel, AxiosResponse<infoModel>, null>({
-          url: 'https://1.94.37.200:8080/user/getUserByUuid?userUuid=1',
-          method: 'get',
-          caPath: filePath,
-        }).then((res: AxiosResponse<infoModel>) => {
-          this.status = res ? res.status : '';
-          this.message = res ? JSON.stringify(res.data) : '';
-        }).catch((err: AxiosError) => {
-          this.status = '';
-          this.message = err.message;
-        })
       }
-    });
+      if (client != null) {
+        let filesDir: string = context.filesDir
+        path_client = filesDir + "/client.p12";
+        let file = fs.openSync(path_client, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+        fs.writeSync(file.fd, client.buffer);
+        fs.fsyncSync(file.fd);
+        fs.closeSync(file);
+      }
+      if (key != null) {
+        let filesDir: string = context.filesDir
+        path_key = filesDir + "/client.key";
+        let file = fs.openSync(path_key, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+        fs.writeSync(file.fd, key.buffer);
+        fs.fsyncSync(file.fd);
+        fs.closeSync(file);
+      }
+    } catch (err) {
+      console.info('run error: ', JSON.stringify(err))
+    }
+
+    axios<infoModel, AxiosResponse<infoModel>, null>({
+      url: this.clientCert_noPassword,
+      method: 'get',
+      caPath: path_ca,
+      clientCert: {
+        certPath: path_client,
+        certType: 'p12',
+        keyPath: path_key,
+      }
+    }).then((res: AxiosResponse<infoModel>) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
+    }).catch((err: AxiosError) => {
+      this.status = '';
+      this.message = err.message;
+    })
+  }
+
+  // 设置双向证书校验(有密码）
+  settingClientCert_password() {
+    this.clear()
+
+    let path_ca = '' // 根证书路径
+    let path_client = '' // 客户端证书路径
+    let path_key = '' // 客户端密码路径
+
+    // 获取根证书、客户端证书、客户端密码沙箱路径
+    try {
+      let context: Context = getContext(this);
+      let ca: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_hasPassword/ca.crt");
+      let client: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_hasPassword/pem/client.pem");
+      let key: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_hasPassword/pem/client.key");
+
+      if (ca != null) {
+        let filesDir: string = context.filesDir
+        path_ca = filesDir + "/ca.crt";
+        let file = fs.openSync(path_ca, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+        fs.writeSync(file.fd, ca.buffer);
+        fs.fsyncSync(file.fd);
+        fs.closeSync(file);
+      }
+      if (client != null) {
+        let filesDir: string = context.filesDir
+        path_client = filesDir + "/client.pem";
+        let file = fs.openSync(path_client, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+        fs.writeSync(file.fd, client.buffer);
+        fs.fsyncSync(file.fd);
+        fs.closeSync(file);
+      }
+      if (key != null) {
+        let filesDir: string = context.filesDir
+        path_key = filesDir + "/client.key";
+        let file = fs.openSync(path_key, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+        fs.writeSync(file.fd, key.buffer);
+        fs.fsyncSync(file.fd);
+        fs.closeSync(file);
+      }
+    } catch (err) {
+      console.info('run error:', JSON.stringify(err))
+    }
+
+    axios<infoModel, AxiosResponse<infoModel>, null>({
+      url: this.clientCert_hasPassword,
+      method: 'get',
+      caPath: path_ca,
+      clientCert: {
+        certPath: path_client,
+        certType: 'pem',
+        keyPath: path_key,
+        keyPasswd: '123456'
+      }
+    }).then((res: AxiosResponse<infoModel>) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
+    }).catch((err: AxiosError) => {
+      this.status = '';
+      this.message = err.message;
+    })
   }
 
   // 设置响应类型
   settingResponseType() {
     this.clear()
-    axios({
+    axios<string, AxiosResponse<string>, null>({
       url: this.getUrl,
       method: 'get',
       responseType: 'array_buffer'

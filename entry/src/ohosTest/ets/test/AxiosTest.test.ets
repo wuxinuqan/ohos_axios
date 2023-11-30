@@ -237,7 +237,6 @@ export default function DiskLruCacheTest() {
       configUrlTest(0)
     })
 
-
     // interceptors
     it('interceptors', 6, async (done: Function) => {
       let startTime = new Date().getTime()
@@ -277,7 +276,6 @@ export default function DiskLruCacheTest() {
       configUrlTest(0)
     })
 
-
     // create instance
     it('create_100', 7, async (done: Function) => {
       let startTime = new Date().getTime()
@@ -290,6 +288,25 @@ export default function DiskLruCacheTest() {
       expect(averageTime < BASELINE_REQUEST)
         .assertTrue()
       done()
+    })
+
+    // create instance
+    it('formData', 8, async (done: Function) => {
+      let formData = new Map([
+        ['sign', 'tes']
+      ])
+      let startTime = new Date().getTime()
+        axios.post(config.postUrl, formData,{
+          url: config.getUrl,
+          headers: { 'Content-Type': 'multipart/form-data' },
+        }).then((res: AxiosResponse<string>) => {
+            let endTime = new Date().getTime()
+            let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
+            hilog.info(DOMAIN, TAG, " interceptors averageTime: " + averageTime + ' μs');
+            expect(res.status === 200)
+              .assertTrue()
+            done()
+        })
     })
   })
 }

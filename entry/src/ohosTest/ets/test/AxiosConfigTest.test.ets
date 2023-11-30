@@ -63,7 +63,7 @@ export default function AxiosConfigTest() {
       configUrlTest(0)
     })
 
-    // config data
+    // config method
     it('method', 1, async (done: Function) => {
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
@@ -83,7 +83,7 @@ export default function AxiosConfigTest() {
       configUrlTest(0)
     })
 
-    // config headers
+    // config baseURL
     it('baseURL', 2, async (done: Function) => {
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
