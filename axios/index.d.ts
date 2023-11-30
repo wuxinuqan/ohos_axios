@@ -225,6 +225,18 @@ export type responseEncoding =
     | 'utf8' | 'UTF8'
     | 'utf16le' | 'UTF16LE';
 
+export type CertType =
+  | 'pem' | 'PEM'
+  | 'der' | 'DER'
+  | 'p12' | 'P12'
+
+export interface ClientCert {
+  certPath: string;
+  certType?: CertType;
+  keyPath?: string;
+  keyPasswd?: string;
+}
+
 export interface TransitionalOptions {
   silentJSONParsing?: boolean;
   forcedJSONParsing?: boolean;
@@ -341,8 +353,9 @@ export interface AxiosRequestConfig<D = any> {
   context?: any;
   filePath?: string;
   formSerializer?: FormSerializerOptions;
-  priority?: number,
+  priority?: number;
   caPath?: string;
+  clientCert?: ClientCert;
 }
 
 // Alias

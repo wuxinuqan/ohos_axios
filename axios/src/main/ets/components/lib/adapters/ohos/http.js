@@ -59,6 +59,10 @@ function setOptions(config){
     if(config.caPath){
         options.caPath = config.caPath
     }
+    // 设置客户端证书
+    if(!utils.isUndefined(config.clientCert)){
+        options.clientCert = config.clientCert
+    }
     return options
 }
 
@@ -79,7 +83,7 @@ export default (config, resolve, reject) => {
     }
     httpRequest.request(
         // 填写http请求的url地址，可以带参数也可以不带参数。URL地址需要开发者自定义。GET请求的参数可以在extraData中指定
-    buildURL(fullPath, config.params, config.paramsSerializer), options
+        buildURL(fullPath, config.params, config.paramsSerializer), options
         , (err, data) => {
         if (!err) {
             let response = {

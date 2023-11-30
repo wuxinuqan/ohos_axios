@@ -283,6 +283,15 @@ const instance = axios.create({
     // 如果设置了此参数，系统将使用用户指定路径的CA证书，(开发者需保证该路径下CA证书的可访问性)，否则将使用系统预设CA证书，系统预设CA证书位置：/etc/ssl/certs/cacert.pem。证书路径为沙箱映射路径（开发者可通过Global.getContext().filesDir获取应用沙箱路径）。目前仅支持后缀名为.pem的文本格式证书。
     caPath: '',
 
+    // 客户端证书的clientCert字段，包括4个属性：
+    // 客户端证书（cert）、客户端证书类型（certType）、证书私钥（key）和密码短语（keyPasswd）。
+    clientCert:{
+        certPath: '',  // 客户端证书路径
+        certType: '',  // 客户端证书类型，包括pem、der、p12三种
+        keyPath: '',   // 证书私钥路径
+        keyPasswd: ''  // 密码短语
+    }
+
     // 优先级，范围[1,1000]，默认是1，值越大，优先级越高；
     priority: 1,
 
@@ -452,33 +461,43 @@ instance.interceptors.request.use((config:InternalAxiosRequestConfig)=> {/*...*/
    // 处理请求成功的逻辑
   })
 ```
-### 指定自定义证书路径
-将证书放置在resoueces rawfile目录下，目前仅支持后缀名为.pem的文本格式证书。
-```javascript
-  let context: Context = getContext(this);
-    context.resourceManager.getRawFileContent("ca.pem", (error, value: Uint8Array) => {
-      if (error != null) {
-        console.log("error is " + error);
-      } else {
-        let filesDir: string = context.filesDir
-        let filePath = filesDir + "/ca.pem";
-        let file = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-        fs.writeSync(file.fd, value.buffer);
-        fs.fsyncSync(file.fd);
-        fs.closeSync(file);
 
-        axios<infoModel, AxiosResponse<infoModel>, null>({
-          url: 'https://1.94.37.200:8080/user/getUserByUuid?userUuid=1',
-          method: 'get',
-          caPath: filePath,
-        }).then((res: AxiosResponse<infoModel>) => {
-          // 
-        }).catch((err: AxiosError) => {
-          //
-        })
-      }
-    });
+### 自定义ca证书
+
+```javascript
+  axios<infoModel, AxiosResponse<infoModel>, null>({
+    url: 'https://www.xxx.com/xx',
+    method: 'get',
+    caPath: '', //ca证书路径
+  }).then((res: AxiosResponse<infoModel>) => {
+    // 
+  }).catch((err: AxiosError) => {
+    //
+  })
 ```
+
+### 自定义客户端证书
+
+```javascript
+  axios<infoModel, AxiosResponse<infoModel>, null>({
+    url: 'https://www.xxx.com/xx',
+    method: 'get',
+    caPath: '', //ca证书路径
+    clientCert: {
+        certPath: '', //客户端证书路径
+        certType: 'p12', // 客户端证书类型，包括pem、der、p12三种
+        keyPath: '', //客户端私钥路径
+        keyPasswd: '' // 密码
+      }
+  }).then((res: AxiosResponse<infoModel>) => {
+    // 
+  }).catch((err: AxiosError) => {
+    //
+  })
+```
+
+
+
 ### 上传下载文件
 #### 上传文件示例
 - 上传文件需要单独导入FormData模块
@@ -630,7 +649,9 @@ axios.get<string, AxiosResponse<string>, null>('/user/12345')
 ## 约束与限制
 
 在下述版本验证通过：
-DevEco Studio: 4.0 Release(4.0.3.413), SDK: API10(4.0.10.3)
+DevEco Studio: 4.0 Release(4.0.3.413), SDK: API11(4.1.3.3)
+
+> 注意：除双向证书验证及证书锁定功能必须使用API11外，其余功能支持API9、API10
 
 ## 目录结构
 ```javascript

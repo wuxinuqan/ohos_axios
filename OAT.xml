@@ -35,6 +35,8 @@
                 <filteritem desc="源库文件" name="axios/index.d.ts" type="filepath"/>
                 <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/axios.js" type="filepath"/>
                 <filteritem desc="依赖库" name="entry/oh_modules/.*" type="filepath"/>
+                <filteritem desc="资源文件" name="entry/src/main/resources/rawfile/.*" type="filepath"/>
+                <filteritem desc="资源文件" name="entry/src/ohosTest/resources/rawfile/.*" type="filepath"/>
             </filefilter>
             <filefilter
                 desc="Filters for compatibility，license header policies"
@@ -63,11 +65,14 @@
                 <filteritem desc="源库文件" name="axios/index.d.ts" type="filepath"/>
                 <filteritem desc="源库文件" name="axios/src/main/ets/components/lib/axios.js" type="filepath"/>
                 <filteritem desc="依赖库" name="entry/oh_modules/.*" type="filepath"/>
+                <filteritem desc="资源文件" name="entry/src/main/resources/rawfile/.*" type="filepath"/>
+                <filteritem desc="资源文件" name="entry/src/ohosTest/resources/rawfile/.*" type="filepath"/>
             </filefilter>
             <filefilter
                 desc="Filters for compatibility，license header policies"
                 name="binaryFileTypePolicyFilter">
-                <filteritem desc="资源文件" name="ca.pem" type="filename"/>
+                <filteritem desc="资源文件" name="entry/src/main/resources/rawfile/.*" type="filepath"/>
+                <filteritem desc="资源文件" name="entry/src/ohosTest/resources/rawfile/.*" type="filepath"/>
             </filefilter>
         </filefilterlist>
     </oatconfig>
