@@ -42,6 +42,8 @@ struct Index {
   uploadUrl: string = 'http://139.9.199.99:3000/tpc/upload'
   clientCert_noPassword: string = 'https://1.94.37.200:8443/user/getUserByUuid?userUuid=1'
   clientCert_hasPassword: string = 'https://1.94.37.200:9090/user/getUserByUuid?userUuid=1'
+  proxyUrl: string = 'https://www.baidu.com/'
+
 
   build() {
     Scroll(this.scroller) {
@@ -234,6 +236,27 @@ struct Index {
 
             Button('设置响应类型').width(120).onClick((e) => {
               this.settingResponseType()
+            })
+          }
+        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+
+        Row() {
+          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
+            Column() {
+              Text(this.proxyUrl)
+                .width('100%')
+                .fontSize(14)
+                .fontWeight(700)
+                .fontColor('#000000')
+                .borderStyle(BorderStyle.Solid)
+                .borderWidth(1)
+                .borderColor('#E6E7E8')
+                .padding({ top: 5, bottom: 5, left: 10, right: 10 })
+                .margin({ right: 10 })
+            }.width('75%').borderStyle(BorderStyle.Solid)
+
+            Button('设置代理').width(120).onClick((e) => {
+              this.settingProxy()
             })
           }
         }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
@@ -543,6 +566,26 @@ struct Index {
       if (res.data instanceof ArrayBuffer) {
         this.message = res ? 'responseType设置成功' : '';
       }
+    }).catch((err: AxiosError) => {
+      this.status = ''
+      this.message = err.message;
+    })
+  }
+
+  // 设置代理
+  settingProxy() {
+    this.clear()
+    axios<string, AxiosResponse<string>, null>({
+      url: this.proxyUrl,
+      method: 'get',
+      proxy: {
+        host: '1.94.37.200',
+        port: 6443,
+        exclusionList: []
+      }
+    }).then((res: AxiosResponse) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
     }).catch((err: AxiosError) => {
       this.status = ''
       this.message = err.message;

@@ -63,8 +63,13 @@ function setOptions(config){
     if(!utils.isUndefined(config.clientCert)){
         options.clientCert = config.clientCert
     }
+    // 设置代理
+    if(!utils.isUndefined(config.proxy)){
+        options.usingProxy = config.proxy
+    }
     return options
 }
+
 
 
 export default (config, resolve, reject) => {

@@ -17,6 +17,7 @@ import AxiosTest from './AxiosTest.test'
 import AxiosConfigTest from './AxiosConfigTest.test'
 import AxiosResponseTest from './AxiosResponseTest.test'
 import AxiosCertificate from './AxiosCertificate.test'
+import AxiosProxyTest from './AxiosProxyTest.test'
 
 export default function testsuite() {
   abilityTest()
@@ -24,4 +25,5 @@ export default function testsuite() {
   AxiosTest()
   AxiosConfigTest()
   AxiosResponseTest()
+  AxiosProxyTest()
 }
