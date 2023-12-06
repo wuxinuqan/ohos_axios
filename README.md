@@ -298,6 +298,16 @@ const instance = axios.create({
     //  `responseType` 指定返回数据的类型，默认无此字段。如果设置了此参数，系统将优先返回指定的类型。
     // 选项包括: string:字符串类型; object:对象类型; array_buffer:二进制数组类型。
     responseType: 'string', 
+
+    //  `proxy`
+    // 是否使用HTTP代理，默认为false，不使用代理。
+    // 当usingProxy为布尔类型true时，使用默认网络代理。
+    // 当usingProxy为HttpProxy类型时，使用指定网络代理。
+    proxy: {
+        host: 'xx', // Host port
+        port: xx, // Host port
+        exclusionList: [] // Do not use a blocking list for proxy servers
+    }
     
     // `onUploadProgress` 允许为上传处理进度事件，上传文件必须设置该事件
     onUploadProgress: function (progressEvent) {
@@ -469,7 +479,7 @@ instance.interceptors.request.use((config:InternalAxiosRequestConfig)=> {/*...*/
     url: 'https://www.xxx.com/xx',
     method: 'get',
     caPath: '', //ca证书路径
-  }).then((res: AxiosResponse<infoModel>) => {
+  }).then((res: AxiosResponse) => {
     // 
   }).catch((err: AxiosError) => {
     //
@@ -489,11 +499,28 @@ instance.interceptors.request.use((config:InternalAxiosRequestConfig)=> {/*...*/
         keyPath: '', //客户端私钥路径
         keyPasswd: '' // 密码
       }
-  }).then((res: AxiosResponse<infoModel>) => {
+  }).then((res: AxiosResponse) => {
     // 
   }).catch((err: AxiosError) => {
     //
   })
+```
+
+### 设置代理
+```javascript
+    axios<string, AxiosResponse<string>, null>({
+      url: 'xxx',
+      method: 'get',
+      proxy:{
+        host: 'xxx',
+        port: xx,
+        exclusionList: []
+      }
+    }).then((res: AxiosResponse) => {
+      // 
+    }).catch((err: AxiosError) => {
+      //
+    })
 ```
 
 

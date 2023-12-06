@@ -119,11 +119,7 @@ export interface AxiosBasicCredentials {
 export interface AxiosProxyConfig {
   host: string;
   port: number;
-  auth?: {
-    username: string;
-    password: string;
-  };
-  protocol?: string;
+  exclusionList: Array<string>;
 }
 
 export enum HttpStatusCode {
@@ -344,7 +340,7 @@ export interface AxiosRequestConfig<D = any> {
   // socketPath?: string | null;
   // httpAgent?: any;
   // httpsAgent?: any;
-  // proxy?: AxiosProxyConfig | false;
+  proxy?: AxiosProxyConfig | boolean;
   // cancelToken?: CancelToken;
   // decompress?: boolean;
   // transitional?: TransitionalOptions;
