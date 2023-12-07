@@ -301,8 +301,7 @@ const instance = axios.create({
 
     //  `proxy`
     // 是否使用HTTP代理，默认为false，不使用代理。
-    // 当usingProxy为布尔类型true时，使用默认网络代理。
-    // 当usingProxy为HttpProxy类型时，使用指定网络代理。
+    // 当proxy为AxiosProxyConfig类型时，使用指定网络代理。
     proxy: {
         host: 'xx', // Host port
         port: xx, // Host port
