@@ -46,6 +46,9 @@ ohos.permission.INTERNET
 | axios.interceptors              | 拦截器。参考 [拦截器](#拦截器)  的使用                                                  |
 
 ## 使用示例
+
+使用前在demo或者XTS中的xx改为正确的邮箱账号和授权码，才可正常的使用demo。
+
 发起一个 GET 请求
 
 axios支持泛型参数，由于ArkTS不再支持any类型，需指定参数的具体类型。
@@ -520,6 +523,36 @@ instance.interceptors.request.use((config:InternalAxiosRequestConfig)=> {/*...*/
     }).catch((err: AxiosError) => {
       //
     })
+```
+### 证书锁定
+
+```javascript
+证书锁定的用法如下：
+需要在配置文件中对证书进行相关信息的配置：
+配置文件：network_config
+{
+  "network-security-config": {
+    "domain-config": [
+      {
+        "domains": [
+          {
+            "include-subdomains": true,
+            "name": "x.x.x.x"  // ip地址或域名
+          }
+],
+"pin-set": {
+          "expiration": "2024-8-6", //证书锁定的有效期
+          "pin": [
+            {
+              "digest-algorithm": "sha256", //公钥的哈希值支持格式是sha256 
+              "digest": "WAFcHG6pAINrztx343ccddfzLOdfoDS9pPgMv2XHk=" //将公钥的哈希值解析成base64，用于对证书锁定的校验
+            }
+]
+}
+}
+]
+}
+}
 ```
 
 
