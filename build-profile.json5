@@ -28,8 +28,8 @@
       ]
     },
     {
-      "name": "axios",
-      "srcPath": "./axios",
+      "name": "library",
+      "srcPath": "./library",
       "targets": [
         {
           "name": "default",
