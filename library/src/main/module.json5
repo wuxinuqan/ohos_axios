@@ -1,6 +1,6 @@
 {
   "module": {
-    "name": "axios",
+    "name": "library",
     "type": "har",
     "deviceTypes": [
       "default",
