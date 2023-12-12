@@ -16,7 +16,7 @@ function FormData() {
     let data = {};
 
     this.append = (name, value, option) => {
-        if (!data.hasOwnProperty(name)) {
+        if (!Object.hasOwnProperty.call(data, name)) {
             data[name] = [];
         }
         data[name].push({
@@ -26,14 +26,14 @@ function FormData() {
     }
 
     this.get = (name) => {
-        if (data.hasOwnProperty(name)) {
+        if (Object.hasOwnProperty.call(data, name)) {
             return data[name][0];
         }
         return undefined;
     }
 
     this.has = (name) => {
-        return data.hasOwnProperty(name);
+        return Object.hasOwnProperty.call(data, name);
     }
 
     this.delete = (name) => {

@@ -1,0 +1,23 @@
+{
+  "network-security-config": {
+    "domain-config": [
+      {
+        "domains": [
+          {
+            "include-subdomains": true,
+            "name": "x.x.x.x"
+          }
+        ],
+        "pin-set": {
+          "expiration": "2024-8-6",
+          "pin": [
+            {
+              "digest-algorithm": "sha256",
+              "digest": "WAFcHGggdfdfasM3jYzLOdfoDS9pPgMvD2XHk="
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
