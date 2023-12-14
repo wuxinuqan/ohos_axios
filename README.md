@@ -526,10 +526,12 @@ instance.interceptors.request.use((config:InternalAxiosRequestConfig)=> {/*...*/
 ```
 ### 证书锁定
 
-```javascript
 证书锁定的用法如下：
+
 需要在配置文件中对证书进行相关信息的配置：
+
 配置文件：network_config
+```javascript
 {
   "network-security-config": {
     "domain-config": [
@@ -539,20 +541,32 @@ instance.interceptors.request.use((config:InternalAxiosRequestConfig)=> {/*...*/
             "include-subdomains": true,
             "name": "x.x.x.x"  // ip地址或域名
           }
-],
-"pin-set": {
+        ],
+        "pin-set": {
           "expiration": "2024-8-6", //证书锁定的有效期
           "pin": [
             {
-              "digest-algorithm": "sha256", //公钥的哈希值支持格式是sha256 
-              "digest": "WAFcHG6pAINrztx343ccddfzLOdfoDS9pPgMv2XHk=" //将公钥的哈希值解析成base64，用于对证书锁定的校验
+              "digest-algorithm": "sha256", //消息摘要的哈希算法，支持格式是sha256 
+              "digest": "WAFcHG6pAINrztx343ccddfzLOdfoDS9pPgMv2XHk=" //消息摘要
             }
-]
+          ]
+        }
+      }
+    ]
+  }
 }
-}
-]
-}
-}
+```
+
+#### digest字段消息摘要获取
+
+使用openssl从服务器获取证书，并提取出消息摘要
+```javascript
+openssl s_client -connect host:port 2>&1 < /dev/null \
+                    | sed -n '/-----BEGIN/,/-----END/p' \
+                    | openssl x509 -noout -pubkey \
+                    | openssl pkey -pubin -outform der \
+                    | openssl dgst -sha256 -binary \
+                    | openssl enc -base64
 ```
 
 
