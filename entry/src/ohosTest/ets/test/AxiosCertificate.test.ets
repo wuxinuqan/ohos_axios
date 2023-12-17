@@ -285,7 +285,7 @@ export default function abilityTest() {
             certPath: path_client,
             certType: 'p12',
             keyPath: path_key,
-            keyPasswd: '123456'
+            keyPassword: '123456'
           }
         }).then((res: AxiosResponse<infoModel>) => {
           let endTime = new Date().getTime()
@@ -349,7 +349,7 @@ export default function abilityTest() {
             certPath: path_client,
             certType: 'pem',
             keyPath: path_key,
-            keyPasswd: '123456'
+            keyPassword: '123456'
           }
         }).then((res: AxiosResponse<infoModel>) => {
           let endTime = new Date().getTime()

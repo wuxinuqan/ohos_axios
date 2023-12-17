@@ -543,7 +543,7 @@ struct Index {
         certPath: path_client,
         certType: 'pem',
         keyPath: path_key,
-        keyPasswd: '123456'
+        keyPassword: '123456'
       }
     }).then((res: AxiosResponse<infoModel>) => {
       this.status = res ? res.status : '';
