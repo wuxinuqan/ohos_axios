@@ -62,6 +62,13 @@ function setOptions(config){
     // 设置客户端证书
     if(!utils.isUndefined(config.clientCert)){
         options.clientCert = config.clientCert
+        // keyPasswd转换为keyPassword
+        let { keyPasswd: keyPassword, ...rest } = options.clientCert;
+        let clientCert = { ...rest, keyPassword };
+        // certType转换为大小字符
+        let certType =  clientCert.certType
+        clientCert.certType = certType ?  certType.toUpperCase() :  certType
+        options.clientCert = clientCert
     }
     // 设置代理
     if(!utils.isUndefined(config.proxy)){

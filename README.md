@@ -722,7 +722,7 @@ axios.get<string, AxiosResponse<string>, null>('/user/12345')
 ## 约束与限制
 
 在下述版本验证通过：
-DevEco Studio: 4.0 Release(4.0.3.413), SDK: API11(4.1.3.3)
+DevEco Studio: 4.1 Canary2(4.1.3.325), SDK: API11(4.1.0.36)
 
 > 注意：除双向证书验证及证书锁定功能必须使用API11外，其余功能支持API9、API10
 

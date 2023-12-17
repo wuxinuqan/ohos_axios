@@ -41,5 +41,25 @@ export default function AxiosProxyTest() {
           done()
         })
     })
+
+    it('proxy_http', 1, async (done: Function) => {
+      let url = 'http://220.181.112.244/'
+      let startTime = new Date().getTime()
+      axios({
+        url: url,
+        method: 'get',
+        proxy:{
+          host: '1.94.37.200',
+          port: 6443,
+          exclusionList: []
+        }
+      }).then((res: AxiosResponse) => {
+        let endTime = new Date().getTime()
+        let averageTime = (endTime - startTime) * 1000
+        hilog.info(DOMAIN, TAG, " proxy_http averageTime: " + averageTime + ' μs');
+        expect(res.status === 200).assertTrue()
+        done()
+      })
+    })
   })
 }

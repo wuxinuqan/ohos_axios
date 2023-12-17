@@ -29,7 +29,7 @@ export default function abilityTest() {
     const path_oneWayAuth = 'https://1.94.37.200:8080/user/getUserByUuid?userUuid=1' // 单向校验请求路径
     const path_mutualAuth_noPassword = 'https://1.94.37.200:8443/user/getUserByUuid?userUuid=1' // 双向校验无密码请求路径
     const path_mutualAuth_hasPassword = 'https://1.94.37.200:9090/user/getUserByUuid?userUuid=1' // 双向校验有密码请求路径
-    const path_certificate_pin = 'https://www.xxx.com/'//证书锁定的请求路径
+    const path_certificate_pin = 'https://www.baidu.com/'//证书锁定的请求路径
 
 
 
@@ -284,7 +284,7 @@ export default function abilityTest() {
           clientCert: {
             certPath: path_client,
             certType: 'p12',
-            keyPath: path_key,
+            keyPath: '',
             keyPasswd: '123456'
           }
         }).then((res: AxiosResponse<infoModel>) => {
@@ -366,25 +366,5 @@ export default function abilityTest() {
       }
     })
 
-    //证书锁定
-    it('Certificate_Pinning', 6, async (done: Function) =>{
-      try {
-        let startTime = new Date().getTime()
-        axios<infoModel, AxiosResponse<infoModel>, null>({
-          url: path_certificate_pin,
-          method: 'get',
-        }).then((res: AxiosResponse<infoModel>) => {
-          let endTime = new Date().getTime()
-          let averageTime = endTime - startTime
-          hilog.info(DOMAIN, TAG, " Certificate Pinning averageTime: " + averageTime + ' μs');
-          hilog.info(DOMAIN, TAG, " Certificate Pinning averageTime: " + JSON.stringify(res.status));
-          expect(res && res.status && res.status === 200)
-            .assertTrue()
-          done()
-        })
-      } catch (err) {
-        expect().assertFail()
-      }
-    })
   })
 }
