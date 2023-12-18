@@ -43,7 +43,7 @@ export default function AxiosProxyTest() {
     })
 
     it('proxy_http', 1, async (done: Function) => {
-      let url = 'http://www.baidu.com/'
+      let url = 'http://220.181.112.244/'
       let startTime = new Date().getTime()
       axios({
         url: url,

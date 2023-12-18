@@ -230,7 +230,7 @@ export interface ClientCert {
   certPath: string;
   certType?: CertType;
   keyPath?: string;
-  keyPassword?: string;
+  keyPasswd?: string;
 }
 
 export interface TransitionalOptions {

@@ -18,12 +18,15 @@ import AxiosConfigTest from './AxiosConfigTest.test'
 import AxiosResponseTest from './AxiosResponseTest.test'
 import AxiosCertificate from './AxiosCertificate.test'
 import AxiosProxyTest from './AxiosProxyTest.test'
+import AxiosPinning from './AxiosPinning.test'
 
 export default function testsuite() {
+  AxiosProxyTest()
   abilityTest()
   AxiosCertificate()
   AxiosTest()
   AxiosConfigTest()
   AxiosResponseTest()
-  AxiosProxyTest()
+  //AxiosPinning()
 }
+
