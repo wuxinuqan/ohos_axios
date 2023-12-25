@@ -25,28 +25,18 @@ import {
 } from '../../../main/ets/types/types'
 import { GlobalContext } from '../testability/GlobalContext';
 import hilog from '@ohos.hilog';
+import { LOG, XTS_CONFIG } from '../../../main/ets/common/Common'
 
 export default function DiskLruCacheTest() {
-  let config: ConfigModel;
-
 
   describe('AxiosTest', () => {
     const BASE_COUNT = 200
     const HTTP_COUNT = 2
     const BASELINE_REQUEST = 2500
-    const TAG = 'response time: '
-    const DOMAIN = 0x0001
+    const TAG = LOG.TAG
+    const DOMAIN = LOG.DOMAIN
+    const config = XTS_CONFIG
 
-    beforeAll(() => {
-      config = {
-        defaultUrl: 'https://www.openharmony.cn/backend',
-        path: '/knowledge/college/searchCollege',
-        getUrl: 'https://www.openharmony.cn/backend/knowledge/secondaryPage/queryCarousel?type=5&category=1',
-        postUrl: 'https://www.openharmony.cn/backend/knowledge/college/searchCollege',
-        downloadUrl: 'http://images.openharmony.cn/330-%E8%BF%90%E8%90%A5%E5%9B%BE/Samples/icon1026/%E6%99%BA%E8%83%BD%E5%85%BB%E8%8A%B1%E6%9C%BA.png',
-        uploadUrl: 'http://139.9.199.99:3000/tpc/upload',
-      }
-    })
     // get method
     it('get', 0, async (done: Function) => {
       let startTime = new Date().getTime()

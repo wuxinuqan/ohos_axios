@@ -22,6 +22,7 @@ import axios, {
 import { FormData } from '@ohos/axios'
 import fs from '@ohos.file.fs';
 import { idModel, infoModel, uploadModel } from '../types/types'
+import { DEMO_CONFIG } from '../common/Common'
 
 axios.defaults.headers['authorization'] = 'customer-auto'
 
@@ -35,14 +36,16 @@ struct Index {
   @State progress: string = ''
   @State downloadProgress: number = 0
   @State uploadProgress: number = 0
-  baseUrl: string = 'http://139.9.199.99:3000'
-  getUrl: string = 'http://139.9.199.99:3000/tpc/get'
-  postUrl: string = 'http://139.9.199.99:3000/tpc/post'
-  downloadUrl: string = 'http://139.9.199.99:3000/tpc/download/blue.jpg'
-  uploadUrl: string = 'http://139.9.199.99:3000/tpc/upload'
-  clientCert_noPassword: string = 'https://1.94.37.200:8443/user/getUserByUuid?userUuid=1'
-  clientCert_hasPassword: string = 'https://1.94.37.200:9090/user/getUserByUuid?userUuid=1'
-  proxyUrl: string = 'https://www.baidu.com/'
+  baseUrl: string = DEMO_CONFIG.baseUrl;
+  getUrl: string = DEMO_CONFIG.getUrl;
+  postUrl: string = DEMO_CONFIG.postUrl;
+  downloadUrl: string = DEMO_CONFIG.downloadUrl;
+  uploadUrl: string = DEMO_CONFIG.uploadUrl;
+  clientCert_noPassword: string = DEMO_CONFIG.clientCert_noPassword;
+  clientCert_hasPassword: string = DEMO_CONFIG.clientCert_hasPassword;
+  proxyUrl: string = DEMO_CONFIG.proxyUrl;
+  psw:string = DEMO_CONFIG.psw;
+  host: string =  DEMO_CONFIG.host;
 
 
   build() {
@@ -302,7 +305,7 @@ struct Index {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
     }).catch((err: AxiosError) => {
-      this.status = ''
+      this.status = '';
       this.message = err.message;
     })
   }
@@ -320,7 +323,7 @@ struct Index {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
     }).catch((err: AxiosError) => {
-      this.status = ''
+      this.status = '';
       this.message = err.message;
     })
   }
@@ -347,7 +350,7 @@ struct Index {
       // 移除拦截器
       axios.interceptors.response.eject(myInterceptor);
     }).catch((err: AxiosError) => {
-      this.status = ''
+      this.status = '';
       this.message = err.message;
       // 移除拦截器
       axios.interceptors.response.eject(myInterceptor);
@@ -363,16 +366,16 @@ struct Index {
     axios<infoModel, AxiosResponse<infoModel>, null>({
       url: this.getUrl,
     }).then((res: AxiosResponse<infoModel>) => {
-      this.status = res.status
+      this.status = res.status;
       this.message = JSON.stringify(res.data);
-      axios.defaults.baseURL = ''
-      axios.defaults.method = ''
-      axios.defaults.headers['customer-header'] = null
+      axios.defaults.baseURL = '';
+      axios.defaults.method = '';
+      axios.defaults.headers['customer-header'] = null;
     }).catch((err: AxiosError) => {
-      this.status = ''
+      this.status = '';
       this.message = err.message;
-      axios.defaults.baseURL = ''
-      axios.defaults.method = ''
+      axios.defaults.baseURL = '';
+      axios.defaults.method = '';
       axios.defaults.headers['customer-header'] = null
     })
   }
@@ -400,7 +403,7 @@ struct Index {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
     }).catch((err: AxiosError) => {
-      this.status = ''
+      this.status = '';
       this.message = err.message;
     })
   }
@@ -418,6 +421,7 @@ struct Index {
     axios.post<uploadModel, AxiosResponse<uploadModel>, FormData>(this.uploadUrl, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
       context: getContext(this),
+      responseType: 'STRING',
       onUploadProgress: (progressEvent: AxiosProgressEvent): void => {
         console.info(JSON.stringify(progressEvent))
         this.uploadProgress = progressEvent && progressEvent.loaded && progressEvent.total ? Math.ceil(progressEvent.loaded / progressEvent.total * 100) : 0;
@@ -425,8 +429,9 @@ struct Index {
     }).then((res: AxiosResponse<uploadModel>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
+      console.info('axios: ', JSON.stringify(res.headers));
     }).catch((err: AxiosError) => {
-      this.status = ''
+      this.status = '';
       this.message = err.message;
     })
   }
@@ -435,9 +440,9 @@ struct Index {
   settingClientCert() {
     this.clear()
 
-    let path_ca = '' // 根证书路径
-    let path_client = '' // 客户端证书路径
-    let path_key = '' // 客户端密码路径
+    let path_ca = ''; // 根证书路径
+    let path_client = ''; // 客户端证书路径
+    let path_key = ''; // 客户端密码路径
 
     // 获取根证书、客户端证书、客户端密码沙箱路径
     try {
@@ -447,7 +452,7 @@ struct Index {
       let key: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_noPassword/p12/client.key");
 
       if (ca != null) {
-        let filesDir: string = context.filesDir
+        let filesDir: string = context.filesDir;
         path_ca = filesDir + "/ca.crt";
         let file = fs.openSync(path_ca, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
         fs.writeSync(file.fd, ca.buffer);
@@ -455,7 +460,7 @@ struct Index {
         fs.closeSync(file);
       }
       if (client != null) {
-        let filesDir: string = context.filesDir
+        let filesDir: string = context.filesDir;
         path_client = filesDir + "/client.p12";
         let file = fs.openSync(path_client, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
         fs.writeSync(file.fd, client.buffer);
@@ -463,7 +468,7 @@ struct Index {
         fs.closeSync(file);
       }
       if (key != null) {
-        let filesDir: string = context.filesDir
+        let filesDir: string = context.filesDir;
         path_key = filesDir + "/client.key";
         let file = fs.openSync(path_key, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
         fs.writeSync(file.fd, key.buffer);
@@ -471,7 +476,7 @@ struct Index {
         fs.closeSync(file);
       }
     } catch (err) {
-      console.info('run error: ', JSON.stringify(err))
+      console.info('run error: ', JSON.stringify(err));
     }
 
     axios<infoModel, AxiosResponse<infoModel>, null>({
@@ -496,9 +501,9 @@ struct Index {
   settingClientCert_password() {
     this.clear()
 
-    let path_ca = '' // 根证书路径
-    let path_client = '' // 客户端证书路径
-    let path_key = '' // 客户端密码路径
+    let path_ca = ''; // 根证书路径
+    let path_client = ''; // 客户端证书路径
+    let path_key = ''; // 客户端密码路径
 
     // 获取根证书、客户端证书、客户端密码沙箱路径
     try {
@@ -508,7 +513,7 @@ struct Index {
       let key: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_hasPassword/pem/client.key");
 
       if (ca != null) {
-        let filesDir: string = context.filesDir
+        let filesDir: string = context.filesDir;
         path_ca = filesDir + "/ca.crt";
         let file = fs.openSync(path_ca, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
         fs.writeSync(file.fd, ca.buffer);
@@ -516,7 +521,7 @@ struct Index {
         fs.closeSync(file);
       }
       if (client != null) {
-        let filesDir: string = context.filesDir
+        let filesDir: string = context.filesDir;
         path_client = filesDir + "/client.pem";
         let file = fs.openSync(path_client, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
         fs.writeSync(file.fd, client.buffer);
@@ -524,7 +529,7 @@ struct Index {
         fs.closeSync(file);
       }
       if (key != null) {
-        let filesDir: string = context.filesDir
+        let filesDir: string = context.filesDir;
         path_key = filesDir + "/client.key";
         let file = fs.openSync(path_key, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
         fs.writeSync(file.fd, key.buffer);
@@ -532,7 +537,7 @@ struct Index {
         fs.closeSync(file);
       }
     } catch (err) {
-      console.info('run error:', JSON.stringify(err))
+      console.info('run error:', JSON.stringify(err));
     }
 
     axios<infoModel, AxiosResponse<infoModel>, null>({
@@ -543,7 +548,7 @@ struct Index {
         certPath: path_client,
         certType: 'pem',
         keyPath: path_key,
-        keyPasswd: '123456'
+        keyPasswd: this.psw
       }
     }).then((res: AxiosResponse<infoModel>) => {
       this.status = res ? res.status : '';
@@ -567,7 +572,7 @@ struct Index {
         this.message = res ? 'responseType设置成功' : '';
       }
     }).catch((err: AxiosError) => {
-      this.status = ''
+      this.status = '';
       this.message = err.message;
     })
   }
@@ -579,7 +584,7 @@ struct Index {
       url: this.proxyUrl,
       method: 'get',
       proxy: {
-        host: '1.94.37.200',
+        host: this.host,
         port: 6443,
         exclusionList: []
       }
@@ -587,7 +592,7 @@ struct Index {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
     }).catch((err: AxiosError) => {
-      this.status = ''
+      this.status = '';
       this.message = err.message;
     })
   }
@@ -596,7 +601,7 @@ struct Index {
     this.uploadProgress = 0;
     this.downloadProgress = 0
     this.message = '';
-    this.status = ''
+    this.status = '';
   }
 }
 

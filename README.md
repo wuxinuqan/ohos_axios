@@ -53,7 +53,7 @@ ohos.permission.INTERNET
 
 axios支持泛型参数，由于ArkTS不再支持any类型，需指定参数的具体类型。
 如：axios.get<T = any, R = AxiosResponse<T>, D = any>(url)
-- T: 是请求体的类型。当你发送一个 POST 请求时，你可能会发送一个 JSON 对象。T 就是这个 JSON 对象的类型。默认情况下，T 是 any，这意味着你可以发送任何类型的数据。
+- T: 是响应数据类型。当你发送一个 POST 请求时，你可能会发送一个 JSON 对象。T 就是这个 JSON 对象的类型。默认情况下，T 是 any，这意味着你可以发送任何类型的数据。
 - R: 是响应体的类型。当服务器返回一个响应时，响应体通常是一个 JSON 对象。R 就是这个 JSON 对象的类型。默认情况下，R 是 AxiosResponse<T>，这意味着响应体是一个 AxiosResponse 对象，它的 data 属性是 T 类型的
 - D: 是请求参数的类型。当你发送一个 GET 请求时，你可能会在 URL 中添加一些查询参数。D 就是这些查询参数的类型。参数为空情况下，D 是 null类型。
 ```javascript
@@ -450,6 +450,7 @@ instance.interceptors.request.use((config:InternalAxiosRequestConfig)=> {/*...*/
 ### 指定返回数据的类型
 `responseType` 指定返回数据的类型，默认无此字段。如果设置了此参数，系统将优先返回指定的类型。
 选项包括: string:字符串类型; object:对象类型; array_buffer:二进制数组类型。
+设置responseType后，response.data中的数据将为指定类型
 ```javascript
  axios<string, AxiosResponse<string>, null>({
     url: 'https://www.xxx.com/info',

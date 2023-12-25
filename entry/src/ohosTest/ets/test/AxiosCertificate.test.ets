@@ -14,33 +14,30 @@
  */
 
 import hilog from '@ohos.hilog';
-import { describe, beforeAll, it, expect } from '@ohos/hypium'
+import { describe, it, expect } from '@ohos/hypium'
 import axios from '@ohos/axios';
 import { AxiosRequestConfig, AxiosResponse, AxiosError } from '@ohos/axios'
 import { infoModel, } from '../../../main/ets/types/types'
 import fs from '@ohos.file.fs';
 import { GlobalContext } from '../testability/GlobalContext';
+import { LOG,XTS_CONFIG } from '../../../main/ets/common/Common'
 
 export default function abilityTest() {
 
-  describe('AxiosCertificate.test', () => {
-    const TAG = 'response time: '
-    const DOMAIN = 0x0001
-    const path_oneWayAuth = 'https://1.94.37.200:8080/user/getUserByUuid?userUuid=1' // 单向校验请求路径
-    const path_mutualAuth_noPassword = 'https://1.94.37.200:8443/user/getUserByUuid?userUuid=1' // 双向校验无密码请求路径
-    const path_mutualAuth_hasPassword = 'https://1.94.37.200:9090/user/getUserByUuid?userUuid=1' // 双向校验有密码请求路径
-    const path_certificate_pin = 'https://www.baidu.com/'//证书锁定的请求路径
-
-
-
-    beforeAll(() => {
-    })
+  describe('AxiosCertificate', () => {
+    const TAG = LOG.TAG;
+    const DOMAIN = LOG.DOMAIN;
+    const path_oneWayAuth = XTS_CONFIG.path_oneWayAuth; // 单向校验请求路径
+    const path_mutualAuth_noPassword = XTS_CONFIG.path_mutualAuth_noPassword; // 双向校验无密码请求路径
+    const path_mutualAuth_hasPassword = XTS_CONFIG.path_mutualAuth_hasPassword; // 双向校验有密码请求路径
+    const path_certificate_pin = XTS_CONFIG.path_certificate_pin; //证书锁定的请求路径
+    const pwd = XTS_CONFIG.psw
 
     //单向认证，p12格式证书
     it('caPath_p12', 0, async (done: Function) => {
       let filePath = ''
-      let context: Context = GlobalContext.getContext().getObject("context") as Context
-      let filesDir: string = context.filesDir
+      let context: Context = GlobalContext.getContext().getObject("context") as Context;
+      let filesDir: string = context.filesDir;
 
       //获取根证书路径
       try {
@@ -60,8 +57,8 @@ export default function abilityTest() {
           method: 'get',
           caPath: filePath,
         }).then((res: AxiosResponse<infoModel>) => {
-          let endTime = new Date().getTime()
-          let averageTime = endTime - startTime
+          let endTime = new Date().getTime();
+          let averageTime = endTime - startTime;
           hilog.info(DOMAIN, TAG, " caPath_p12 averageTime: " + averageTime + ' μs');
           hilog.info(DOMAIN, TAG, " caPath_p12 averageTime: " + JSON.stringify(res.status));
           expect(res && res.status && res.status === 200)
@@ -76,9 +73,9 @@ export default function abilityTest() {
 
     //单向认证，pem格式证书
     it('caPath_pem', 1, async (done: Function) => {
-      let filePath = ''
-      let context: Context = GlobalContext.getContext().getObject("context") as Context
-      let filesDir: string = context.filesDir
+      let filePath = '';
+      let context: Context = GlobalContext.getContext().getObject("context") as Context;
+      let filesDir: string = context.filesDir;
 
       //获取根证书路径
       try {
@@ -99,7 +96,7 @@ export default function abilityTest() {
           caPath: filePath,
         }).then((res: AxiosResponse<infoModel>) => {
           let endTime = new Date().getTime()
-          let averageTime = endTime - startTime
+          let averageTime = endTime - startTime;
           hilog.info(DOMAIN, TAG, " caPath_pem averageTime: " + averageTime + ' μs');
           hilog.info(DOMAIN, TAG, " caPath_pem averageTime: " + JSON.stringify(res.status));
           expect(res && res.status && res.status === 200)
@@ -118,8 +115,8 @@ export default function abilityTest() {
       let path_client = '' // 客户端证书路径
       let path_key = '' // 客户端密码路径
 
-      let context: Context = GlobalContext.getContext().getObject("context") as Context
-      let filesDir: string = context.filesDir
+      let context: Context = GlobalContext.getContext().getObject("context") as Context;
+      let filesDir: string = context.filesDir;
 
       //获取根证书路径
       try {
@@ -177,12 +174,12 @@ export default function abilityTest() {
 
     //双向验证，无密码，pem格式证书
     it('clientCert_noPassword_pem', 3, async (done: Function) => {
-      let path_ca = '' // 根证书路径
-      let path_client = '' // 客户端证书路径
-      let path_key = '' // 客户端密码路径
+      let path_ca = ''; // 根证书路径
+      let path_client = ''; // 客户端证书路径
+      let path_key = ''; // 客户端密码路径
 
-      let context: Context = GlobalContext.getContext().getObject("context") as Context
-      let filesDir: string = context.filesDir
+      let context: Context = GlobalContext.getContext().getObject("context") as Context;
+      let filesDir: string = context.filesDir;
 
       //获取根证书路径
       try {
@@ -224,8 +221,8 @@ export default function abilityTest() {
             keyPath: path_key,
           }
         }).then((res: AxiosResponse<infoModel>) => {
-          let endTime = new Date().getTime()
-          let averageTime = endTime - startTime
+          let endTime = new Date().getTime();
+          let averageTime = endTime - startTime;
           hilog.info(DOMAIN, TAG, " clientCert_noPassword_pem averageTime: " + averageTime + ' μs');
           hilog.info(DOMAIN, TAG, " clientCert_noPassword_pem averageTime: " + JSON.stringify(res.status));
           expect(res && res.status && res.status === 200)
@@ -234,18 +231,18 @@ export default function abilityTest() {
         })
       }
       catch (err) {
-        expect().assertFail()
+        expect().assertFail();
       }
     })
 
     //双向验证，有密码，p12格式证书
     it('clientCert_hasPassword_p12', 4, async (done: Function) => {
-      let path_ca = '' // 根证书路径
-      let path_client = '' // 客户端证书路径
-      let path_key = '' // 客户端密码路径
+      let path_ca = ''; // 根证书路径
+      let path_client = ''; // 客户端证书路径
+      let path_key = ''; // 客户端密码路径
 
-      let context: Context = GlobalContext.getContext().getObject("context") as Context
-      let filesDir: string = context.filesDir
+      let context: Context = GlobalContext.getContext().getObject("context") as Context;
+      let filesDir: string = context.filesDir;
 
       //获取根证书路径
       try {
@@ -285,7 +282,7 @@ export default function abilityTest() {
             certPath: path_client,
             certType: 'p12',
             keyPath: '',
-            keyPasswd: '123456'
+            keyPasswd: pwd
           }
         }).then((res: AxiosResponse<infoModel>) => {
           let endTime = new Date().getTime()
@@ -304,12 +301,12 @@ export default function abilityTest() {
 
     //双向验证，有密码，pem格式证书
     it('clientCert_hasPassword_pem', 5, async (done: Function) => {
-      let path_ca = '' // 根证书路径
-      let path_client = '' // 客户端证书路径
-      let path_key = '' // 客户端密码路径
+      let path_ca = ''; // 根证书路径
+      let path_client = ''; // 客户端证书路径
+      let path_key = ''; // 客户端密码路径
 
-      let context: Context = GlobalContext.getContext().getObject("context") as Context
-      let filesDir: string = context.filesDir
+      let context: Context = GlobalContext.getContext().getObject("context") as Context;
+      let filesDir: string = context.filesDir;
 
       //获取根证书路径
       try {
@@ -349,7 +346,7 @@ export default function abilityTest() {
             certPath: path_client,
             certType: 'pem',
             keyPath: path_key,
-            keyPasswd: '123456'
+            keyPasswd: pwd
           }
         }).then((res: AxiosResponse<infoModel>) => {
           let endTime = new Date().getTime()
@@ -365,6 +362,5 @@ export default function abilityTest() {
         expect().assertFail()
       }
     })
-
   })
 }
