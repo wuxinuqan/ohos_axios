@@ -13,7 +13,7 @@
  * all copies or substantial portions of the Software.
  */
 import { describe, beforeAll, it, expect } from '@ohos/hypium'
-import axios, { AxiosError } from '@ohos/axios';
+import axios, { AxiosError, AxiosHeaders } from '@ohos/axios';
 import { FormData, AxiosResponse, AxiosProgressEvent, InternalAxiosRequestConfig } from '@ohos/axios'
 import fs from '@ohos.file.fs';
 import {
@@ -297,6 +297,19 @@ export default function DiskLruCacheTest() {
               .assertTrue()
             done()
         })
+    })
+
+
+    it('header_number', 9, async (done: Function) => {
+      let header= new AxiosHeaders()
+      let uuid = 'FDHSAJKHFSAJHFDSKAL'
+      let val = 'value'
+      header.set('X-B3', uuid)
+      header.set('hello', val)
+      let headerObj = AxiosHeaders.from(header)
+      expect(headerObj['X-B3']).assertEqual(uuid)
+      expect(headerObj['hello']).assertEqual(val)
+      done()
     })
   })
 }
