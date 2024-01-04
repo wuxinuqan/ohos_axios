@@ -17,6 +17,7 @@ import { describe, beforeAll, it, expect } from '@ohos/hypium'
 import axios from '@ohos/axios';
 import { AxiosRequestConfig, AxiosResponse } from '@ohos/axios'
 import { normalResultModel, postDataModel, } from '../../../main/ets/types/types'
+import { LOG, XTS_CONFIG } from '../../../main/ets/common/Common'
 
 export default function AxiosConfigTest() {
   let config: AxiosRequestConfig;
@@ -24,14 +25,14 @@ export default function AxiosConfigTest() {
 
   describe('AxiosConfigTest', () => {
     const HTTP_COUNT = 2 //循环测试：测试http接口性能
-    const TAG = 'response time: '
-    const DOMAIN = 0x0001
+    const TAG = LOG.TAG
+    const DOMAIN = LOG.DOMAIN
 
     beforeAll(() => {
       config = {
-        url: '/knowledge/college/searchCollege',
+        url: XTS_CONFIG.url,
         method: 'post',
-        baseURL: 'https://www.openharmony.cn/backend',
+        baseURL: XTS_CONFIG.baseURL,
         headers: {
           "Content-Type": "application/json"
         },

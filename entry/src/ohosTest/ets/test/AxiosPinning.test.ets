@@ -20,20 +20,21 @@ import { AxiosResponse } from '@ohos/axios'
 import { infoModel, } from '../../../main/ets/types/types'
 import fs from '@ohos.file.fs';
 import { GlobalContext } from '../testability/GlobalContext';
+import { LOG, XTS_CONFIG } from '../../../main/ets/common/Common'
 
 export default function AxiosPinningTest() {
 
   describe('AxiosPinning', () => {
-    const TAG = 'response time: '
-    const DOMAIN = 0x0001
-    const path_oneWayAuth = 'https://1.94.37.200:8080/user/getUserByUuid?userUuid=1' // 单向校验请求路径
-    const path_mutualAuth_noPassword = 'https://1.94.37.200:8443/user/getUserByUuid?userUuid=1' // 双向校验无密码请求路径
+    const TAG = LOG.TAG;
+    const DOMAIN = LOG.DOMAIN;
+    const path_oneWayAuth = XTS_CONFIG.path_oneWayAuth; // 单向校验请求路径
+    const path_mutualAuth_noPassword = XTS_CONFIG.path_mutualAuth_noPassword; // 双向校验无密码请求路径
 
     //单向认证，p12格式证书
     it('caPath_p12_pinning', 0, async (done: Function) => {
-      let filePath = ''
-      let context: Context = GlobalContext.getContext().getObject("context") as Context
-      let filesDir: string = context.filesDir
+      let filePath = '';
+      let context: Context = GlobalContext.getContext().getObject("context") as Context;
+      let filesDir: string = context.filesDir;
 
       //获取根证书路径
       try {
@@ -53,8 +54,8 @@ export default function AxiosPinningTest() {
           method: 'get',
           caPath: filePath,
         }).then((res: AxiosResponse<infoModel>) => {
-          let endTime = new Date().getTime()
-          let averageTime = endTime - startTime
+          let endTime = new Date().getTime();
+          let averageTime = endTime - startTime;
           hilog.info(DOMAIN, TAG, " caPath_p12_pinning averageTime: " + averageTime + ' μs');
           hilog.info(DOMAIN, TAG, " caPath_p12_pinning averageTime: " + JSON.stringify(res.status));
           expect(res && res.status && res.status === 200)
@@ -69,9 +70,9 @@ export default function AxiosPinningTest() {
 
     //单向认证，pem格式证书
     it('caPath_pem_pinning', 1, async (done: Function) => {
-      let filePath = ''
-      let context: Context = GlobalContext.getContext().getObject("context") as Context
-      let filesDir: string = context.filesDir
+      let filePath = '';
+      let context: Context = GlobalContext.getContext().getObject("context") as Context;
+      let filesDir: string = context.filesDir;
 
       //获取根证书路径
       try {
@@ -91,8 +92,8 @@ export default function AxiosPinningTest() {
           method: 'get',
           caPath: filePath,
         }).then((res: AxiosResponse<infoModel>) => {
-          let endTime = new Date().getTime()
-          let averageTime = endTime - startTime
+          let endTime = new Date().getTime();
+          let averageTime = endTime - startTime;
           hilog.info(DOMAIN, TAG, " caPath_pem_pinning averageTime: " + averageTime + ' μs');
           hilog.info(DOMAIN, TAG, " caPath_pem_pinning averageTime: " + JSON.stringify(res.status));
           expect(res && res.status && res.status === 200)
@@ -107,12 +108,12 @@ export default function AxiosPinningTest() {
 
     //双向验证，无密码，p12格式证书
     it('clientCert_noPassword_p12_pinning', 2, async (done: Function) => {
-      let path_ca = '' // 根证书路径
-      let path_client = '' // 客户端证书路径
-      let path_key = '' // 客户端密码路径
+      let path_ca = ''; // 根证书路径
+      let path_client = ''; // 客户端证书路径
+      let path_key = ''; // 客户端密码路径
 
-      let context: Context = GlobalContext.getContext().getObject("context") as Context
-      let filesDir: string = context.filesDir
+      let context: Context = GlobalContext.getContext().getObject("context") as Context;
+      let filesDir: string = context.filesDir;
 
       //获取根证书路径
       try {
@@ -143,7 +144,7 @@ export default function AxiosPinningTest() {
         }
 
         // 发送请求
-        let startTime = new Date().getTime()
+        let startTime = new Date().getTime();
         axios<infoModel, AxiosResponse<infoModel>, null>({
           url: path_mutualAuth_noPassword,
           method: 'get',
@@ -170,12 +171,12 @@ export default function AxiosPinningTest() {
 
     //双向验证，无密码，pem格式证书
     it('clientCert_noPassword_pem_pinning', 3, async (done: Function) => {
-      let path_ca = '' // 根证书路径
-      let path_client = '' // 客户端证书路径
-      let path_key = '' // 客户端密码路径
+      let path_ca = ''; // 根证书路径
+      let path_client = ''; // 客户端证书路径
+      let path_key = ''; // 客户端密码路径
 
-      let context: Context = GlobalContext.getContext().getObject("context") as Context
-      let filesDir: string = context.filesDir
+      let context: Context = GlobalContext.getContext().getObject("context") as Context;
+      let filesDir: string = context.filesDir;
 
       //获取根证书路径
       try {
@@ -217,17 +218,17 @@ export default function AxiosPinningTest() {
             keyPath: path_key,
           }
         }).then((res: AxiosResponse<infoModel>) => {
-          let endTime = new Date().getTime()
-          let averageTime = endTime - startTime
+          let endTime = new Date().getTime();
+          let averageTime = endTime - startTime;
           hilog.info(DOMAIN, TAG, " clientCert_noPassword_pem_pinning averageTime: " + averageTime + ' μs');
           hilog.info(DOMAIN, TAG, " clientCert_noPassword_pem_pinning averageTime: " + JSON.stringify(res.status));
           expect(res && res.status && res.status === 200)
-            .assertTrue()
-          done()
+            .assertTrue();
+          done();
         })
       }
       catch (err) {
-        expect().assertFail()
+        expect().assertFail();
       }
     })
   })
