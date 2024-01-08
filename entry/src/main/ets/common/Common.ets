@@ -12,12 +12,46 @@
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
  */
-const LOG = {
+interface log {
+  TAG: string,
+  DOMAIN: number,
+}
+interface xts_config {
+  path_oneWayAuth: string,
+  path_mutualAuth_noPassword: string,
+  path_mutualAuth_hasPassword: string,
+  path_certificate_pin: string,
+  defaultUrl: string,
+  path: string,
+  getUrl: string,
+  postUrl: string,
+  downloadUrl: string,
+  uploadUrl: string,
+  url: string,
+  baseURL: string,
+  host: string,
+  proxyHttps: string,
+  proxyHttp: string,
+  psw: string
+}
+interface demo_config {
+  baseUrl:  string,
+  getUrl:  string,
+  postUrl:  string,
+  downloadUrl:  string,
+  uploadUrl:  string,
+  clientCert_noPassword:  string,
+  clientCert_hasPassword:  string,
+  proxyUrl:  string,
+  host:  string,
+  psw:  string,
+}
+const LOG:log = {
   TAG: 'response time: ',
   DOMAIN: 0x0001
 }
 // xts请求服务器url
-const XTS_CONFIG = {
+const XTS_CONFIG:xts_config = {
   path_oneWayAuth: '', // 单向校验请求路径
   path_mutualAuth_noPassword: '', // 双向校验无密码请求路径
   path_mutualAuth_hasPassword: '', // 双向校验有密码请求路径
@@ -36,7 +70,7 @@ const XTS_CONFIG = {
   psw: '', //证书校验密码
 }
 // demo请求服务器url
-const DEMO_CONFIG = {
+const DEMO_CONFIG:demo_config = {
   baseUrl: '', // 基础请求地址
   getUrl: '', // get请求地址
   postUrl: '', // post请求地址
