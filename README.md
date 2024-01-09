@@ -529,7 +529,7 @@ instance.interceptors.request.use((config:InternalAxiosRequestConfig)=> {/*...*/
 
 证书锁定的用法如下：
 
-需要在配置文件中对证书进行相关信息的配置：
+需要在配置文件中对证书进行相关信息的配置：配置文件路径为：entry/src/main/resources/base/profile/network_config.json
 
 配置文件：network_config
 ```javascript
