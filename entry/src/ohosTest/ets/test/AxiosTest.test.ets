@@ -311,5 +311,37 @@ export default function DiskLruCacheTest() {
       expect(headerObj['hello']).assertEqual(val)
       done()
     })
+
+    it('upload', 10, async (done: Function) => {
+      let context: Context = GlobalContext.getContext().getObject("context") as Context;
+      let cacheDir: string = context.cacheDir;
+
+      let ca: Uint8Array = await context.resourceManager.getRawFileContent("oneWayAuth/ca.pem");
+
+
+      let filePath = cacheDir + "/ca.pem";
+      let file = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+      fs.writeSync(file.fd, ca.buffer);
+      fs.fsyncSync(file.fd);
+      fs.closeSync(file);
+
+
+      let formData = new FormData()
+      formData.append('file', 'internal://cache/ca.pem');
+      let startTime = new Date().getTime()
+      axios.post<uploadResultModel, AxiosResponse<uploadResultModel>, FormData>(config.uploadUrl, formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        },
+        context: context,
+      }).then((res: AxiosResponse<uploadResultModel>) => {
+        let endTime = new Date().getTime()
+        let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
+        hilog.info(DOMAIN, TAG, " upload averageTime: " + averageTime + ' μs');
+        expect(res.data.msg === 'success').assertTrue()
+        done()
+      })
+    })
+
   })
 }

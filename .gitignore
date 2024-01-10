@@ -5,3 +5,4 @@
 **/build
 /.hvigor
 /oh-package-lock.json5
+/entry/.test

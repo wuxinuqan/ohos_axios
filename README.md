@@ -311,7 +311,7 @@ const instance = axios.create({
         exclusionList: [] // Do not use a blocking list for proxy servers
     }
     
-    // `onUploadProgress` 允许为上传处理进度事件，上传文件必须设置该事件
+    // `onUploadProgress` 允许为上传处理进度事件
     onUploadProgress: function (progressEvent) {
       // 对原生进度事件的处理
     },
@@ -577,7 +577,6 @@ openssl s_client -connect host:port 2>&1 < /dev/null \
 - 上传文件需要单独导入FormData模块
 - 当前版本只支持 Stage 模型
 - 上传类型支持uri和ArrayBuffer，uri支持“internal”协议类型，仅支持"internal"协议类型，"internal://cache/"为必填字段，示例： internal://cache/path/to/file.txt
-- 上传文件必须设置onUploadProgress方法
 - 请求的表单数据值为string类型
 
 ##### 当上传的内容为ArrayBuffer时，必须指定文件名，用法如下

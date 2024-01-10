@@ -176,6 +176,7 @@ async function upload(config, resolve, reject){
                     total: total
                 })
             })
+        }
             // headerReceive
             uploadTask.on('headerReceive', (header)=>{
                 if( header) {
@@ -201,7 +202,7 @@ async function upload(config, resolve, reject){
                 let code = err && err[0] ? err[0].responseCode : '';
                 reject(new AxiosError(message, code, config, null, null));
             })
-        }
+
     }).catch(error=>{
         reject(new AxiosError(error, AxiosError.ERR_NETWORK, config, null, null));
     })
