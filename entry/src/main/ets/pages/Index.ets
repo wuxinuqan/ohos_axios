@@ -23,8 +23,11 @@ import { FormData } from '@ohos/axios'
 import fs from '@ohos.file.fs';
 import { idModel, infoModel, uploadModel } from '../types/types'
 import { DEMO_CONFIG } from '../common/Common'
+import { writeFile, readFile } from '../common/fileFs'
 
 axios.defaults.headers['authorization'] = 'customer-auto'
+
+const TAG = 'run error: '
 
 @Entry
 @Component
@@ -411,25 +414,34 @@ struct Index {
   // 上传
   upload() {
     this.clear()
-    let formData = new FormData()
-    // string
-    // formData.append('name', 'admin')
 
-    // uri
-    formData.append('file', 'internal://cache/blue.jpg');
+    let context: Context = getContext(this);
+    let ca: Uint8Array = context.resourceManager.getRawFileContentSync("oneWayAuth/ca.pem");
+    let cacheDir: string = context.cacheDir;
+    let buffer:ArrayBuffer = new ArrayBuffer(1024);
+    try {
+      writeFile(cacheDir, 'ca.pem', ca.buffer);
+      // 读取
+      buffer = readFile(cacheDir + '/ca.pem');
+    }catch (err){
+      console.error(TAG, JSON.stringify(err))
+    }
+
+    let formData = new FormData();
+    formData.append('file', buffer);
+    formData.append('name', 'yyywp');
 
     axios.post<uploadModel, AxiosResponse<uploadModel>, FormData>(this.uploadUrl, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
       context: getContext(this),
-      responseType: 'STRING',
       onUploadProgress: (progressEvent: AxiosProgressEvent): void => {
-        console.info(JSON.stringify(progressEvent))
+        console.info(TAG, JSON.stringify(progressEvent))
         this.uploadProgress = progressEvent && progressEvent.loaded && progressEvent.total ? Math.ceil(progressEvent.loaded / progressEvent.total * 100) : 0;
       },
     }).then((res: AxiosResponse<uploadModel>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
-      console.info('axios: ', JSON.stringify(res.headers));
+      console.info(TAG, JSON.stringify(res.headers));
     }).catch((err: AxiosError) => {
       this.status = '';
       this.message = err.message;
@@ -450,33 +462,22 @@ struct Index {
       let ca: Uint8Array = context.resourceManager.getRawFileContentSync("oneWayAuth/ca.p12");
       let client: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_noPassword/p12/client.p12");
       let key: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_noPassword/p12/client.key");
+      let cacheDir: string = context.cacheDir;
 
       if (ca != null) {
-        let filesDir: string = context.filesDir;
-        path_ca = filesDir + "/ca.crt";
-        let file = fs.openSync(path_ca, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-        fs.writeSync(file.fd, ca.buffer);
-        fs.fsyncSync(file.fd);
-        fs.closeSync(file);
+        path_ca = cacheDir + "/ca.crt";
+        writeFile(cacheDir, 'ca.crt', ca.buffer)
       }
       if (client != null) {
-        let filesDir: string = context.filesDir;
-        path_client = filesDir + "/client.p12";
-        let file = fs.openSync(path_client, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-        fs.writeSync(file.fd, client.buffer);
-        fs.fsyncSync(file.fd);
-        fs.closeSync(file);
+        path_client = cacheDir + "/client.p12";
+        writeFile(cacheDir, 'client.p12', ca.buffer)
       }
       if (key != null) {
-        let filesDir: string = context.filesDir;
-        path_key = filesDir + "/client.key";
-        let file = fs.openSync(path_key, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-        fs.writeSync(file.fd, key.buffer);
-        fs.fsyncSync(file.fd);
-        fs.closeSync(file);
+        path_key = cacheDir + "/client.key";
+        writeFile(cacheDir, 'client.key', ca.buffer)
       }
     } catch (err) {
-      console.info('run error: ', JSON.stringify(err));
+      console.info(TAG, JSON.stringify(err));
     }
 
     axios<infoModel, AxiosResponse<infoModel>, null>({
@@ -511,33 +512,22 @@ struct Index {
       let ca: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_hasPassword/ca.crt");
       let client: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_hasPassword/pem/client.pem");
       let key: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_hasPassword/pem/client.key");
+      let cacheDir: string = context.cacheDir;
 
       if (ca != null) {
-        let filesDir: string = context.filesDir;
-        path_ca = filesDir + "/ca.crt";
-        let file = fs.openSync(path_ca, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-        fs.writeSync(file.fd, ca.buffer);
-        fs.fsyncSync(file.fd);
-        fs.closeSync(file);
+        path_ca = cacheDir + "/ca.crt";
+        writeFile(cacheDir, 'ca.crt', ca.buffer)
       }
       if (client != null) {
-        let filesDir: string = context.filesDir;
-        path_client = filesDir + "/client.pem";
-        let file = fs.openSync(path_client, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-        fs.writeSync(file.fd, client.buffer);
-        fs.fsyncSync(file.fd);
-        fs.closeSync(file);
+        path_client = cacheDir + "/client.pem";
+        writeFile(cacheDir, 'client.pem', ca.buffer)
       }
       if (key != null) {
-        let filesDir: string = context.filesDir;
-        path_key = filesDir + "/client.key";
-        let file = fs.openSync(path_key, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-        fs.writeSync(file.fd, key.buffer);
-        fs.fsyncSync(file.fd);
-        fs.closeSync(file);
+        path_key = cacheDir + "/client.key";
+        writeFile(cacheDir, 'client.key', ca.buffer)
       }
     } catch (err) {
-      console.info('run error:', JSON.stringify(err));
+      console.info(TAG, JSON.stringify(err));
     }
 
     axios<infoModel, AxiosResponse<infoModel>, null>({
