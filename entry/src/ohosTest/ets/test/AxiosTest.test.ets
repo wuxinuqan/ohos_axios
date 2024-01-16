@@ -81,40 +81,6 @@ export default function DiskLruCacheTest() {
       configUrlTest(0)
     })
 
-    // download
-    it('download_onDownloadProgress', 2, async (done: Function) => {
-      let context: Context = GlobalContext.getContext().getObject("context") as Context;
-      let cacheDir: string = context.cacheDir;
-
-      let filePath = cacheDir + '/334455.jpg'
-      // 下载。如果文件已存在，则先删除文件。
-      try {
-        fs.accessSync(filePath);
-        fs.unlinkSync(filePath);
-      } catch (err) {
-      }
-
-      let startTime = new Date().getTime()
-      axios<string, AxiosResponse<string>, null>({
-        url: config.downloadUrl,
-        method: 'get',
-        context: context,
-        filePath: filePath,
-        onDownloadProgress: (progressEvent: AxiosProgressEvent): void => {
-          if (progressEvent.loaded == progressEvent.total) {
-            expect(true).assertTrue()
-          }
-        }
-      }).then((res: AxiosResponse<string>) => {
-        let endTime = new Date().getTime()
-        let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
-        hilog.info(DOMAIN, TAG, " download_onDownloadProgress averageTime: " + averageTime + ' μs');
-        expect(res.data === 'download success!')
-          .assertTrue()
-        done()
-      })
-    })
-
     // defaultSetting
     it('defaultSetting', 5, async (done: Function) => {
       axios.defaults.baseURL = config.defaultUrl

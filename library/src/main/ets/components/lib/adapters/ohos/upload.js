@@ -80,8 +80,8 @@ function getFileList(requestData, reject, cacheDir) {
  * path: 文件路径
  */
 function getFileNameByPath(path) {
-    var index = path.lastIndexOf("/");
-    var fileName = path.substr(index + 1);
+    let index = path.lastIndexOf("/");
+    let fileName = path.substr(index + 1);
     return fileName;
 }
 
@@ -103,7 +103,6 @@ function getType(filename) {
  * @param reject
  */
 async function upload(config, resolve, reject) {
-
     let uploadTask;
     let context = config.context
     let requestData = config.data;
@@ -136,45 +135,49 @@ async function upload(config, resolve, reject) {
         data: list.data,
     }
     // 发送upload请求
-    request.uploadFile(context, options).then((data) => {
-        uploadTask = data
-        if (typeof config.onUploadProgress === 'function') {
-            uploadTask.on('progress', (loaded, total) => {
-                config.onUploadProgress({
-                    loaded: loaded,
-                    total: total
+    try {
+        request.uploadFile(context, options).then((data) => {
+            uploadTask = data
+            if (typeof config.onUploadProgress === 'function') {
+                uploadTask.on('progress', (loaded, total) => {
+                    config.onUploadProgress({
+                        loaded: loaded,
+                        total: total
+                    })
                 })
-            })
-        }
-        // headerReceive
-        uploadTask.on('headerReceive', (header) => {
-            if (header) {
-                let response = {
-                    data: header.body || '',
-                    status: 200,
-                    statusText: "",
-                    headers: header.headers || '',
-                    config: config,
-                    request: request
-                };
-                settle(function _resolve(value) {
-                    resolve(value);
-                }, function _reject(err) {
-                    reject(err);
-                }, response);
-                deleteFile(cacheDir, options)
             }
-        });
-        // upload fail
-        uploadTask.on('fail', (err) => {
-            let message = err && err[0] ? err[0].message : '';
-            let code = err && err[0] ? err[0].responseCode : '';
-            reject(new AxiosError(message, code, config, null, null));
-        })
+            // headerReceive
+            uploadTask.on('headerReceive', (header) => {
+                if (header) {
+                    let response = {
+                        data: header.body || '',
+                        status: 200,
+                        statusText: "",
+                        headers: header.headers || '',
+                        config: config,
+                        request: request
+                    };
+                    settle(function _resolve(value) {
+                        resolve(value);
+                    }, function _reject(err) {
+                        reject(err);
+                    }, response);
+                    deleteFile(cacheDir, options)
+                }
+            });
+            // upload fail
+            uploadTask.on('fail', (err) => {
+                let message = err && err[0] ? err[0].message : '';
+                let code = err && err[0] ? err[0].responseCode : '';
+                reject(new AxiosError(message, code, config, null, null));
+            })
 
-    }).catch(error => {
-        reject(new AxiosError(error, AxiosError.ERR_NETWORK, config, null, null));
-    })
+        }).catch(error => {
+            reject(new AxiosError(error, AxiosError.ERR_NETWORK, config, null, null));
+        })
+    }catch (err){
+        reject(new AxiosError(err, AxiosError.ERR_BAD_OPTION_VALUE, config, null, null));
+    }
 }
 
 export default upload

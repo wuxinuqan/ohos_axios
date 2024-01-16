@@ -19,6 +19,7 @@ import AxiosResponseTest from './AxiosResponseTest.test'
 import AxiosCertificate from './AxiosCertificate.test'
 import AxiosProxyTest from './AxiosProxyTest.test'
 import AxiosUploadTest from './AxiosUploadTest.test'
+import AxiosDownloadTest from './AxiosDownloadTest.test'
 import AxiosPinning from './AxiosPinning.test'
 
 export default function testsuite() {
@@ -29,6 +30,7 @@ export default function testsuite() {
   AxiosConfigTest()
   AxiosResponseTest()
   AxiosUploadTest()
+  AxiosDownloadTest()
   //AxiosPinning()
 }
 
