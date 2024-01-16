@@ -33,6 +33,7 @@
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/utils.js" type="filepath"/>
                 <filteritem desc="源库文件" name="library/index.d.cts" type="filepath"/>
                 <filteritem desc="源库文件" name="library/index.d.ts" type="filepath"/>
+                <filteritem desc="源库文件" name="library/index.js" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/axios.js" type="filepath"/>
                 <filteritem desc="依赖库" name="entry/oh_modules/.*" type="filepath"/>
                 <filteritem desc="资源文件" name="entry/src/main/resources/rawfile/.*" type="filepath"/>
@@ -63,6 +64,7 @@
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/utils.js" type="filepath"/>
                 <filteritem desc="源库文件" name="library/index.d.cts" type="filepath"/>
                 <filteritem desc="源库文件" name="library/index.d.ts" type="filepath"/>
+                <filteritem desc="源库文件" name="library/index.js" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/axios.js" type="filepath"/>
                 <filteritem desc="依赖库" name="entry/oh_modules/.*" type="filepath"/>
                 <filteritem desc="资源文件" name="entry/src/main/resources/rawfile/.*" type="filepath"/>

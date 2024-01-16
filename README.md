@@ -47,7 +47,7 @@ ohos.permission.INTERNET
 
 ## 使用示例
 
-使用前在demo或者XTS中的xx改为正确的邮箱账号和授权码，才可正常的使用demo。
+使用前在demo中entry-->src-->main-->ets-->common-->Common.ets文件中改为正确的服务器地址，才可正常的使用demo。
 
 发起一个 GET 请求
 
@@ -579,7 +579,7 @@ openssl s_client -connect host:port 2>&1 < /dev/null \
 - 上传类型支持uri和ArrayBuffer，uri支持“internal”协议类型，仅支持"internal"协议类型，"internal://cache/"为必填字段，示例： internal://cache/path/to/file.txt
 - 请求的表单数据值为string类型
 
-##### 当上传的内容为ArrayBuffer时，必须指定文件名，用法如下
+##### 当上传的内容为ArrayBuffer时，用法如下
 
 ```javascript
 import axios from '@ohos/axios'
@@ -605,7 +605,7 @@ try {
   fs.fsyncSync(file2.fd);
   fs.closeSync(file2.fd);
 
-  formData.append('file', buf2, 'hello.txt');
+  formData.append('file', buf2);
 } catch (err) {
   console.info('err:' + JSON.stringify(err));
 }

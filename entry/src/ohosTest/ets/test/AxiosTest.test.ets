@@ -26,6 +26,7 @@ import {
 import { GlobalContext } from '../testability/GlobalContext';
 import hilog from '@ohos.hilog';
 import { LOG, XTS_CONFIG } from '../../../main/ets/common/Common'
+import { writeFile, readFile } from '../../../main/ets/common/fileFs'
 
 export default function DiskLruCacheTest() {
 
@@ -46,7 +47,7 @@ export default function DiskLruCacheTest() {
             configUrlTest(index + 1)
           } else {
             let endTime = new Date().getTime()
-            let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
+            let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
             hilog.info(DOMAIN, TAG, " get method averageTime: " + averageTime + ' μs');
             expect(res.data.msg).assertEqual('查询成功')
             done()
@@ -70,7 +71,7 @@ export default function DiskLruCacheTest() {
             configUrlTest(index + 1)
           } else {
             let endTime = new Date().getTime()
-            let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
+            let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
             hilog.info(DOMAIN, TAG, " post method averageTime: " + averageTime + ' μs');
             expect(res.data.msg).assertEqual('成功')
             done()
@@ -82,7 +83,9 @@ export default function DiskLruCacheTest() {
 
     // download
     it('download_onDownloadProgress', 2, async (done: Function) => {
-      let cacheDir: string = GlobalContext.getContext().getObject("cacheDir") as string
+      let context: Context = GlobalContext.getContext().getObject("context") as Context;
+      let cacheDir: string = context.cacheDir;
+
       let filePath = cacheDir + '/334455.jpg'
       // 下载。如果文件已存在，则先删除文件。
       try {
@@ -90,7 +93,7 @@ export default function DiskLruCacheTest() {
         fs.unlinkSync(filePath);
       } catch (err) {
       }
-      let context: Context = GlobalContext.getContext().getObject("context") as Context
+
       let startTime = new Date().getTime()
       axios<string, AxiosResponse<string>, null>({
         url: config.downloadUrl,
@@ -104,95 +107,11 @@ export default function DiskLruCacheTest() {
         }
       }).then((res: AxiosResponse<string>) => {
         let endTime = new Date().getTime()
-        let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
+        let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
         hilog.info(DOMAIN, TAG, " download_onDownloadProgress averageTime: " + averageTime + ' μs');
         expect(res.data === 'download success!')
           .assertTrue()
         done()
-      })
-    })
-
-    // upload
-    it('upload_onUploadProgress', 3, async (done: Function) => {
-      let cacheDir: string = GlobalContext.getContext().getObject("cacheDir") as string
-      let filePath = cacheDir + "/6677.txt";
-      let file = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE)
-      fs.writeSync(file.fd, 'hello world')
-      fs.fsyncSync(file.fd);
-      fs.closeSync(file);
-
-      let formData = new FormData()
-      formData.append('file', 'internal://cache/6677.txt');
-      let context: Context = GlobalContext.getContext().getObject("context") as Context
-      let startTime = new Date().getTime()
-      axios.post<uploadResultModel, AxiosResponse<uploadResultModel>, FormData>(config.uploadUrl, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        },
-        context: context,
-        onUploadProgress: (progressEvent: AxiosProgressEvent): void => {
-          if (progressEvent.loaded == progressEvent.total) {
-            expect(true).assertTrue()
-          }
-        }
-      }).then((res: AxiosResponse<uploadResultModel>) => {
-        let endTime = new Date().getTime()
-        let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
-        hilog.info(DOMAIN, TAG, " upload_onUploadProgress averageTime: " + averageTime + ' μs');
-        expect(res.data.msg === 'success').assertTrue()
-        done()
-      })
-    })
-
-    // upload_buffer
-    it('upload_with_buffer', 4, async (done: Function) => {
-
-      let formData = new FormData()
-      let cacheDir: string = GlobalContext.getContext().getObject("cacheDir") as string
-      try {
-        // 写入
-        let path = cacheDir + '/test.txt';
-        let file = fs.openSync(path, fs.OpenMode.CREATE | fs.OpenMode.READ_WRITE)
-        fs.writeSync(file.fd, "hello, world");
-        fs.fsyncSync(file.fd);
-        fs.closeSync(file.fd);
-
-        // 读取
-        let file2 = fs.openSync(path, 0o2);
-        let stat = fs.lstatSync(path);
-        let buf2 = new ArrayBuffer(stat.size);
-        fs.readSync(file2.fd, buf2);
-        fs.fsyncSync(file2.fd);
-        fs.closeSync(file2.fd);
-
-        formData.append('file', buf2, 'test.txt');
-      } catch (err) {
-        console.info('err:' + JSON.stringify(err));
-        expect().assertFail()
-        done()
-      }
-      let context: Context = GlobalContext.getContext().getObject("context") as Context
-      let startTime = new Date().getTime()
-      // 发送请求
-      axios.post<uploadResultModel, AxiosResponse<uploadResultModel>, FormData>(config.uploadUrl, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        },
-        context: context,
-        onUploadProgress: (progressEvent: AxiosProgressEvent): void => {
-          if (progressEvent.loaded == progressEvent.total) {
-            expect(true).assertTrue()
-          }
-        }
-      }).then((res: AxiosResponse<uploadResultModel>) => {
-        let endTime = new Date().getTime()
-        let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
-        hilog.info(DOMAIN, TAG, " upload_with_buffer averageTime: " + averageTime + ' μs');
-        expect(res.data.msg === 'success').assertTrue()
-        done()
-      }).catch((err:AxiosError)=>{
-        hilog.info(DOMAIN, TAG, " upload_with_buffer error: " + JSON.stringify(err));
-        expect().assertFail()
       })
     })
 
@@ -215,7 +134,7 @@ export default function DiskLruCacheTest() {
             configUrlTest(index + 1)
           } else {
             let endTime = new Date().getTime()
-            let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
+            let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
             hilog.info(DOMAIN, TAG, " defaultSetting averageTime: " + averageTime + ' μs');
             expect(res.data.msg === '成功')
               .assertTrue()
@@ -253,7 +172,7 @@ export default function DiskLruCacheTest() {
             configUrlTest(index + 1)
           } else {
             let endTime = new Date().getTime()
-            let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
+            let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
             hilog.info(DOMAIN, TAG, " interceptors averageTime: " + averageTime + ' μs');
             expect(res.data === 'hello world')
               .assertTrue()
@@ -273,7 +192,7 @@ export default function DiskLruCacheTest() {
         axios.create({})
       }
       let endTime = new Date().getTime()
-      let averageTime = (endTime - startTime) * 1000/ BASE_COUNT
+      let averageTime = (endTime - startTime) * 1000 / BASE_COUNT
       hilog.info(DOMAIN, TAG, " create instance averageTime: " + averageTime + ' μs');
       expect(averageTime < BASELINE_REQUEST)
         .assertTrue()
@@ -286,22 +205,24 @@ export default function DiskLruCacheTest() {
         ['sign', 'tes']
       ])
       let startTime = new Date().getTime()
-        axios.post(config.postUrl, formData,{
-          url: config.getUrl,
-          headers: { 'Content-Type': 'multipart/form-data' },
-        }).then((res: AxiosResponse<string>) => {
-            let endTime = new Date().getTime()
-            let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
-            hilog.info(DOMAIN, TAG, " interceptors averageTime: " + averageTime + ' μs');
-            expect(res.status === 200)
-              .assertTrue()
-            done()
-        })
+      axios.post(config.postUrl, formData, {
+        url: config.getUrl,
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        },
+      }).then((res: AxiosResponse<string>) => {
+        let endTime = new Date().getTime()
+        let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
+        hilog.info(DOMAIN, TAG, " interceptors averageTime: " + averageTime + ' μs');
+        expect(res.status === 200)
+          .assertTrue()
+        done()
+      })
     })
 
-
+    // request header with number
     it('header_number', 9, async (done: Function) => {
-      let header= new AxiosHeaders()
+      let header = new AxiosHeaders()
       let uuid = 'FDHSAJKHFSAJHFDSKAL'
       let val = 'value'
       header.set('X-B3', uuid)
@@ -311,37 +232,5 @@ export default function DiskLruCacheTest() {
       expect(headerObj['hello']).assertEqual(val)
       done()
     })
-
-    it('upload', 10, async (done: Function) => {
-      let context: Context = GlobalContext.getContext().getObject("context") as Context;
-      let cacheDir: string = context.cacheDir;
-
-      let ca: Uint8Array = await context.resourceManager.getRawFileContent("oneWayAuth/ca.pem");
-
-
-      let filePath = cacheDir + "/ca.pem";
-      let file = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-      fs.writeSync(file.fd, ca.buffer);
-      fs.fsyncSync(file.fd);
-      fs.closeSync(file);
-
-
-      let formData = new FormData()
-      formData.append('file', 'internal://cache/ca.pem');
-      let startTime = new Date().getTime()
-      axios.post<uploadResultModel, AxiosResponse<uploadResultModel>, FormData>(config.uploadUrl, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        },
-        context: context,
-      }).then((res: AxiosResponse<uploadResultModel>) => {
-        let endTime = new Date().getTime()
-        let averageTime = (endTime - startTime) * 1000/ HTTP_COUNT
-        hilog.info(DOMAIN, TAG, " upload averageTime: " + averageTime + ' μs');
-        expect(res.data.msg === 'success').assertTrue()
-        done()
-      })
-    })
-
   })
 }
