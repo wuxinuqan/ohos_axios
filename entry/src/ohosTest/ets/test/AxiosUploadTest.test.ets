@@ -108,7 +108,7 @@ export default function AxiosUploadTest() {
     it('upload_buffer_defaultName', 3, async (done: Function) => {
       let context: Context = GlobalContext.getContext().getObject("context") as Context;
       let cacheDir: string = context.cacheDir;
-      let buffer: ArrayBuffer;
+      let buffer: ArrayBuffer = new ArrayBuffer(1024);
       try {
         // 写入
         writeFile(cacheDir, 'test.txt', '指定上传文件名称')
@@ -212,6 +212,28 @@ export default function AxiosUploadTest() {
       }).catch((err: AxiosError) => {
         hilog.info(DOMAIN, TAG, " upload_buffer error: " + JSON.stringify(err));
         expect().assertFail()
+      })
+    })
+
+    // uploading arraybuffer type files without specifying a file name
+    it('upload_errorUri', 6, async (done: Function) => {
+      let context: Context = GlobalContext.getContext().getObject("context") as Context;
+
+      let formData = new FormData()
+      formData.append('file', 'internal://cache/upload_errorUri.txt');
+
+      let startTime = new Date().getTime()
+      axios.post<uploadResultModel, AxiosResponse<uploadResultModel>, FormData>(config.uploadUrl, formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        },
+        context: context,
+      }).catch((err: AxiosError) => {
+        let endTime = new Date().getTime()
+        let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
+        hilog.info(DOMAIN, TAG, " upload_errorUri averageTime: " + averageTime + ' μs');
+        expect(Boolean(err.code) === true).assertTrue()
+        done()
       })
     })
   })

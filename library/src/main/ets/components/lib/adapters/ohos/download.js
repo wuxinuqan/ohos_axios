@@ -62,30 +62,36 @@ function download(config, resolve, reject) {
         options.filePath = config.filePath
     }
     // 发送下载请求
-    request.downloadFile(context, options).then((data) => {
+    try {
+        request.downloadFile(context, options).then((data) => {
 
-        downloadTask = data
-        if (typeof config.onDownloadProgress === 'function') {
-            downloadTask.on('progress', (loaded, total) => {
-                // onDownloadProgress的参数只有一个progressEvent，构建progressEvent
-                config.onDownloadProgress({
-                    loaded: loaded,
-                    total: total
+            downloadTask = data
+            if (typeof config.onDownloadProgress === 'function') {
+                downloadTask.on('progress', (loaded, total) => {
+                    // onDownloadProgress的参数只有一个progressEvent，构建progressEvent
+                    config.onDownloadProgress({
+                        loaded: loaded,
+                        total: total
+                    })
                 })
-            })
-        }
+            }
 
-        // 下载失败
-        downloadTask.on('fail', function callBack(err) {
-            reject(new AxiosError(err.toString(), null, config, request, request));
-        });
-        // 完成下载
-        downloadTask.on('complete', () => {
-            settleResult(request, 'download success!', 200)
+            // 下载失败
+            downloadTask.on('fail', function callBack(err) {
+                reject(new AxiosError(err.toString(), null, config, request, request));
+            });
+            // 完成下载
+            downloadTask.on('complete', () => {
+                settleResult(request, 'download success!', 200)
+            })
+        }).catch(error => {
+            reject(new AxiosError(error, AxiosError.ERR_NETWORK, config, request, request));
         })
-    }).catch(error => {
-        reject(new AxiosError(error, AxiosError.ERR_NETWORK, config, request, request));
-    })
+    }
+    catch(err){
+        let s = JSON.stringify(err)
+        reject(new AxiosError(err, AxiosError.ERR_BAD_OPTION_VALUE, config, request, request));
+    }
 }
 
 export default download

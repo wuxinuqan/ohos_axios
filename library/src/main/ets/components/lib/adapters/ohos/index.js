@@ -18,6 +18,7 @@ import download from './download.js'
 import upload from './upload.js'
 import fs from '@ohos.file.fs';
 import FormData from '../../env/classes/FormData.js'
+import AxiosError from '../../../lib/core/AxiosError'
 
 const isXHRAdapterSupported = true
 
@@ -31,10 +32,18 @@ export default isXHRAdapterSupported && function (config) {
         } else if (config.filePath && config.method.toUpperCase() === 'GET') {
             // 下载。如果文件已存在，则直接返回错误。
             try {
-                fs.accessSync(config.filePath);
-                reject(new AxiosError('The file already exist, please delete the file first!', null, null, null, null));
+                let cacheDir = config.context && config.context.cacheDir ? config.context.cacheDir : '';
+                let filePath = config.filePath
+                let path = config.filePath.indexOf(cacheDir) > -1 ?  filePath : `${cacheDir}/${filePath}`
+
+                let res = fs.accessSync(path);
+                if(!res){
+                    download(config, resolve, reject);
+                }else {
+                    reject(new AxiosError('The file already exist, please delete the file first!', AxiosError.ERR_BAD_OPTION, null, null, null));
+                }
             } catch (err) {
-                download(config, resolve, reject);
+                reject(new AxiosError(err, AxiosError.ERR_BAD_OPTION, null, null, null));
             }
         } else {
             // 发送请求
