@@ -182,7 +182,7 @@ export default function AxiosUploadTest() {
       let context: Context = GlobalContext.getContext().getObject("context") as Context;
       let content: Uint8Array = await context.resourceManager.getRawFileContent("oneWayAuth/ca.pem");
       let filesDir: string = context.filesDir;
-      let buffer ;
+      let buffer:ArrayBuffer = new ArrayBuffer(1024);
 
       try {
         writeFile(context.filesDir, 'ca.pem', content.buffer)
