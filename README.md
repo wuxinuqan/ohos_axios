@@ -47,7 +47,7 @@ ohos.permission.INTERNET
 
 ## 使用示例
 
-使用前在demo中entry-->src-->main-->ets-->common-->Common.ets文件中改为正确的服务器地址，才可正常的使用demo。
+使用前在demo中entry-->src-->main-->ets-->common-->Common.ets文件中改为正确的服务器地址，在entry-->src-->main-->resources-->rawfile目录下添加正确的证书，才可正常的使用demo。
 
 发起一个 GET 请求
 

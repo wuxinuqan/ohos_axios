@@ -28,7 +28,7 @@ export default function AxiosPinningTest() {
     const TAG = LOG.TAG;
     const DOMAIN = LOG.DOMAIN;
     const path_oneWayAuth = XTS_CONFIG.path_oneWayAuth; // 单向校验请求路径
-    const path_mutualAuth_noPassword = XTS_CONFIG.path_mutualAuth_noPassword; // 双向校验无密码请求路径
+    const path_mutualAuth_noPsw = XTS_CONFIG.path_mutualAuth_noPsw; // 双向校验无密码请求路径
 
     //单向认证，p12格式证书
     it('caPath_p12_pinning', 0, async (done: Function) => {
@@ -107,7 +107,7 @@ export default function AxiosPinningTest() {
     })
 
     //双向验证，无密码，p12格式证书
-    it('clientCert_noPassword_p12_pinning', 2, async (done: Function) => {
+    it('clientCert_noPsw_p12_pinning', 2, async (done: Function) => {
       let path_ca = ''; // 根证书路径
       let path_client = ''; // 客户端证书路径
       let path_key = ''; // 客户端密码路径
@@ -117,9 +117,9 @@ export default function AxiosPinningTest() {
 
       //获取根证书路径
       try {
-        let ca: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPassword/ca.crt");
-        let client: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPassword/p12/client.p12");
-        let key: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPassword/p12/client.key");
+        let ca: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPsw/ca.crt");
+        let client: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPsw/p12/client.p12");
+        let key: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPsw/p12/client.key");
 
         if (ca != null) {
           path_ca = filesDir + "/ca.crt";
@@ -146,7 +146,7 @@ export default function AxiosPinningTest() {
         // 发送请求
         let startTime = new Date().getTime();
         axios<infoModel, AxiosResponse<infoModel>, null>({
-          url: path_mutualAuth_noPassword,
+          url: path_mutualAuth_noPsw,
           method: 'get',
           caPath: path_ca,
           clientCert: {
@@ -157,8 +157,8 @@ export default function AxiosPinningTest() {
         }).then((res: AxiosResponse<infoModel>) => {
           let endTime = new Date().getTime()
           let averageTime = endTime - startTime
-          hilog.info(DOMAIN, TAG, " clientCert_noPassword_p12_pinning averageTime: " + averageTime + ' μs');
-          hilog.info(DOMAIN, TAG, " clientCert_noPassword_p12_pinning averageTime: " + JSON.stringify(res.status));
+          hilog.info(DOMAIN, TAG, " clientCert_noPsw_p12_pinning averageTime: " + averageTime + ' μs');
+          hilog.info(DOMAIN, TAG, " clientCert_noPsw_p12_pinning averageTime: " + JSON.stringify(res.status));
           expect(res && res.status && res.status === 200)
             .assertTrue()
           done()
@@ -170,7 +170,7 @@ export default function AxiosPinningTest() {
     })
 
     //双向验证，无密码，pem格式证书
-    it('clientCert_noPassword_pem_pinning', 3, async (done: Function) => {
+    it('clientCert_noPsw_pem_pinning', 3, async (done: Function) => {
       let path_ca = ''; // 根证书路径
       let path_client = ''; // 客户端证书路径
       let path_key = ''; // 客户端密码路径
@@ -180,9 +180,9 @@ export default function AxiosPinningTest() {
 
       //获取根证书路径
       try {
-        let ca: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPassword/ca.crt");
-        let client: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPassword/pem/client.pem");
-        let key: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPassword/pem/client.key");
+        let ca: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPsw/ca.crt");
+        let client: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPsw/pem/client.pem");
+        let key: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPsw/pem/client.key");
 
         if (ca != null) {
           path_ca = filesDir + "/ca.crt";
@@ -209,7 +209,7 @@ export default function AxiosPinningTest() {
         // 发送请求
         let startTime = new Date().getTime()
         axios<infoModel, AxiosResponse<infoModel>, null>({
-          url: path_mutualAuth_noPassword,
+          url: path_mutualAuth_noPsw,
           method: 'get',
           caPath: path_ca,
           clientCert: {
@@ -220,8 +220,8 @@ export default function AxiosPinningTest() {
         }).then((res: AxiosResponse<infoModel>) => {
           let endTime = new Date().getTime();
           let averageTime = endTime - startTime;
-          hilog.info(DOMAIN, TAG, " clientCert_noPassword_pem_pinning averageTime: " + averageTime + ' μs');
-          hilog.info(DOMAIN, TAG, " clientCert_noPassword_pem_pinning averageTime: " + JSON.stringify(res.status));
+          hilog.info(DOMAIN, TAG, " clientCert_noPsw_pem_pinning averageTime: " + averageTime + ' μs');
+          hilog.info(DOMAIN, TAG, " clientCert_noPsw_pem_pinning averageTime: " + JSON.stringify(res.status));
           expect(res && res.status && res.status === 200)
             .assertTrue();
           done();

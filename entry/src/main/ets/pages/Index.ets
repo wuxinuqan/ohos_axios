@@ -44,8 +44,8 @@ struct Index {
   postUrl: string = DEMO_CONFIG.postUrl;
   downloadUrl: string = DEMO_CONFIG.downloadUrl;
   uploadUrl: string = DEMO_CONFIG.uploadUrl;
-  clientCert_noPassword: string = DEMO_CONFIG.clientCert_noPassword;
-  clientCert_hasPassword: string = DEMO_CONFIG.clientCert_hasPassword;
+  clientCert_noPassword: string = DEMO_CONFIG.clientCert_noPsw;
+  clientCert_hasPassword: string = DEMO_CONFIG.clientCert_hasPsw;
   proxyUrl: string = DEMO_CONFIG.proxyUrl;
   psw:string = DEMO_CONFIG.psw;
   host: string =  DEMO_CONFIG.host;

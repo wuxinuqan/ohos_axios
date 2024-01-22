@@ -141,7 +141,7 @@ export default function AxiosDownloadTest() {
         context: context,
         filePath: filePath
       })
-        .catch(err => {
+        .catch((err: AxiosError) => {
           let endTime = new Date().getTime()
           let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
           hilog.info(DOMAIN, TAG, " download_exitFilepath averageTime: " + averageTime + ' μs');
