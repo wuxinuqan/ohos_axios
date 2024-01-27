@@ -18,8 +18,8 @@ interface log {
 }
 interface xts_config {
   path_oneWayAuth: string,
-  path_mutualAuth_noPassword: string,
-  path_mutualAuth_hasPassword: string,
+  path_mutualAuth_noPsw: string,
+  path_mutualAuth_hasPsw: string,
   path_certificate_pin: string,
   defaultUrl: string,
   path: string,
@@ -40,8 +40,8 @@ interface demo_config {
   postUrl:  string,
   downloadUrl:  string,
   uploadUrl:  string,
-  clientCert_noPassword:  string,
-  clientCert_hasPassword:  string,
+  clientCert_noPsw:  string,
+  clientCert_hasPsw:  string,
   proxyUrl:  string,
   host:  string,
   psw:  string,
@@ -53,8 +53,8 @@ const LOG:log = {
 // xts请求服务器url
 const XTS_CONFIG:xts_config = {
   path_oneWayAuth: '', // 单向校验请求路径
-  path_mutualAuth_noPassword: '', // 双向校验无密码请求路径
-  path_mutualAuth_hasPassword: '', // 双向校验有密码请求路径
+  path_mutualAuth_noPsw: '', // 双向校验无密码请求路径
+  path_mutualAuth_hasPsw: '', // 双向校验有密码请求路径
   path_certificate_pin: '', //证书锁定的请求路径
   defaultUrl: '',
   path: '',
@@ -76,8 +76,8 @@ const DEMO_CONFIG:demo_config = {
   postUrl: '', // post请求地址
   downloadUrl: '', // 下载地址
   uploadUrl: '', // 上传地址
-  clientCert_noPassword: '', // 双向校验无密码请求地址
-  clientCert_hasPassword: '', // 双向校验有密码请求地址
+  clientCert_noPsw: '', // 双向校验无密码请求地址
+  clientCert_hasPsw: '', // 双向校验有密码请求地址
   proxyUrl: '', // https代理请求地址
   host: '', //代理host
   psw: '', //证书校验密码

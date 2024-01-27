@@ -28,8 +28,8 @@ export default function abilityTest() {
     const TAG = LOG.TAG;
     const DOMAIN = LOG.DOMAIN;
     const path_oneWayAuth = XTS_CONFIG.path_oneWayAuth; // 单向校验请求路径
-    const path_mutualAuth_noPassword = XTS_CONFIG.path_mutualAuth_noPassword; // 双向校验无密码请求路径
-    const path_mutualAuth_hasPassword = XTS_CONFIG.path_mutualAuth_hasPassword; // 双向校验有密码请求路径
+    const path_mutualAuth_noPsw = XTS_CONFIG.path_mutualAuth_noPsw; // 双向校验无密码请求路径
+    const path_mutualAuth_hasPsw = XTS_CONFIG.path_mutualAuth_hasPsw; // 双向校验有密码请求路径
     const path_certificate_pin = XTS_CONFIG.path_certificate_pin; //证书锁定的请求路径
     const pwd = XTS_CONFIG.psw
 
@@ -110,7 +110,7 @@ export default function abilityTest() {
     })
 
     //双向验证，无密码，p12格式证书
-    it('clientCert_noPassword_p12', 2, async (done: Function) => {
+    it('clientCert_noPsw_p12', 2, async (done: Function) => {
       let path_ca = '' // 根证书路径
       let path_client = '' // 客户端证书路径
       let path_key = '' // 客户端密码路径
@@ -120,9 +120,9 @@ export default function abilityTest() {
 
       //获取根证书路径
       try {
-        let ca: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPassword/ca.crt");
-        let client: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPassword/p12/client.p12");
-        let key: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPassword/p12/client.key");
+        let ca: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPsw/ca.crt");
+        let client: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPsw/p12/client.p12");
+        let key: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPsw/p12/client.key");
 
         if (ca != null) {
           path_ca = filesDir + "/ca.crt";
@@ -149,7 +149,7 @@ export default function abilityTest() {
         // 发送请求
         let startTime = new Date().getTime()
         axios<infoModel, AxiosResponse<infoModel>, null>({
-          url: path_mutualAuth_noPassword,
+          url: path_mutualAuth_noPsw,
           method: 'get',
           caPath: path_ca,
           clientCert: {
@@ -160,8 +160,8 @@ export default function abilityTest() {
         }).then((res: AxiosResponse<infoModel>) => {
           let endTime = new Date().getTime()
           let averageTime = endTime - startTime
-          hilog.info(DOMAIN, TAG, " clientCert_noPassword_p12 averageTime: " + averageTime + ' μs');
-          hilog.info(DOMAIN, TAG, " clientCert_noPassword_p12 averageTime: " + JSON.stringify(res.status));
+          hilog.info(DOMAIN, TAG, " clientCert_noPsw_p12 averageTime: " + averageTime + ' μs');
+          hilog.info(DOMAIN, TAG, " clientCert_noPsw_p12 averageTime: " + JSON.stringify(res.status));
           expect(res && res.status && res.status === 200)
             .assertTrue()
           done()
@@ -173,7 +173,7 @@ export default function abilityTest() {
     })
 
     //双向验证，无密码，pem格式证书
-    it('clientCert_noPassword_pem', 3, async (done: Function) => {
+    it('clientCert_noPsw_pem', 3, async (done: Function) => {
       let path_ca = ''; // 根证书路径
       let path_client = ''; // 客户端证书路径
       let path_key = ''; // 客户端密码路径
@@ -183,9 +183,9 @@ export default function abilityTest() {
 
       //获取根证书路径
       try {
-        let ca: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPassword/ca.crt");
-        let client: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPassword/pem/client.pem");
-        let key: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPassword/pem/client.key");
+        let ca: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPsw/ca.crt");
+        let client: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPsw/pem/client.pem");
+        let key: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_noPsw/pem/client.key");
 
         if (ca != null) {
           path_ca = filesDir + "/ca.crt";
@@ -212,7 +212,7 @@ export default function abilityTest() {
         // 发送请求
         let startTime = new Date().getTime()
         axios<infoModel, AxiosResponse<infoModel>, null>({
-          url: path_mutualAuth_noPassword,
+          url: path_mutualAuth_noPsw,
           method: 'get',
           caPath: path_ca,
           clientCert: {
@@ -223,8 +223,8 @@ export default function abilityTest() {
         }).then((res: AxiosResponse<infoModel>) => {
           let endTime = new Date().getTime();
           let averageTime = endTime - startTime;
-          hilog.info(DOMAIN, TAG, " clientCert_noPassword_pem averageTime: " + averageTime + ' μs');
-          hilog.info(DOMAIN, TAG, " clientCert_noPassword_pem averageTime: " + JSON.stringify(res.status));
+          hilog.info(DOMAIN, TAG, " clientCert_noPsw_pem averageTime: " + averageTime + ' μs');
+          hilog.info(DOMAIN, TAG, " clientCert_noPsw_pem averageTime: " + JSON.stringify(res.status));
           expect(res && res.status && res.status === 200)
             .assertTrue()
           done()
@@ -236,7 +236,7 @@ export default function abilityTest() {
     })
 
     //双向验证，有密码，p12格式证书
-    it('clientCert_hasPassword_p12', 4, async (done: Function) => {
+    it('clientCert_hasPsw_p12', 4, async (done: Function) => {
       let path_ca = ''; // 根证书路径
       let path_client = ''; // 客户端证书路径
       let path_key = ''; // 客户端密码路径
@@ -246,9 +246,9 @@ export default function abilityTest() {
 
       //获取根证书路径
       try {
-        let ca: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPassword/ca.crt");
-        let client: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPassword/p12/client.p12");
-        let key: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPassword/p12/client.key");
+        let ca: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPsw/ca.crt");
+        let client: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPsw/p12/client.p12");
+        let key: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPsw/p12/client.key");
 
         if (ca != null) {
           path_ca = filesDir + "/ca.crt";
@@ -275,7 +275,7 @@ export default function abilityTest() {
         // 发送请求
         let startTime = new Date().getTime()
         axios<infoModel, AxiosResponse<infoModel>, null>({
-          url: path_mutualAuth_hasPassword,
+          url: path_mutualAuth_hasPsw,
           method: 'get',
           caPath: path_ca,
           clientCert: {
@@ -287,8 +287,8 @@ export default function abilityTest() {
         }).then((res: AxiosResponse<infoModel>) => {
           let endTime = new Date().getTime()
           let averageTime = endTime - startTime
-          hilog.info(DOMAIN, TAG, " clientCert_hasPassword_p12 averageTime: " + averageTime + ' μs');
-          hilog.info(DOMAIN, TAG, " clientCert_hasPassword_p12 averageTime: " + JSON.stringify(res.status));
+          hilog.info(DOMAIN, TAG, " clientCert_hasPsw_p12 averageTime: " + averageTime + ' μs');
+          hilog.info(DOMAIN, TAG, " clientCert_hasPsw_p12 averageTime: " + JSON.stringify(res.status));
           expect(res && res.status && res.status === 200)
             .assertTrue()
           done()
@@ -300,7 +300,7 @@ export default function abilityTest() {
     })
 
     //双向验证，有密码，pem格式证书
-    it('clientCert_hasPassword_pem', 5, async (done: Function) => {
+    it('clientCert_hasPsw_pem', 5, async (done: Function) => {
       let path_ca = ''; // 根证书路径
       let path_client = ''; // 客户端证书路径
       let path_key = ''; // 客户端密码路径
@@ -310,9 +310,9 @@ export default function abilityTest() {
 
       //获取根证书路径
       try {
-        let ca: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPassword/ca.crt");
-        let client: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPassword/pem/client.pem");
-        let key: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPassword/pem/client.key");
+        let ca: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPsw/ca.crt");
+        let client: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPsw/pem/client.pem");
+        let key: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPsw/pem/client.key");
 
         if (ca != null) {
           path_ca = filesDir + "/ca.crt";
@@ -339,7 +339,7 @@ export default function abilityTest() {
         // 发送请求
         let startTime = new Date().getTime()
         axios<infoModel, AxiosResponse<infoModel>, null>({
-          url: path_mutualAuth_hasPassword,
+          url: path_mutualAuth_hasPsw,
           method: 'get',
           caPath: path_ca,
           clientCert: {
@@ -351,8 +351,8 @@ export default function abilityTest() {
         }).then((res: AxiosResponse<infoModel>) => {
           let endTime = new Date().getTime()
           let averageTime = endTime - startTime
-          hilog.info(DOMAIN, TAG, " clientCert_hasPassword_pem averageTime: " + averageTime + ' μs');
-          hilog.info(DOMAIN, TAG, " clientCert_hasPassword_pem averageTime: " + JSON.stringify(res.status));
+          hilog.info(DOMAIN, TAG, " clientCert_hasPsw_pem averageTime: " + averageTime + ' μs');
+          hilog.info(DOMAIN, TAG, " clientCert_hasPsw_pem averageTime: " + JSON.stringify(res.status));
           expect(res && res.status && res.status === 200)
             .assertTrue()
           done()
