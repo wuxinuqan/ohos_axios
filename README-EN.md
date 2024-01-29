@@ -10,6 +10,8 @@ Axios is a promise-based network request library that runs in Node.js and browse
 - Transformation of request and response data
 - Automatic conversion of JSON data
 
+![](./screenshots/axios_en.gif)
+
 ## How to Install
 
 ```javascript

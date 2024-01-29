@@ -39,6 +39,7 @@ struct Index {
   @State progress: string = ''
   @State downloadProgress: number = 0
   @State uploadProgress: number = 0
+  @State showUrl: string = ''
   baseUrl: string = DEMO_CONFIG.baseUrl;
   getUrl: string = DEMO_CONFIG.getUrl;
   postUrl: string = DEMO_CONFIG.postUrl;
@@ -54,256 +55,169 @@ struct Index {
   build() {
     Scroll(this.scroller) {
       Column() {
+        //axios标题
         Text('axios')
           .fontSize(28)
           .fontWeight(700)
           .fontColor('#000000')
           .margin({ top: 20, bottom: 25 })
-        Row() {
-          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
-            Text(this.getUrl)
-              .width('75%')
-              .fontSize(14)
-              .fontWeight(700)
-              .fontColor('#000000')
-              .borderStyle(BorderStyle.Solid)
-              .borderWidth(1)
-              .borderColor('#E6E7E8')
-              .padding({ top: 5, bottom: 5, left: 10, right: 10 })
-              .margin({ right: 10 })
-            Button('get').width(120).onClick((e) => {
-              this.get()
-            })
-          }
-          .width('100%')
-        }.padding({ left: 20, right: 20, bottom: 20, top: 0 }).width('100%')
 
-        Row() {
-          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
-            Text(this.postUrl)
-              .width('75%')
-              .fontSize(14)
-              .fontWeight(700)
-              .fontColor('#000000')
-              .borderStyle(BorderStyle.Solid)
-              .borderWidth(1)
-              .borderColor('#E6E7E8')
-              .padding({ top: 5, bottom: 5, left: 10, right: 10 })
-              .margin({ right: 10 })
-            Button('post').width(120).onClick((e) => {
-              this.post()
-            })
-          }
-        }.padding({ left: 20, right: 20, bottom: 10, top: 0 })
+        //请求按钮
+        Flex({direction: FlexDirection.Row, alignItems: ItemAlign.Start ,wrap:FlexWrap.Wrap}){
+          Button('Get')
+            .width(100)
+            .margin({
+            bottom: 10,
+            right: 10
+          }).onClick((e) => {
+            this.get()
+          })
 
-        Row() {
-          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
-            Text(this.getUrl)
-              .width('75%')
-              .fontSize(14)
-              .fontWeight(700)
-              .fontColor('#000000')
-              .borderStyle(BorderStyle.Solid)
-              .borderWidth(1)
-              .borderColor('#E6E7E8')
-              .padding({ top: 5, bottom: 5, left: 10, right: 10 })
-              .margin({ right: 10 })
-            Button('拦截器').width(120).onClick((e) => {
-              this.interceptors()
-            })
-          }
-        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+          Button('Post').width(100).margin({
+            bottom: 10,
+            right: 10
+          }).onClick((e) => {
+            this.post()
+          })
 
-        Row() {
-          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Center }) {
-            Text(this.getUrl)
-              .width('75%')
-              .fontSize(14)
-              .fontWeight(700)
-              .fontColor('#000000')
-              .borderStyle(BorderStyle.Solid)
-              .borderWidth(1)
-              .borderColor('#E6E7E8')
-              .padding({ top: 5, bottom: 5, left: 10, right: 10 })
-              .margin({ right: 10 })
-            Button('默认设置').width(120).onClick((e) => {
-              this.defaultSetting()
-            })
-          }
-        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+          Button('拦截器').width(100).margin({
+            bottom: 10,
+            right: 10
+          }).onClick((e) => {
+            this.interceptors()
+          })
 
-        Row() {
-          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
-            Column() {
-              Text(this.downloadUrl)
-                .width('100%')
-                .fontSize(14)
-                .fontWeight(700)
-                .fontColor('#000000')
-                .borderStyle(BorderStyle.Solid)
-                .borderWidth(1)
-                .borderColor('#E6E7E8')
-                .padding({ top: 5, bottom: 5, left: 10, right: 10 })
-                .margin({ right: 10 })
-              Progress({ value: this.downloadProgress, type: ProgressType.Linear })
-                .color('#009BE8').width('100%')
-                .margin({ top: 8, right: 10 })
-                .style({ strokeWidth: 10 })
+          Button('默认设置').width(100).margin({
+            bottom: 10,
+            right: 10
+          }).onClick((e) => {
+            this.defaultSetting()
+          })
 
-            }.width('75%').borderStyle(BorderStyle.Solid)
+          Button('下载').width(100).margin({
+            bottom: 10,
+            right: 10
+          }).onClick((e) => {
+            this.download()
+          })
 
-            Button('下载').width(120).onClick((e) => {
-              this.download()
-            })
-          }
-        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+          Button('上传').width(100).margin({
+            bottom: 10,
+            right: 10
+          }).onClick((e) => {
+            this.upload()
+          })
 
-        Row() {
-          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
-            Column() {
-              Text(this.uploadUrl)
-                .width('100%')
-                .fontSize(14)
-                .fontWeight(700)
-                .fontColor('#000000')
-                .borderStyle(BorderStyle.Solid)
-                .borderWidth(1)
-                .borderColor('#E6E7E8')
-                .padding({ top: 5, bottom: 5, left: 10, right: 10 })
-                .margin({ right: 10 })
-              Progress({ value: this.uploadProgress, type: ProgressType.Linear })
-                .color('#009BE8').width('100%')
-                .margin({ top: 8, right: 10 })
-                .style({ strokeWidth: 10 })
-            }.width('75%').borderStyle(BorderStyle.Solid)
+          Button('双向校验(无密码)').width(100).margin({
+            bottom: 10,
+            right: 10
+          }).onClick((e) => {
+            this.settingClientCert()
+          })
 
-            Button('上传').width(120).onClick((e) => {
-              this.upload()
-            })
-          }
-        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+          Button('双向校验(有密码)').width(100).margin({
+            bottom: 10,
+            right: 10
+          }).onClick((e) => {
+            this.settingClientCert_password()
+          })
 
-        Row() {
-          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
-            Column() {
-              Text(this.clientCert_noPassword)
-                .width('100%')
-                .fontSize(14)
-                .fontWeight(700)
-                .fontColor('#000000')
-                .borderStyle(BorderStyle.Solid)
-                .borderWidth(1)
-                .borderColor('#E6E7E8')
-                .padding({ top: 5, bottom: 5, left: 10, right: 10 })
-                .margin({ right: 10 })
-            }.width('75%').borderStyle(BorderStyle.Solid)
+          Button('设置响应类型').width(100).margin({
+            bottom: 10,
+            right: 10
+          }).onClick((e) => {
+            this.settingResponseType()
+          })
 
-            Button('双向校验-无密码').width(120).onClick((e) => {
-              this.settingClientCert()
-            })
-          }
-        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
+          Button('设置代理').width(100).margin({
+            bottom: 10,
+            right: 10
+          }).onClick((e) => {
+            this.settingProxy()
+          })
+        }
 
-        Row() {
-          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
-            Column() {
-              Text(this.clientCert_hasPassword)
-                .width('100%')
-                .fontSize(14)
-                .fontWeight(700)
-                .fontColor('#000000')
-                .borderStyle(BorderStyle.Solid)
-                .borderWidth(1)
-                .borderColor('#E6E7E8')
-                .padding({ top: 5, bottom: 5, left: 10, right: 10 })
-                .margin({ right: 10 })
-            }.width('75%').borderStyle(BorderStyle.Solid)
-
-            Button('双向校验_有密码').width(120).onClick((e) => {
-              this.settingClientCert_password()
-            })
-          }
-        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
-
-        Row() {
-          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
-            Column() {
-              Text(this.uploadUrl)
-                .width('100%')
-                .fontSize(14)
-                .fontWeight(700)
-                .fontColor('#000000')
-                .borderStyle(BorderStyle.Solid)
-                .borderWidth(1)
-                .borderColor('#E6E7E8')
-                .padding({ top: 5, bottom: 5, left: 10, right: 10 })
-                .margin({ right: 10 })
-            }.width('75%').borderStyle(BorderStyle.Solid)
-
-            Button('设置响应类型').width(120).onClick((e) => {
-              this.settingResponseType()
-            })
-          }
-        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
-
-        Row() {
-          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
-            Column() {
-              Text(this.proxyUrl)
-                .width('100%')
-                .fontSize(14)
-                .fontWeight(700)
-                .fontColor('#000000')
-                .borderStyle(BorderStyle.Solid)
-                .borderWidth(1)
-                .borderColor('#E6E7E8')
-                .padding({ top: 5, bottom: 5, left: 10, right: 10 })
-                .margin({ right: 10 })
-            }.width('75%').borderStyle(BorderStyle.Solid)
-
-            Button('设置代理').width(120).onClick((e) => {
-              this.settingProxy()
-            })
-          }
-        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
-
-        Row() {
-          Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start }) {
-            Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Start, }) {
-              Text("status: " + this.status)
-                .width('100%')
-                .fontSize(14)
-                .fontWeight(700)
-                .fontColor('#000000')
-              Text("data: " + this.message)
-                .width('100%')
-                .fontSize(14)
-                .fontWeight(700)
-                .fontColor('#000000')
-            }
-            .width('75%')
-            .padding(10)
-            .height(200)
-            .margin({ right: 10 })
+        //请求地址
+        Column(){
+          Text('请求地址')
+            .fontSize(18)
+            .fontWeight(FontWeight.Bold)
+            .margin({bottom: 10})
+          Text(this.showUrl)
+            .width('100%')
+            .height(50)
+            .fontSize(14)
+            .fontWeight(700)
+            .fontColor('#000000')
             .borderStyle(BorderStyle.Solid)
             .borderWidth(1)
             .borderColor('#E6E7E8')
+        }
+        .margin({top: 10, bottom: 20})
+        .alignItems(HorizontalAlign.Start)
 
-            Button('clear').width(120).onClick((e) => {
-              this.clear()
-            })
+        //请求结果
+        Column(){
+          Text('请求结果')
+            .fontSize(18)
+            .fontWeight(FontWeight.Bold)
+            .margin({bottom: 10})
+            .textAlign(TextAlign.Start)
+
+          //进度条
+          if (this.showUrl === this.uploadUrl){
+            Text('上传进度')
+            Progress({ value: this.uploadProgress, type: ProgressType.Linear })
+              .color('#009BE8').width('100%')
+              .margin({ top: 8, right: 10 })
+              .style({ strokeWidth: 10 })
           }
-        }.padding({ left: 20, right: 20, bottom: 20, top: 0 })
-
+          if (this.showUrl === this.downloadUrl){
+            Text('下载进度')
+            Progress({ value: this.downloadProgress, type: ProgressType.Linear })
+              .color('#009BE8').width('100%')
+              .margin({ top: 8, right: 10 })
+              .style({ strokeWidth: 10 })
+          }
+          // 展示请求内容
+          Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Start, }) {
+            Text("Status: " + this.status)
+              .width('100%')
+              .fontSize(16)
+              .fontWeight(700)
+              .fontColor('#000000')
+            Text("Data: " + this.message)
+              .width('100%')
+              .fontSize(16)
+              .fontWeight(700)
+              .fontColor('#000000')
+              .maxLines(7)
+          }
+          .width('100%')
+          .padding(10)
+          .height(200)
+          .margin({ right: 10 })
+          .borderStyle(BorderStyle.Solid)
+          .borderWidth(1)
+          .borderColor('#E6E7E8')
+        }
+        .margin({top: 10, bottom: 20})
+        .alignItems(HorizontalAlign.Start)
+          Button('清空输入框内容').width(120).onClick((e) => {
+            this.clear()
+          })
       }
     }
     .scrollable(ScrollDirection.Vertical) // 滚动方向纵向
     .scrollBar(BarState.On) // 滚动条常驻显示
+    .margin({left: 10, right: 10})
   }
 
   // get请求
   get() {
     this.clear()
+    this.showUrl = this.getUrl
+
     axios.get<string, AxiosResponse<string>, null>(this.getUrl).then((res: AxiosResponse) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
@@ -316,6 +230,8 @@ struct Index {
   // post请求
   post() {
     this.clear()
+    this.showUrl = this.postUrl
+
     axios<infoModel, AxiosResponse<infoModel>, idModel>({
       url: this.postUrl,
       method: 'post',
@@ -334,6 +250,7 @@ struct Index {
   // 拦截器
   interceptors() {
     this.clear()
+    this.showUrl = this.getUrl
 
     const myInterceptor = axios.interceptors.response.use((response: AxiosResponse) => {
       // 对响应数据做点什么
@@ -363,6 +280,8 @@ struct Index {
   // 默认设置
   defaultSetting() {
     this.clear()
+    this.showUrl = this.getUrl
+
     axios.defaults.baseURL = this.baseUrl
     axios.defaults.headers['customer-header'] = 'customer-value'
     axios.defaults.method = 'get'
@@ -386,6 +305,7 @@ struct Index {
   // 下载
   download() {
     this.clear()
+    this.showUrl = this.downloadUrl
 
     let filePath = getContext(this).cacheDir + '/blue.jpg'
     // 下载。如果文件已存在，则先删除文件。
@@ -414,6 +334,7 @@ struct Index {
   // 上传
   upload() {
     this.clear()
+    this.showUrl = this.uploadUrl
 
     let context: Context = getContext(this);
     let ca: Uint8Array = context.resourceManager.getRawFileContentSync("oneWayAuth/ca.pem");
@@ -451,6 +372,7 @@ struct Index {
   // 设置双向证书校验(无密码）
   settingClientCert() {
     this.clear()
+    this.showUrl = this.clientCert_noPassword
 
     let path_ca = ''; // 根证书路径
     let path_client = ''; // 客户端证书路径
@@ -501,6 +423,7 @@ struct Index {
   // 设置双向证书校验(有密码）
   settingClientCert_password() {
     this.clear()
+    this.showUrl = this.clientCert_hasPassword
 
     let path_ca = ''; // 根证书路径
     let path_client = ''; // 客户端证书路径
@@ -552,6 +475,8 @@ struct Index {
   // 设置响应类型
   settingResponseType() {
     this.clear()
+    this.showUrl = this.getUrl
+
     axios<string, AxiosResponse<string>, null>({
       url: this.getUrl,
       method: 'get',
@@ -570,6 +495,8 @@ struct Index {
   // 设置代理
   settingProxy() {
     this.clear()
+    this.showUrl = this.proxyUrl
+
     axios<string, AxiosResponse<string>, null>({
       url: this.proxyUrl,
       method: 'get',
