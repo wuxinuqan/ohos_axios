@@ -179,7 +179,7 @@ export default function DiskLruCacheTest() {
       }).then((res: AxiosResponse<string>) => {
         let endTime = new Date().getTime()
         let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
-        hilog.info(DOMAIN, TAG, " interceptors averageTime: " + averageTime + ' μs');
+        hilog.info(DOMAIN, TAG, " formData averageTime: " + averageTime + ' μs');
         expect(res.status === 200)
           .assertTrue()
         done()
@@ -191,9 +191,13 @@ export default function DiskLruCacheTest() {
       let header = new AxiosHeaders()
       let uuid = 'FDHSAJKHFSAJHFDSKAL'
       let val = 'value'
+      let startTime = new Date().getTime()
       header.set('X-B3', uuid)
       header.set('hello', val)
       let headerObj = AxiosHeaders.from(header)
+      let endTime = new Date().getTime()
+      let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
+      hilog.info(DOMAIN, TAG, " header_number averageTime: " + averageTime + ' μs');
       expect(headerObj['X-B3']).assertEqual(uuid)
       expect(headerObj['hello']).assertEqual(val)
       done()
