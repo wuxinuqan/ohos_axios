@@ -352,6 +352,21 @@ export interface AxiosRequestConfig<D = any> {
   priority?: number;
   caPath?: string;
   clientCert?: ClientCert;
+  sslCertificateManager?: X509TrustManager;
+  priorityNumber?: number;
+  client?: any;
+  dns?: Dns;
+  eventListener?: any;
+}
+
+interface X509TrustManager {
+  checkClientTrusted(data: certFramework.X509Cert): void;
+
+  checkServerTrusted(data: certFramework.X509Cert): void;
+}
+
+interface Dns {
+  lookup(hostname: String): Promise<Array<connection.NetAddress>>;
 }
 
 // Alias
