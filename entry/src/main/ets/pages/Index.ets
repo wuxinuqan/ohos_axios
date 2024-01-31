@@ -45,8 +45,8 @@ struct Index {
   postUrl: string = DEMO_CONFIG.postUrl;
   downloadUrl: string = DEMO_CONFIG.downloadUrl;
   uploadUrl: string = DEMO_CONFIG.uploadUrl;
-  clientCert_noPassword: string = DEMO_CONFIG.clientCert_noPsw;
-  clientCert_hasPassword: string = DEMO_CONFIG.clientCert_hasPsw;
+  clientCert_noPsw: string = DEMO_CONFIG.clientCert_noPsw;
+  clientCert_hasPsw: string = DEMO_CONFIG.clientCert_hasPsw;
   proxyUrl: string = DEMO_CONFIG.proxyUrl;
   psw:string = DEMO_CONFIG.psw;
   host: string =  DEMO_CONFIG.host;
@@ -119,7 +119,7 @@ struct Index {
             bottom: 10,
             right: 10
           }).onClick((e) => {
-            this.settingClientCert_password()
+            this.settingClientCert_psw()
           })
 
           Button('设置响应类型').width(100).margin({
@@ -372,7 +372,7 @@ struct Index {
   // 设置双向证书校验(无密码）
   settingClientCert() {
     this.clear()
-    this.showUrl = this.clientCert_noPassword
+    this.showUrl = this.clientCert_noPsw
 
     let path_ca = ''; // 根证书路径
     let path_client = ''; // 客户端证书路径
@@ -382,8 +382,8 @@ struct Index {
     try {
       let context: Context = getContext(this);
       let ca: Uint8Array = context.resourceManager.getRawFileContentSync("oneWayAuth/ca.p12");
-      let client: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_noPassword/p12/client.p12");
-      let key: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_noPassword/p12/client.key");
+      let client: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_noPsw/p12/client.p12");
+      let key: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_noPsw/p12/client.key");
       let cacheDir: string = context.cacheDir;
 
       if (ca != null) {
@@ -392,18 +392,18 @@ struct Index {
       }
       if (client != null) {
         path_client = cacheDir + "/client.p12";
-        writeFile(cacheDir, 'client.p12', ca.buffer)
+        writeFile(cacheDir, 'client.p12', client.buffer)
       }
       if (key != null) {
         path_key = cacheDir + "/client.key";
-        writeFile(cacheDir, 'client.key', ca.buffer)
+        writeFile(cacheDir, 'client.key', key.buffer)
       }
     } catch (err) {
       console.info(TAG, JSON.stringify(err));
     }
 
     axios<infoModel, AxiosResponse<infoModel>, null>({
-      url: this.clientCert_noPassword,
+      url: this.clientCert_noPsw,
       method: 'get',
       caPath: path_ca,
       clientCert: {
@@ -421,9 +421,9 @@ struct Index {
   }
 
   // 设置双向证书校验(有密码）
-  settingClientCert_password() {
+  settingClientCert_psw() {
     this.clear()
-    this.showUrl = this.clientCert_hasPassword
+    this.showUrl = this.clientCert_hasPsw
 
     let path_ca = ''; // 根证书路径
     let path_client = ''; // 客户端证书路径
@@ -432,9 +432,9 @@ struct Index {
     // 获取根证书、客户端证书、客户端密码沙箱路径
     try {
       let context: Context = getContext(this);
-      let ca: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_hasPassword/ca.crt");
-      let client: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_hasPassword/pem/client.pem");
-      let key: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_hasPassword/pem/client.key");
+      let ca: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_hasPsw/ca.crt");
+      let client: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_hasPsw/pem/client.pem");
+      let key: Uint8Array = context.resourceManager.getRawFileContentSync("mutualAuth_hasPsw/pem/client.key");
       let cacheDir: string = context.cacheDir;
 
       if (ca != null) {
@@ -443,18 +443,18 @@ struct Index {
       }
       if (client != null) {
         path_client = cacheDir + "/client.pem";
-        writeFile(cacheDir, 'client.pem', ca.buffer)
+        writeFile(cacheDir, 'client.pem', client.buffer)
       }
       if (key != null) {
         path_key = cacheDir + "/client.key";
-        writeFile(cacheDir, 'client.key', ca.buffer)
+        writeFile(cacheDir, 'client.key', key.buffer)
       }
     } catch (err) {
       console.info(TAG, JSON.stringify(err));
     }
 
     axios<infoModel, AxiosResponse<infoModel>, null>({
-      url: this.clientCert_hasPassword,
+      url: this.clientCert_hasPsw,
       method: 'get',
       caPath: path_ca,
       clientCert: {

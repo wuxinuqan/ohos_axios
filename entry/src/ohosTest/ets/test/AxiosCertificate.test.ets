@@ -21,6 +21,7 @@ import { infoModel, } from '../../../main/ets/types/types'
 import fs from '@ohos.file.fs';
 import { GlobalContext } from '../testability/GlobalContext';
 import { LOG,XTS_CONFIG } from '../../../main/ets/common/Common'
+import { writeFile, readFile } from '../../../main/ets/common/fileFs'
 
 export default function abilityTest() {
 
@@ -35,7 +36,7 @@ export default function abilityTest() {
 
     //单向认证，p12格式证书
     it('caPath_p12', 0, async (done: Function) => {
-      let filePath = ''
+      let filePath: string  = ''
       let context: Context = GlobalContext.getContext().getObject("context") as Context;
       let filesDir: string = context.filesDir;
 
@@ -73,7 +74,7 @@ export default function abilityTest() {
 
     //单向认证，pem格式证书
     it('caPath_pem', 1, async (done: Function) => {
-      let filePath = '';
+      let filePath: string  = '';
       let context: Context = GlobalContext.getContext().getObject("context") as Context;
       let filesDir: string = context.filesDir;
 
@@ -126,24 +127,15 @@ export default function abilityTest() {
 
         if (ca != null) {
           path_ca = filesDir + "/ca.crt";
-          let file = fs.openSync(path_ca, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-          fs.writeSync(file.fd, ca.buffer);
-          fs.fsyncSync(file.fd);
-          fs.closeSync(file);
+          writeFile(filesDir, 'ca.crt', ca.buffer)
         }
         if (client != null) {
           path_client = filesDir + "/client.p12";
-          let file = fs.openSync(path_client, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-          fs.writeSync(file.fd, client.buffer);
-          fs.fsyncSync(file.fd);
-          fs.closeSync(file);
+          writeFile(filesDir, 'client.p12', client.buffer)
         }
         if (key != null) {
           path_key = filesDir + "/client.key";
-          let file = fs.openSync(path_key, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-          fs.writeSync(file.fd, key.buffer);
-          fs.fsyncSync(file.fd);
-          fs.closeSync(file);
+          writeFile(filesDir, 'client.key', key.buffer)
         }
 
         // 发送请求
@@ -189,24 +181,15 @@ export default function abilityTest() {
 
         if (ca != null) {
           path_ca = filesDir + "/ca.crt";
-          let file = fs.openSync(path_ca, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-          fs.writeSync(file.fd, ca.buffer);
-          fs.fsyncSync(file.fd);
-          fs.closeSync(file);
+          writeFile(filesDir, 'ca.crt', ca.buffer)
         }
         if (client != null) {
           path_client = filesDir + "/client.pem";
-          let file = fs.openSync(path_client, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-          fs.writeSync(file.fd, client.buffer);
-          fs.fsyncSync(file.fd);
-          fs.closeSync(file);
+          writeFile(filesDir, 'client.pem', client.buffer)
         }
         if (key != null) {
           path_key = filesDir + "/client.key";
-          let file = fs.openSync(path_key, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-          fs.writeSync(file.fd, key.buffer);
-          fs.fsyncSync(file.fd);
-          fs.closeSync(file);
+          writeFile(filesDir, 'client.key', key.buffer)
         }
 
         // 发送请求
@@ -239,7 +222,6 @@ export default function abilityTest() {
     it('clientCert_hasPsw_p12', 4, async (done: Function) => {
       let path_ca = ''; // 根证书路径
       let path_client = ''; // 客户端证书路径
-      let path_key = ''; // 客户端密码路径
 
       let context: Context = GlobalContext.getContext().getObject("context") as Context;
       let filesDir: string = context.filesDir;
@@ -248,28 +230,14 @@ export default function abilityTest() {
       try {
         let ca: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPsw/ca.crt");
         let client: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPsw/p12/client.p12");
-        let key: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPsw/p12/client.key");
 
         if (ca != null) {
           path_ca = filesDir + "/ca.crt";
-          let file = fs.openSync(path_ca, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-          fs.writeSync(file.fd, ca.buffer);
-          fs.fsyncSync(file.fd);
-          fs.closeSync(file);
+          writeFile(filesDir, 'ca.crt', ca.buffer)
         }
         if (client != null) {
           path_client = filesDir + "/client.p12";
-          let file = fs.openSync(path_client, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-          fs.writeSync(file.fd, client.buffer);
-          fs.fsyncSync(file.fd);
-          fs.closeSync(file);
-        }
-        if (key != null) {
-          path_key = filesDir + "/client.key";
-          let file = fs.openSync(path_key, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-          fs.writeSync(file.fd, key.buffer);
-          fs.fsyncSync(file.fd);
-          fs.closeSync(file);
+          writeFile(filesDir, 'client.p12', client.buffer)
         }
 
         // 发送请求
@@ -316,24 +284,15 @@ export default function abilityTest() {
 
         if (ca != null) {
           path_ca = filesDir + "/ca.crt";
-          let file = fs.openSync(path_ca, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-          fs.writeSync(file.fd, ca.buffer);
-          fs.fsyncSync(file.fd);
-          fs.closeSync(file);
+          writeFile(filesDir, 'ca.crt', ca.buffer)
         }
         if (client != null) {
           path_client = filesDir + "/client.pem";
-          let file = fs.openSync(path_client, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-          fs.writeSync(file.fd, client.buffer);
-          fs.fsyncSync(file.fd);
-          fs.closeSync(file);
+          writeFile(filesDir, 'client.pem', client.buffer)
         }
         if (key != null) {
           path_key = filesDir + "/client.key";
-          let file = fs.openSync(path_key, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-          fs.writeSync(file.fd, key.buffer);
-          fs.fsyncSync(file.fd);
-          fs.closeSync(file);
+          writeFile(filesDir, 'client.key', key.buffer)
         }
 
         // 发送请求

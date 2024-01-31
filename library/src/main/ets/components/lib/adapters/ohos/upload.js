@@ -138,6 +138,7 @@ async function upload(config, resolve, reject) {
     try {
         request.uploadFile(context, options).then((data) => {
             uploadTask = data
+            let responseHeader ;
             if (typeof config.onUploadProgress === 'function') {
                 uploadTask.on('progress', (loaded, total) => {
                     config.onUploadProgress({
@@ -148,23 +149,27 @@ async function upload(config, resolve, reject) {
             }
             // headerReceive
             uploadTask.on('headerReceive', (header) => {
-                if (header) {
-                    let response = {
-                        data: header.body || '',
-                        status: 200,
-                        statusText: "",
-                        headers: header.headers || '',
-                        config: config,
-                        request: request
-                    };
-                    settle(function _resolve(value) {
-                        resolve(value);
-                    }, function _reject(err) {
-                        reject(err);
-                    }, response);
-                    deleteFile(cacheDir, options)
-                }
+                responseHeader = header
             });
+            // upload complete
+             uploadTask.on('complete', () => {
+                 if (responseHeader) {
+                     let response = {
+                         data: responseHeader.body || '',
+                         status: 200,
+                         statusText: "",
+                         headers: responseHeader.headers || '',
+                         config: config,
+                         request: request
+                     };
+                     settle(function _resolve(value) {
+                         resolve(value);
+                     }, function _reject(err) {
+                         reject(err);
+                     }, response);
+                     deleteFile(cacheDir, options)
+                 }
+             })
             // upload fail
             uploadTask.on('fail', (err) => {
                 let message = err && err[0] ? err[0].message : '';
