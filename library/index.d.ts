@@ -352,6 +352,7 @@ export interface AxiosRequestConfig<D = any> {
   priority?: number;
   caPath?: string;
   clientCert?: ClientCert;
+  // The following five attributes take effect only in Axios for HttpClient, see https://gitee.com/openharmony-tpc/httpclient for details
   sslCertificateManager?: X509TrustManager;
   priorityNumber?: number;
   client?: any;
