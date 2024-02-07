@@ -56,7 +56,7 @@ Axios supports generic parameters. Because ArkTS does not support the **any** ty
 
 Examples: **axios.get<T = any**, **R = AxiosResponse<T>**, **D = any>(url)**.
 
-- **T**: response data type. When you send a POST request, you may send a JSON object. **T** indicates the type of the JSON object. By default, **T** is **any**, which means you can send any type of data.
+- **T**: response data type. When you send a POST request, you may receive a JSON object. **T** indicates the type of the JSON object. By default, **T** is **any**, which means you can receive any type of data.
 - **R**: response body type. When the server returns a response, the response body is usually a JSON object. **R** indicates the type of the JSON object. By default, **R** is **AxiosResponse<T>**, which means that the response body is an **AxiosResponse** object whose **data** attribute is of the T type.
 - **D**: request parameter type. When you send a GET request, you may want to add some query parameters to the URL. **D** indicates the type of these query parameters. If the parameter is empty, **D** is of the null type.
 ```javascript
