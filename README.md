@@ -726,6 +726,10 @@ DevEco Studio: 4.1 Canary2(4.1.3.325), SDK: API11(4.1.0.36)
 
 > 注意：除双向证书验证及证书锁定功能必须使用API11外，其余功能支持API9、API10
 
+## 已知问题
+- 服务器返回多个cookie，response.header中只能读取首个cookie。<br>
+由于该库底层依赖ohos.net.http模块，ohos.net.http也存在此问题，204.1.0.33 镜像版本已修复此问题。
+
 ## 目录结构
 ```javascript
 |---- axios
