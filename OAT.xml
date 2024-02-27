@@ -4,7 +4,7 @@
         <licensefile></licensefile>
         <policylist>
             <policy name="projectPolicy" desc="">
-                <policyitem type="copyright" name="Copyright (c) " path=".*" rule="may" group="defaultGroup" filefilter="copyrightPolicyFilter" desc=""/>
+                <policyitem type="copyright" name="Copyright (C) 2023 Huawei Device Co. " path=".*" rule="may" group="defaultGroup" filefilter="copyrightPolicyFilter" desc=""/>
                 <policyitem type="license" name="MIT" path=".*" rule="may" group="defaultGroup" filefilter="defaultPolicyFilter" desc=""/>
                 <policyitem type="filetype" name="!archive" path=".*" rule="must" group="defaultGroup" filefilter="binaryFileTypePolicyFilter" desc=""/>
             </policy>
@@ -18,10 +18,6 @@
                 <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="hvigorw.bat" type="filename"/>
                 <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="hvigorfile.ts" type="filename"/>
                 <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="*.json" type="filename"/>
-                <filteritem desc="license file" name="index" type="filename"/>
-                <filteritem desc="版权免责声明文件，无需修改" name="index" type="filename"/>
-                <filteritem desc="license file" name="LICENSE-Apache" type="filepath"/>
-                <filteritem desc="license file" name="LICENSE-MIT" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/defaults/.*" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/helpers/.*" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/platform/.*" type="filepath"/>
