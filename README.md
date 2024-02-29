@@ -283,7 +283,7 @@ const instance = axios.create({
     adapter: function (config) {
       /* ... */
     },
-    // 如果设置了此参数，系统将使用用户指定路径的CA证书，(开发者需保证该路径下CA证书的可访问性)，否则将使用系统预设CA证书，系统预设CA证书位置：/etc/ssl/certs/cacert.pem。证书路径为沙箱映射路径（开发者可通过Global.getContext().filesDir获取应用沙箱路径）。目前仅支持后缀名为.pem的文本格式证书。
+    // 如果设置了此参数，系统将使用用户指定路径的CA证书，(开发者需保证该路径下CA证书的可访问性)，否则将使用系统预设CA证书，系统预设CA证书位置：/etc/ssl/certs/cacert.pem。证书路径为沙箱映射路径（开发者可通过Global.getContext().filesDir获取应用沙箱路径）。
     caPath: '',
 
     // 客户端证书的clientCert字段，包括4个属性：
@@ -726,7 +726,7 @@ DevEco Studio: 4.1 Canary2(4.1.3.325), SDK: API11(4.1.0.36)
 
 > 注意：除双向证书验证及证书锁定功能必须使用API11外，其余功能支持API9、API10
 
-## 已知问题
+## FAQ
 - 服务器返回多个cookie，response.header中只能读取首个cookie。<br>
 由于该库底层依赖ohos.net.http模块，ohos.net.http也存在此问题，204.1.0.33 镜像版本已修复此问题。
 

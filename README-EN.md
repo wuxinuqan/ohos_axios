@@ -287,7 +287,7 @@ The following are the available **config** options for making requests. Only **u
     adapter: function (config) {
       /* ... */
     },
-    // If this parameter is set, the system uses the CA certificate in the specified path (ensure that the CA certificate is accessible). Otherwise, the system uses the preset CA certificate in the /etc/ssl/certs/cacert.pem directory. The certificate path is a sandbox path, which can bed obtained through Global.getContext().filesDir. Currently, only .pem certificates are supported.
+    // If this parameter is set, the system uses the CA certificate in the specified path (ensure that the CA certificate is accessible). Otherwise, the system uses the preset CA certificate in the /etc/ssl/certs/cacert.pem directory. The certificate path is a sandbox path, which can bed obtained through Global.getContext().filesDir.
     caPath: '',
 
     // clientCert indicates the client certificate. 
