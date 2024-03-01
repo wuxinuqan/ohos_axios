@@ -4,7 +4,7 @@
         <licensefile></licensefile>
         <policylist>
             <policy name="projectPolicy" desc="">
-                <policyitem type="copyright" name="Copyright (C) 2023 Huawei Device Co. " path=".*" rule="may" group="defaultGroup" filefilter="copyrightPolicyFilter" desc=""/>
+                <policyitem type="copyright" name="Huawei Device Co., Ltd." path=".*" rule="may" group="defaultGroup" filefilter="copyrightPolicyFilter" desc=""/>
                 <policyitem type="license" name="MIT" path=".*" rule="may" group="defaultGroup" filefilter="defaultPolicyFilter" desc=""/>
                 <policyitem type="filetype" name="!archive" path=".*" rule="must" group="defaultGroup" filefilter="binaryFileTypePolicyFilter" desc=""/>
             </policy>
@@ -20,20 +20,17 @@
                 <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="*.json" type="filename"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/defaults/.*" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/helpers/.*" type="filepath"/>
-                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/platform/.*" type="filepath"/>
+                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/platform/index.js" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/cancel/.*" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/core/.*" type="filepath"/>
-                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/adapters/.*" type="filepath"/>
-                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/env/data.js" type="filepath"/>
+                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/adapters/http.js" type="filepath"/>
+                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/adapters/xhr.js" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/env/axios.js" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/utils.js" type="filepath"/>
+                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/axios.js" type="filepath"/>
                 <filteritem desc="源库文件" name="library/index.d.cts" type="filepath"/>
                 <filteritem desc="源库文件" name="library/index.d.ts" type="filepath"/>
                 <filteritem desc="源库文件" name="library/index.js" type="filepath"/>
-                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/axios.js" type="filepath"/>
-                <filteritem desc="依赖库" name="entry/oh_modules/.*" type="filepath"/>
-                <filteritem desc="资源文件" name="entry/src/main/resources/rawfile/.*" type="filepath"/>
-                <filteritem desc="资源文件" name="entry/src/ohosTest/resources/rawfile/.*" type="filepath"/>
             </filefilter>
             <filefilter
                 desc="Filters for compatibility，license header policies"
@@ -45,32 +42,19 @@
                 <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="hvigorw.bat" type="filename"/>
                 <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="hvigorfile.ts" type="filename"/>
                 <filteritem desc="hvigor配置文件，DevEco Studio自动生成，不手动修改" name="*.json" type="filename"/>
-                <filteritem desc="license file" name="index" type="filename"/>
-                <filteritem desc="版权免责声明文件，无需修改" name="index" type="filename"/>
-                <filteritem desc="license file" name="LICENSE-Apache" type="filepath"/>
-                <filteritem desc="license file" name="LICENSE-MIT" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/defaults/.*" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/helpers/.*" type="filepath"/>
-                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/platform/.*" type="filepath"/>
+                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/platform/index.js" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/cancel/.*" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/core/.*" type="filepath"/>
-                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/adapters/.*" type="filepath"/>
-                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/env/data.js" type="filepath"/>
+                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/adapters/http.js" type="filepath"/>
+                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/adapters/xhr.js" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/env/axios.js" type="filepath"/>
                 <filteritem desc="源库文件" name="library/src/main/ets/components/lib/utils.js" type="filepath"/>
+                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/axios.js" type="filepath"/>
                 <filteritem desc="源库文件" name="library/index.d.cts" type="filepath"/>
                 <filteritem desc="源库文件" name="library/index.d.ts" type="filepath"/>
                 <filteritem desc="源库文件" name="library/index.js" type="filepath"/>
-                <filteritem desc="源库文件" name="library/src/main/ets/components/lib/axios.js" type="filepath"/>
-                <filteritem desc="依赖库" name="entry/oh_modules/.*" type="filepath"/>
-                <filteritem desc="资源文件" name="entry/src/main/resources/rawfile/.*" type="filepath"/>
-                <filteritem desc="资源文件" name="entry/src/ohosTest/resources/rawfile/.*" type="filepath"/>
-            </filefilter>
-            <filefilter
-                desc="Filters for compatibility，license header policies"
-                name="binaryFileTypePolicyFilter">
-                <filteritem desc="资源文件" name="entry/src/main/resources/rawfile/.*" type="filepath"/>
-                <filteritem desc="资源文件" name="entry/src/ohosTest/resources/rawfile/.*" type="filepath"/>
             </filefilter>
         </filefilterlist>
     </oatconfig>
