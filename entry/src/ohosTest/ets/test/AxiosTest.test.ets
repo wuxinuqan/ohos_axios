@@ -14,19 +14,13 @@
  */
 import { describe, beforeAll, it, expect } from '@ohos/hypium'
 import axios, { AxiosError, AxiosHeaders } from '@ohos/axios';
-import { FormData, AxiosResponse, AxiosProgressEvent, InternalAxiosRequestConfig } from '@ohos/axios'
-import fs from '@ohos.file.fs';
+import { AxiosResponse, InternalAxiosRequestConfig } from '@ohos/axios'
 import {
-  ConfigModel,
-  normalResultModel,
-  postDataModel,
-  downLoadResultModel,
-  uploadResultModel
+  NormalResultModel,
+  PostDataModel,
 } from '../../../main/ets/types/types'
-import { GlobalContext } from '../testability/GlobalContext';
 import hilog from '@ohos.hilog';
 import { LOG, XTS_CONFIG } from '../../../main/ets/common/Common'
-import { writeFile, readFile } from '../../../main/ets/common/fileFs'
 
 export default function DiskLruCacheTest() {
 
@@ -42,7 +36,7 @@ export default function DiskLruCacheTest() {
     it('get', 0, async (done: Function) => {
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
-        axios.get<normalResultModel, AxiosResponse<normalResultModel>, null>(config.getUrl).then((res: AxiosResponse<normalResultModel>) => {
+        axios.get<NormalResultModel, AxiosResponse<NormalResultModel>, null>(config.getUrl).then((res: AxiosResponse<NormalResultModel>) => {
           if (index < HTTP_COUNT) {
             configUrlTest(index + 1)
           } else {
@@ -60,13 +54,13 @@ export default function DiskLruCacheTest() {
     // post method
     it('post', 1, async (done: Function) => {
       let startTime = new Date().getTime()
-      let data: postDataModel = {
+      let data: PostDataModel = {
         pageNum: 1,
         pageSize: 4,
         newDate: 1
       }
       let configUrlTest: (index: number) => void = async (index) => {
-        axios.post<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config.postUrl, data).then((res: AxiosResponse<normalResultModel>) => {
+        axios.post<NormalResultModel, AxiosResponse<NormalResultModel>, PostDataModel>(config.postUrl, data).then((res: AxiosResponse<NormalResultModel>) => {
           if (index < HTTP_COUNT) {
             configUrlTest(index + 1)
           } else {
@@ -86,16 +80,16 @@ export default function DiskLruCacheTest() {
       axios.defaults.baseURL = config.defaultUrl
       axios.defaults.headers['customer-header'] = 'customer-value'
       axios.defaults.method = 'post'
-      let data: postDataModel = {
+      let data: PostDataModel = {
         pageNum: 1,
         pageSize: 4,
         newDate: 1
       }
       let configUrlTest: (index: number) => void = async (index) => {
-        axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>({
+        axios<NormalResultModel, AxiosResponse<NormalResultModel>, PostDataModel>({
           url: config.path,
           data: data
-        }).then((res: AxiosResponse<normalResultModel>) => {
+        }).then((res: AxiosResponse<NormalResultModel>) => {
           if (index < HTTP_COUNT) {
             configUrlTest(index + 1)
           } else {

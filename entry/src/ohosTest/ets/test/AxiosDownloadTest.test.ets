@@ -12,21 +12,13 @@
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
  */
-import { describe, beforeAll, it, expect } from '@ohos/hypium'
-import axios, { AxiosError, AxiosHeaders } from '@ohos/axios';
-import { FormData, AxiosResponse, AxiosProgressEvent, InternalAxiosRequestConfig } from '@ohos/axios'
+import { describe, it, expect } from '@ohos/hypium'
+import axios, { AxiosError } from '@ohos/axios';
+import { AxiosResponse, AxiosProgressEvent } from '@ohos/axios'
 import fs from '@ohos.file.fs';
-import {
-  ConfigModel,
-  normalResultModel,
-  postDataModel,
-  downLoadResultModel,
-  uploadResultModel
-} from '../../../main/ets/types/types'
 import { GlobalContext } from '../testability/GlobalContext';
 import hilog from '@ohos.hilog';
 import { LOG, XTS_CONFIG } from '../../../main/ets/common/Common'
-import { writeFile, readFile } from '../../../main/ets/common/fileFs'
 
 export default function AxiosDownloadTest() {
 

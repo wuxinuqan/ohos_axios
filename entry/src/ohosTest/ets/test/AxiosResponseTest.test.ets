@@ -16,7 +16,7 @@ import hilog from '@ohos.hilog';
 import { describe, beforeAll, it, expect } from '@ohos/hypium'
 import axios from '@ohos/axios';
 import { AxiosRequestConfig, AxiosResponse } from '@ohos/axios'
-import { normalResultModel, postDataModel } from '../../../main/ets/types/types'
+import { NormalResultModel, PostDataModel } from '../../../main/ets/types/types'
 import { LOG, XTS_CONFIG } from '../../../main/ets/common/Common'
 
 export default function AxiosResponseTest() {
@@ -48,7 +48,7 @@ export default function AxiosResponseTest() {
       let startTime = new Date().getTime()
       let options: AxiosRequestConfig = JSON.parse(JSON.stringify(config))
       options.responseType = 'ARRAY_BUFFER'
-      let res: AxiosResponse = await axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(options)
+      let res: AxiosResponse = await axios<NormalResultModel, AxiosResponse<NormalResultModel>, PostDataModel>(options)
 
       let endTime = new Date().getTime()
       let averageTime = (endTime - startTime) / HTTP_COUNT
@@ -67,7 +67,7 @@ export default function AxiosResponseTest() {
       let startTime = new Date().getTime()
       let options: AxiosRequestConfig = JSON.parse(JSON.stringify(config))
       options.responseType = 'STRING'
-      axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(options).then((res: AxiosResponse<normalResultModel>) => {
+      axios<NormalResultModel, AxiosResponse<NormalResultModel>, PostDataModel>(options).then((res: AxiosResponse<NormalResultModel>) => {
         let endTime = new Date().getTime()
         let averageTime = (endTime - startTime) / HTTP_COUNT
         hilog.info(DOMAIN, TAG, " responseType_string averageTime: " + averageTime + ' μs');
@@ -87,7 +87,7 @@ export default function AxiosResponseTest() {
       let startTime = new Date().getTime()
       let options: AxiosRequestConfig = JSON.parse(JSON.stringify(config))
       options.responseType = 'OBJECT'
-      axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(options).then((res: AxiosResponse<normalResultModel>) => {
+      axios<NormalResultModel, AxiosResponse<NormalResultModel>, PostDataModel>(options).then((res: AxiosResponse<NormalResultModel>) => {
         let endTime = new Date().getTime()
         let averageTime = (endTime - startTime) / HTTP_COUNT
         hilog.info(DOMAIN, TAG, " responseType_OBJECT averageTime: " + averageTime + ' μs');

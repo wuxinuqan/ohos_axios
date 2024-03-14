@@ -12,16 +12,11 @@
  * The above copyright notice and this permission notice shall be included in
  * all copies or substantial portions of the Software.
  */
-import { describe, beforeAll, it, expect } from '@ohos/hypium'
-import axios, { AxiosError, AxiosHeaders } from '@ohos/axios';
-import { FormData, AxiosResponse, AxiosProgressEvent, InternalAxiosRequestConfig } from '@ohos/axios'
-import fs from '@ohos.file.fs';
+import { describe, it, expect } from '@ohos/hypium'
+import axios, { AxiosError } from '@ohos/axios';
+import { FormData, AxiosResponse, AxiosProgressEvent } from '@ohos/axios'
 import {
-  ConfigModel,
-  normalResultModel,
-  postDataModel,
-  downLoadResultModel,
-  uploadResultModel
+  UploadResultModel
 } from '../../../main/ets/types/types'
 import { GlobalContext } from '../testability/GlobalContext';
 import hilog from '@ohos.hilog';
@@ -55,7 +50,7 @@ export default function AxiosUploadTest() {
       formData.append('file', 'internal://cache/upload_onUploadProgress.txt');
 
       let startTime = new Date().getTime()
-      axios.post<uploadResultModel, AxiosResponse<uploadResultModel>, FormData>(config.uploadUrl, formData, {
+      axios.post<UploadResultModel, AxiosResponse<UploadResultModel>, FormData>(config.uploadUrl, formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         },
@@ -65,7 +60,7 @@ export default function AxiosUploadTest() {
             expect(true).assertTrue()
           }
         }
-      }).then((res: AxiosResponse<uploadResultModel>) => {
+      }).then((res: AxiosResponse<UploadResultModel>) => {
         let endTime = new Date().getTime()
         let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
         hilog.info(DOMAIN, TAG, " upload_onUploadProgress averageTime: " + averageTime + ' μs');
@@ -90,12 +85,12 @@ export default function AxiosUploadTest() {
       formData.append('file', 'internal://cache/upload_filepath.txt');
 
       let startTime = new Date().getTime()
-      axios.post<uploadResultModel, AxiosResponse<uploadResultModel>, FormData>(config.uploadUrl, formData, {
+      axios.post<UploadResultModel, AxiosResponse<UploadResultModel>, FormData>(config.uploadUrl, formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         },
         context: context,
-      }).then((res: AxiosResponse<uploadResultModel>) => {
+      }).then((res: AxiosResponse<UploadResultModel>) => {
         let endTime = new Date().getTime()
         let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
         hilog.info(DOMAIN, TAG, " upload_filepath_selfCreate averageTime: " + averageTime + ' μs');
@@ -125,7 +120,7 @@ export default function AxiosUploadTest() {
 
       let startTime = new Date().getTime()
       // 发送请求
-      axios.post<uploadResultModel, AxiosResponse<uploadResultModel>, FormData>(config.uploadUrl, formData, {
+      axios.post<UploadResultModel, AxiosResponse<UploadResultModel>, FormData>(config.uploadUrl, formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         },
@@ -135,7 +130,7 @@ export default function AxiosUploadTest() {
             expect(true).assertTrue()
           }
         }
-      }).then((res: AxiosResponse<uploadResultModel>) => {
+      }).then((res: AxiosResponse<UploadResultModel>) => {
         let endTime = new Date().getTime()
         let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
         hilog.info(DOMAIN, TAG, " upload_buffer_defaultName averageTime: " + averageTime + ' μs');
@@ -163,12 +158,12 @@ export default function AxiosUploadTest() {
       let formData = new FormData()
       formData.append('file', 'internal://cache/ca.pem');
       let startTime = new Date().getTime()
-      axios.post<uploadResultModel, AxiosResponse<uploadResultModel>, FormData>(config.uploadUrl, formData, {
+      axios.post<UploadResultModel, AxiosResponse<UploadResultModel>, FormData>(config.uploadUrl, formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         },
         context: context,
-      }).then((res: AxiosResponse<uploadResultModel>) => {
+      }).then((res: AxiosResponse<UploadResultModel>) => {
         let endTime = new Date().getTime()
         let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
         hilog.info(DOMAIN, TAG, " upload_filepath averageTime: " + averageTime + ' μs');
@@ -198,12 +193,12 @@ export default function AxiosUploadTest() {
       formData.append('name', 'ca.pem');
 
       let startTime = new Date().getTime()
-      axios.post<uploadResultModel, AxiosResponse<uploadResultModel>, FormData>(config.uploadUrl, formData, {
+      axios.post<UploadResultModel, AxiosResponse<UploadResultModel>, FormData>(config.uploadUrl, formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         },
         context: context,
-      }).then((res: AxiosResponse<uploadResultModel>) => {
+      }).then((res: AxiosResponse<UploadResultModel>) => {
         let endTime = new Date().getTime()
         let averageTime = (endTime - startTime) * 1000 / HTTP_COUNT
         hilog.info(DOMAIN, TAG, " upload_buffer averageTime: " + averageTime + ' μs');
@@ -223,7 +218,7 @@ export default function AxiosUploadTest() {
       formData.append('file', 'internal://cache/upload_errorUri.txt');
 
       let startTime = new Date().getTime()
-      axios.post<uploadResultModel, AxiosResponse<uploadResultModel>, FormData>(config.uploadUrl, formData, {
+      axios.post<UploadResultModel, AxiosResponse<UploadResultModel>, FormData>(config.uploadUrl, formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         },

@@ -17,7 +17,7 @@ import hilog from '@ohos.hilog';
 import { describe, it, expect } from '@ohos/hypium'
 import axios from '@ohos/axios';
 import { AxiosRequestConfig, AxiosResponse, AxiosError } from '@ohos/axios'
-import { infoModel, } from '../../../main/ets/types/types'
+import { InfoModel, } from '../../../main/ets/types/types'
 import fs from '@ohos.file.fs';
 import { GlobalContext } from '../testability/GlobalContext';
 import { LOG,XTS_CONFIG } from '../../../main/ets/common/Common'
@@ -53,11 +53,11 @@ export default function abilityTest() {
 
         // 发送请求
         let startTime = new Date().getTime()
-        axios<infoModel, AxiosResponse<infoModel>, null>({
+        axios<InfoModel, AxiosResponse<InfoModel>, null>({
           url: path_oneWayAuth,
           method: 'get',
           caPath: filePath,
-        }).then((res: AxiosResponse<infoModel>) => {
+        }).then((res: AxiosResponse<InfoModel>) => {
           let endTime = new Date().getTime();
           let averageTime = endTime - startTime;
           hilog.info(DOMAIN, TAG, " caPath_p12 averageTime: " + averageTime + ' μs');
@@ -91,11 +91,11 @@ export default function abilityTest() {
 
         // 发送请求
         let startTime = new Date().getTime()
-        axios<infoModel, AxiosResponse<infoModel>, null>({
+        axios<InfoModel, AxiosResponse<InfoModel>, null>({
           url: path_oneWayAuth,
           method: 'get',
           caPath: filePath,
-        }).then((res: AxiosResponse<infoModel>) => {
+        }).then((res: AxiosResponse<InfoModel>) => {
           let endTime = new Date().getTime()
           let averageTime = endTime - startTime;
           hilog.info(DOMAIN, TAG, " caPath_pem averageTime: " + averageTime + ' μs');
@@ -140,7 +140,7 @@ export default function abilityTest() {
 
         // 发送请求
         let startTime = new Date().getTime()
-        axios<infoModel, AxiosResponse<infoModel>, null>({
+        axios<InfoModel, AxiosResponse<InfoModel>, null>({
           url: path_mutualAuth_noPsw,
           method: 'get',
           caPath: path_ca,
@@ -149,7 +149,7 @@ export default function abilityTest() {
             certType: 'p12',
             keyPath: path_key,
           }
-        }).then((res: AxiosResponse<infoModel>) => {
+        }).then((res: AxiosResponse<InfoModel>) => {
           let endTime = new Date().getTime()
           let averageTime = endTime - startTime
           hilog.info(DOMAIN, TAG, " clientCert_noPsw_p12 averageTime: " + averageTime + ' μs');
@@ -194,7 +194,7 @@ export default function abilityTest() {
 
         // 发送请求
         let startTime = new Date().getTime()
-        axios<infoModel, AxiosResponse<infoModel>, null>({
+        axios<InfoModel, AxiosResponse<InfoModel>, null>({
           url: path_mutualAuth_noPsw,
           method: 'get',
           caPath: path_ca,
@@ -203,7 +203,7 @@ export default function abilityTest() {
             certType: 'pem',
             keyPath: path_key,
           }
-        }).then((res: AxiosResponse<infoModel>) => {
+        }).then((res: AxiosResponse<InfoModel>) => {
           let endTime = new Date().getTime();
           let averageTime = endTime - startTime;
           hilog.info(DOMAIN, TAG, " clientCert_noPsw_pem averageTime: " + averageTime + ' μs');
@@ -242,7 +242,7 @@ export default function abilityTest() {
 
         // 发送请求
         let startTime = new Date().getTime()
-        axios<infoModel, AxiosResponse<infoModel>, null>({
+        axios<InfoModel, AxiosResponse<InfoModel>, null>({
           url: path_mutualAuth_hasPsw,
           method: 'get',
           caPath: path_ca,
@@ -252,7 +252,7 @@ export default function abilityTest() {
             keyPath: '',
             keyPasswd: pwd
           }
-        }).then((res: AxiosResponse<infoModel>) => {
+        }).then((res: AxiosResponse<InfoModel>) => {
           let endTime = new Date().getTime()
           let averageTime = endTime - startTime
           hilog.info(DOMAIN, TAG, " clientCert_hasPsw_p12 averageTime: " + averageTime + ' μs');
@@ -297,7 +297,7 @@ export default function abilityTest() {
 
         // 发送请求
         let startTime = new Date().getTime()
-        axios<infoModel, AxiosResponse<infoModel>, null>({
+        axios<InfoModel, AxiosResponse<InfoModel>, null>({
           url: path_mutualAuth_hasPsw,
           method: 'get',
           caPath: path_ca,
@@ -307,7 +307,7 @@ export default function abilityTest() {
             keyPath: path_key,
             keyPasswd: pwd
           }
-        }).then((res: AxiosResponse<infoModel>) => {
+        }).then((res: AxiosResponse<InfoModel>) => {
           let endTime = new Date().getTime()
           let averageTime = endTime - startTime
           hilog.info(DOMAIN, TAG, " clientCert_hasPsw_pem averageTime: " + averageTime + ' μs');
