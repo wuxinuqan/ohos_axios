@@ -31,6 +31,7 @@
                 <filteritem desc="源库文件" name="library/index.d.cts" type="filepath"/>
                 <filteritem desc="源库文件" name="library/index.d.ts" type="filepath"/>
                 <filteritem desc="源库文件" name="library/index.js" type="filepath"/>
+                <filteritem desc="运行demo所需的服务端代码" name="HttpServe/.*" type="filepath"/>
             </filefilter>
             <filefilter
                 desc="Filters for compatibility，license header policies"
@@ -55,6 +56,7 @@
                 <filteritem desc="源库文件" name="library/index.d.cts" type="filepath"/>
                 <filteritem desc="源库文件" name="library/index.d.ts" type="filepath"/>
                 <filteritem desc="源库文件" name="library/index.js" type="filepath"/>
+                <filteritem desc="运行demo所需的服务端代码" name="HttpServe/.*" type="filepath"/>
             </filefilter>
         </filefilterlist>
     </oatconfig>

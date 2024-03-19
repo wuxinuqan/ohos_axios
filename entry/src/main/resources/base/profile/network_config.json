@@ -14,6 +14,10 @@
             {
               "digest-algorithm": "sha256",
               "digest": "WAFcHG6pAINrztx343nlM3jYzLOdfoDS9pPgMvD2XHk="
+            },
+            {
+              "digest-algorithm": "sha256",
+              "digest": "bn2wlO9Q4iRi2OUuLoJjsoNOK8ay6UkpHddYJyoMt8k="
             }
           ]
         }

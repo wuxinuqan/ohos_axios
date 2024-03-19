@@ -31,6 +31,6 @@ export default function testsuite() {
   AxiosResponseTest()
   AxiosUploadTest()
   AxiosDownloadTest()
-  //AxiosPinning()
+  AxiosPinning()
 }
 

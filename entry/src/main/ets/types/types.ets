@@ -13,22 +13,22 @@
  * all copies or substantial portions of the Software.
  */
 
-export interface idModel {
+export interface IdModel {
   id?: number
 }
 
-interface urlModel {
+interface UrlModel {
   url: string
 }
 
-export interface uploadModel {
+export interface UploadModel {
   code: number,
   msg: string,
   ts: string,
-  data: urlModel
+  data: UrlModel
 }
 
-export interface infoModel {
+export interface InfoModel {
   id: number
   name: string
   briefDesc: string
@@ -47,7 +47,7 @@ export interface ConfigModel {
   uploadUrl: string,
 }
 
-export interface normalResultModel {
+export interface NormalResultModel {
   code: number,
   data: Object,
   msg: string,
@@ -57,21 +57,56 @@ export interface normalResultModel {
   totalPage: number
 }
 
-export interface postDataModel {
+export interface PostDataModel {
   pageNum: number,
   pageSize: number,
   newDate: number
 }
 
-export interface downLoadResultModel {
+export interface DownLoadResultModel {
   data: string
 }
 
-
-export interface uploadResultModel {
+export interface UploadResultModel {
   code: number,
   msg: string,
   ts: string,
-  data: urlModel
+  data: UrlModel
 }
 
+export interface Log {
+  TAG: string,
+  DOMAIN: number,
+}
+
+export interface Xts_config {
+  path_oneWayAuth: string,
+  path_mutualAuth_noPsw: string,
+  path_mutualAuth_hasPsw: string,
+  path_certificate_pin: string,
+  defaultUrl: string,
+  path: string,
+  getUrl: string,
+  postUrl: string,
+  downloadUrl: string,
+  uploadUrl: string,
+  url: string,
+  baseURL: string,
+  host: string,
+  proxyHttps: string,
+  proxyHttp: string,
+  psw: string
+}
+
+export interface Demo_config {
+  baseUrl: string,
+  getUrl: string,
+  postUrl: string,
+  downloadUrl: string,
+  uploadUrl: string,
+  clientCert_noPsw: string,
+  clientCert_hasPsw: string,
+  proxyUrl: string,
+  host: string,
+  psw: string,
+}

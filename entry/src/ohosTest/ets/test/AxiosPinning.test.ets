@@ -17,10 +17,11 @@ import hilog from '@ohos.hilog';
 import { describe, it, expect } from '@ohos/hypium'
 import axios from '@ohos/axios';
 import { AxiosResponse } from '@ohos/axios'
-import { infoModel, } from '../../../main/ets/types/types'
+import { InfoModel } from '../../../main/ets/types/types'
 import fs from '@ohos.file.fs';
 import { GlobalContext } from '../testability/GlobalContext';
 import { LOG, XTS_CONFIG } from '../../../main/ets/common/Common'
+import { writeFile, readFile } from '../../../main/ets/common/fileFs'
 
 export default function AxiosPinningTest() {
 
@@ -29,6 +30,8 @@ export default function AxiosPinningTest() {
     const DOMAIN = LOG.DOMAIN;
     const path_oneWayAuth = XTS_CONFIG.path_oneWayAuth; // 单向校验请求路径
     const path_mutualAuth_noPsw = XTS_CONFIG.path_mutualAuth_noPsw; // 双向校验无密码请求路径
+    const path_mutualAuth_hasPsw = XTS_CONFIG.path_mutualAuth_hasPsw; //证书锁定的请求路径
+    const pwd = XTS_CONFIG.psw;
 
     //单向认证，p12格式证书
     it('caPath_p12_pinning', 0, async (done: Function) => {
@@ -49,11 +52,11 @@ export default function AxiosPinningTest() {
 
         // 发送请求
         let startTime = new Date().getTime()
-        axios<infoModel, AxiosResponse<infoModel>, null>({
+        axios<InfoModel, AxiosResponse<InfoModel>, null>({
           url: path_oneWayAuth,
           method: 'get',
           caPath: filePath,
-        }).then((res: AxiosResponse<infoModel>) => {
+        }).then((res: AxiosResponse<InfoModel>) => {
           let endTime = new Date().getTime();
           let averageTime = endTime - startTime;
           hilog.info(DOMAIN, TAG, " caPath_p12_pinning averageTime: " + averageTime + ' μs');
@@ -87,11 +90,11 @@ export default function AxiosPinningTest() {
 
         // 发送请求
         let startTime = new Date().getTime()
-        axios<infoModel, AxiosResponse<infoModel>, null>({
+        axios<InfoModel, AxiosResponse<InfoModel>, null>({
           url: path_oneWayAuth,
           method: 'get',
           caPath: filePath,
-        }).then((res: AxiosResponse<infoModel>) => {
+        }).then((res: AxiosResponse<InfoModel>) => {
           let endTime = new Date().getTime();
           let averageTime = endTime - startTime;
           hilog.info(DOMAIN, TAG, " caPath_pem_pinning averageTime: " + averageTime + ' μs');
@@ -145,7 +148,7 @@ export default function AxiosPinningTest() {
 
         // 发送请求
         let startTime = new Date().getTime();
-        axios<infoModel, AxiosResponse<infoModel>, null>({
+        axios<InfoModel, AxiosResponse<InfoModel>, null>({
           url: path_mutualAuth_noPsw,
           method: 'get',
           caPath: path_ca,
@@ -154,7 +157,7 @@ export default function AxiosPinningTest() {
             certType: 'p12',
             keyPath: path_key,
           }
-        }).then((res: AxiosResponse<infoModel>) => {
+        }).then((res: AxiosResponse<InfoModel>) => {
           let endTime = new Date().getTime()
           let averageTime = endTime - startTime
           hilog.info(DOMAIN, TAG, " clientCert_noPsw_p12_pinning averageTime: " + averageTime + ' μs');
@@ -208,7 +211,7 @@ export default function AxiosPinningTest() {
 
         // 发送请求
         let startTime = new Date().getTime()
-        axios<infoModel, AxiosResponse<infoModel>, null>({
+        axios<InfoModel, AxiosResponse<InfoModel>, null>({
           url: path_mutualAuth_noPsw,
           method: 'get',
           caPath: path_ca,
@@ -217,7 +220,7 @@ export default function AxiosPinningTest() {
             certType: 'pem',
             keyPath: path_key,
           }
-        }).then((res: AxiosResponse<infoModel>) => {
+        }).then((res: AxiosResponse<InfoModel>) => {
           let endTime = new Date().getTime();
           let averageTime = endTime - startTime;
           hilog.info(DOMAIN, TAG, " clientCert_noPsw_pem_pinning averageTime: " + averageTime + ' μs');
@@ -229,6 +232,110 @@ export default function AxiosPinningTest() {
       }
       catch (err) {
         expect().assertFail();
+      }
+    })
+
+    //双向验证，有密码，p12格式证书
+    it('clientCert_hasPsw_p12_pinning', 4, async (done: Function) => {
+      let path_ca = ''; // 根证书路径
+      let path_client = ''; // 客户端证书路径
+
+      let context: Context = GlobalContext.getContext().getObject("context") as Context;
+      let filesDir: string = context.filesDir;
+
+      //获取根证书路径
+      try {
+        let ca: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPsw/ca.crt");
+        let client: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPsw/p12/client.p12");
+
+        if (ca != null) {
+          path_ca = filesDir + "/ca.crt";
+          writeFile(filesDir, 'ca.crt', ca.buffer)
+        }
+        if (client != null) {
+          path_client = filesDir + "/client.p12";
+          writeFile(filesDir, 'client.p12', client.buffer)
+        }
+
+        // 发送请求
+        let startTime = new Date().getTime()
+        axios<InfoModel, AxiosResponse<InfoModel>, null>({
+          url: path_mutualAuth_hasPsw,
+          method: 'get',
+          caPath: path_ca,
+          clientCert: {
+            certPath: path_client,
+            certType: 'p12',
+            keyPath: '',
+            keyPasswd: pwd
+          }
+        }).then((res: AxiosResponse<InfoModel>) => {
+          let endTime = new Date().getTime()
+          let averageTime = endTime - startTime
+          hilog.info(DOMAIN, TAG, " clientCert_hasPsw_p12 averageTime: " + averageTime + ' μs');
+          hilog.info(DOMAIN, TAG, " clientCert_hasPsw_p12 averageTime: " + JSON.stringify(res.status));
+          expect(res && res.status && res.status === 200)
+            .assertTrue()
+          done()
+        })
+      }
+      catch (err) {
+        expect().assertFail()
+      }
+    })
+
+    //双向验证，有密码，pem格式证书
+    it('clientCert_hasPsw_pem_pinning', 5, async (done: Function) => {
+      let path_ca = ''; // 根证书路径
+      let path_client = ''; // 客户端证书路径
+      let path_key = ''; // 客户端密码路径
+
+      let context: Context = GlobalContext.getContext().getObject("context") as Context;
+      let filesDir: string = context.filesDir;
+
+      //获取根证书路径
+      try {
+        let ca: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPsw/ca.crt");
+        let client: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPsw/pem/client.pem");
+        let key: Uint8Array = await context.resourceManager.getRawFileContent("mutualAuth_hasPsw/pem/client.key");
+
+        if (ca != null) {
+          path_ca = filesDir + "/ca.crt";
+          writeFile(filesDir, 'ca.crt', ca.buffer)
+        }
+        if (client != null) {
+          path_client = filesDir + "/client.pem";
+          writeFile(filesDir, 'client.pem', client.buffer)
+        }
+        if (key != null) {
+          path_key = filesDir + "/client.key";
+          writeFile(filesDir, 'client.key', key.buffer)
+        }
+
+        // 发送请求
+        let startTime = new Date().getTime()
+        axios<InfoModel, AxiosResponse<InfoModel>, null>({
+          url: path_mutualAuth_hasPsw,
+          method: 'get',
+          caPath: path_ca,
+          clientCert: {
+            certPath: path_client,
+            certType: 'pem',
+            keyPath: path_key,
+            keyPasswd: pwd
+          }
+        }).then((res: AxiosResponse<InfoModel>) => {
+          let endTime = new Date().getTime()
+          let averageTime = endTime - startTime
+          hilog.info(DOMAIN, TAG, " clientCert_hasPsw_pem averageTime: " + averageTime + ' μs');
+          hilog.info(DOMAIN, TAG, " clientCert_hasPsw_pem averageTime: " + JSON.stringify(res.status));
+          expect(res && res.status && res.status === 200)
+            .assertTrue()
+          done()
+        })
+      }
+      catch (err) {
+        expect().assertFail()
       }
     })
   })

@@ -16,12 +16,11 @@ import hilog from '@ohos.hilog';
 import { describe, beforeAll, it, expect } from '@ohos/hypium'
 import axios from '@ohos/axios';
 import { AxiosRequestConfig, AxiosResponse } from '@ohos/axios'
-import { normalResultModel, postDataModel, } from '../../../main/ets/types/types'
+import { NormalResultModel, PostDataModel, } from '../../../main/ets/types/types'
 import { LOG, XTS_CONFIG } from '../../../main/ets/common/Common'
 
 export default function AxiosConfigTest() {
   let config: AxiosRequestConfig;
-
 
   describe('AxiosConfigTest', () => {
     const HTTP_COUNT = 2 //循环测试：测试http接口性能
@@ -49,7 +48,7 @@ export default function AxiosConfigTest() {
 
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
-        axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
+        axios<NormalResultModel, AxiosResponse<NormalResultModel>, PostDataModel>(config).then((res: AxiosResponse<NormalResultModel>) => {
           if (index < HTTP_COUNT) {
             configUrlTest(index + 1)
           } else {
@@ -68,7 +67,7 @@ export default function AxiosConfigTest() {
     it('method', 1, async (done: Function) => {
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
-        axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
+        axios<NormalResultModel, AxiosResponse<NormalResultModel>, PostDataModel>(config).then((res: AxiosResponse<NormalResultModel>) => {
           if (index < HTTP_COUNT) {
             configUrlTest(index + 1)
           } else {
@@ -88,7 +87,7 @@ export default function AxiosConfigTest() {
     it('baseURL', 2, async (done: Function) => {
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
-        axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
+        axios<NormalResultModel, AxiosResponse<NormalResultModel>, PostDataModel>(config).then((res: AxiosResponse<NormalResultModel>) => {
           if (index < HTTP_COUNT) {
             configUrlTest(index + 1)
           } else {
@@ -108,7 +107,7 @@ export default function AxiosConfigTest() {
     it('headers', 3, async (done: Function) => {
       let startTime = new Date().getTime()
       let configUrlTest: (index: number) => void = async (index) => {
-        axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
+        axios<NormalResultModel, AxiosResponse<NormalResultModel>, PostDataModel>(config).then((res: AxiosResponse<NormalResultModel>) => {
           if (index < HTTP_COUNT) {
             configUrlTest(index + 1)
           } else {
@@ -127,7 +126,7 @@ export default function AxiosConfigTest() {
     // config timeout
     it('timeout', 4, async (done: Function) => {
       let startTime = new Date().getTime()
-      axios<normalResultModel, AxiosResponse<normalResultModel>, postDataModel>(config).then((res: AxiosResponse<normalResultModel>) => {
+      axios<NormalResultModel, AxiosResponse<NormalResultModel>, PostDataModel>(config).then((res: AxiosResponse<NormalResultModel>) => {
         let endTime = new Date().getTime()
         let averageTime = (endTime - startTime) / HTTP_COUNT
         hilog.info(DOMAIN, TAG, " timeout averageTime: " + averageTime + ' μs');

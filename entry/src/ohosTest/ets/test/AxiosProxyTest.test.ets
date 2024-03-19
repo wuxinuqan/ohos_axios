@@ -19,7 +19,7 @@ import axios,{AxiosResponse} from '@ohos/axios';
 import { LOG, XTS_CONFIG } from '../../../main/ets/common/Common'
 
 export default function AxiosProxyTest() {
-  describe('AxiosProxyTest.test', () => {
+  describe('AxiosProxyTest', () => {
     const TAG = LOG.TAG;
     const DOMAIN = LOG.DOMAIN;
 

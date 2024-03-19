@@ -21,13 +21,14 @@ import axios, {
 } from '@ohos/axios'
 import { FormData } from '@ohos/axios'
 import fs from '@ohos.file.fs';
-import { idModel, infoModel, uploadModel } from '../types/types'
-import { DEMO_CONFIG } from '../common/Common'
+import { IdModel, InfoModel, UploadModel } from '../types/types'
+import { DEMO_CONFIG, LOG } from '../common/Common'
 import { writeFile, readFile } from '../common/fileFs'
 
 axios.defaults.headers['authorization'] = 'customer-auto'
+axios.defaults.baseURL = DEMO_CONFIG.baseUrl
 
-const TAG = 'run error: '
+const TAG = LOG.TAG
 
 @Entry
 @Component
@@ -143,7 +144,7 @@ struct Index {
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
             .margin({bottom: 10})
-          Text(this.showUrl)
+          Text(this.showUrl.indexOf('http')>-1 ? this.showUrl : (this.baseUrl + this.showUrl))
             .width('100%')
             .height(50)
             .fontSize(14)
@@ -232,13 +233,13 @@ struct Index {
     this.clear()
     this.showUrl = this.postUrl
 
-    axios<infoModel, AxiosResponse<infoModel>, idModel>({
+    axios<InfoModel, AxiosResponse<InfoModel>, IdModel>({
       url: this.postUrl,
       method: 'post',
       data: {
         id: 591
       },
-    }).then((res: AxiosResponse<infoModel>) => {
+    }).then((res: AxiosResponse<InfoModel>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
     }).catch((err: AxiosError) => {
@@ -261,10 +262,10 @@ struct Index {
       return Promise.reject(error);
     });
 
-    axios<infoModel[], AxiosResponse<infoModel[]>, null>({
+    axios<InfoModel[], AxiosResponse<InfoModel[]>, null>({
       url: this.getUrl,
       method: 'get',
-    }).then((res: AxiosResponse<infoModel[]>) => {
+    }).then((res: AxiosResponse<InfoModel[]>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
       // 移除拦截器
@@ -280,23 +281,23 @@ struct Index {
   // 默认设置
   defaultSetting() {
     this.clear()
-    this.showUrl = this.getUrl
+    this.showUrl = this.postUrl
 
-    axios.defaults.baseURL = this.baseUrl
     axios.defaults.headers['customer-header'] = 'customer-value'
-    axios.defaults.method = 'get'
-    axios<infoModel, AxiosResponse<infoModel>, null>({
-      url: this.getUrl,
-    }).then((res: AxiosResponse<infoModel>) => {
+    axios.defaults.method = 'post'
+    axios<InfoModel, AxiosResponse<InfoModel>, IdModel>({
+      url: this.postUrl,
+      data:{
+        id: 590
+      }
+    }).then((res: AxiosResponse<InfoModel>) => {
       this.status = res.status;
       this.message = JSON.stringify(res.data);
-      axios.defaults.baseURL = '';
       axios.defaults.method = '';
       axios.defaults.headers['customer-header'] = null;
     }).catch((err: AxiosError) => {
       this.status = '';
       this.message = err.message;
-      axios.defaults.baseURL = '';
       axios.defaults.method = '';
       axios.defaults.headers['customer-header'] = null
     })
@@ -350,16 +351,16 @@ struct Index {
 
     let formData = new FormData();
     formData.append('file', buffer);
-    formData.append('name', 'yyywp');
+    formData.append('name', 'blue.jpg');
 
-    axios.post<uploadModel, AxiosResponse<uploadModel>, FormData>(this.uploadUrl, formData, {
+    axios.post<UploadModel, AxiosResponse<UploadModel>, FormData>(this.uploadUrl, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
       context: getContext(this),
       onUploadProgress: (progressEvent: AxiosProgressEvent): void => {
         console.info(TAG, JSON.stringify(progressEvent))
         this.uploadProgress = progressEvent && progressEvent.loaded && progressEvent.total ? Math.ceil(progressEvent.loaded / progressEvent.total * 100) : 0;
       },
-    }).then((res: AxiosResponse<uploadModel>) => {
+    }).then((res: AxiosResponse<UploadModel>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
       console.info(TAG, JSON.stringify(res.headers));
@@ -402,7 +403,7 @@ struct Index {
       console.info(TAG, JSON.stringify(err));
     }
 
-    axios<infoModel, AxiosResponse<infoModel>, null>({
+    axios<InfoModel, AxiosResponse<InfoModel>, null>({
       url: this.clientCert_noPsw,
       method: 'get',
       caPath: path_ca,
@@ -411,7 +412,7 @@ struct Index {
         certType: 'p12',
         keyPath: path_key,
       }
-    }).then((res: AxiosResponse<infoModel>) => {
+    }).then((res: AxiosResponse<InfoModel>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
     }).catch((err: AxiosError) => {
@@ -453,7 +454,7 @@ struct Index {
       console.info(TAG, JSON.stringify(err));
     }
 
-    axios<infoModel, AxiosResponse<infoModel>, null>({
+    axios<InfoModel, AxiosResponse<InfoModel>, null>({
       url: this.clientCert_hasPsw,
       method: 'get',
       caPath: path_ca,
@@ -463,7 +464,7 @@ struct Index {
         keyPath: path_key,
         keyPasswd: this.psw
       }
-    }).then((res: AxiosResponse<infoModel>) => {
+    }).then((res: AxiosResponse<InfoModel>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
     }).catch((err: AxiosError) => {
