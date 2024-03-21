@@ -322,6 +322,7 @@ export interface AxiosRequestConfig<D = any> {
   data?: D;
   timeout?: Milliseconds;
   timeoutErrorMessage?: string;
+  connectTimeout?: Milliseconds;
   // withCredentials?: boolean;
   adapter?: AxiosAdapterConfig | AxiosAdapterConfig[];
   // auth?: AxiosBasicCredentials;

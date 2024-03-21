@@ -277,6 +277,9 @@ const instance = axios.create({
     // `timeout` 指定请求超时的毫秒数(0 表示无超时时间)
     // 如果请求超过 `timeout` 的时间，请求将被中断
     timeout: 1000,
+    // `connectTimeout` 指定请求连接服务器超时的毫秒数(0 表示无超时时间)
+    // 如果请求连接服务器超过 `connectTimeout` 的时间，请求将被中断
+    connectTimeout: 60000,
     
     // `adapter` 允许自定义处理请求，这使测试更加容易。
     // 返回一个 promise 并提供一个有效的响应 （参见 lib/adapters/README.md）。

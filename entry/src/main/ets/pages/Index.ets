@@ -41,17 +41,22 @@ struct Index {
   @State downloadProgress: number = 0
   @State uploadProgress: number = 0
   @State showUrl: string = ''
+  @State connectTimeout: number = 0;
+  @State startTime: number = 0;
+  @State endTime: number = 0;
   baseUrl: string = DEMO_CONFIG.baseUrl;
   getUrl: string = DEMO_CONFIG.getUrl;
   postUrl: string = DEMO_CONFIG.postUrl;
+  putUrl: string = DEMO_CONFIG.putUrl;
+  deleteUrl: string = DEMO_CONFIG.deleteUrl;
   downloadUrl: string = DEMO_CONFIG.downloadUrl;
   uploadUrl: string = DEMO_CONFIG.uploadUrl;
   clientCert_noPsw: string = DEMO_CONFIG.clientCert_noPsw;
   clientCert_hasPsw: string = DEMO_CONFIG.clientCert_hasPsw;
   proxyUrl: string = DEMO_CONFIG.proxyUrl;
-  psw:string = DEMO_CONFIG.psw;
-  host: string =  DEMO_CONFIG.host;
-
+  psw: string = DEMO_CONFIG.psw;
+  host: string = DEMO_CONFIG.host;
+  controller: TextInputController = new TextInputController()
 
   build() {
     Scroll(this.scroller) {
@@ -64,13 +69,29 @@ struct Index {
           .margin({ top: 20, bottom: 25 })
 
         //请求按钮
-        Flex({direction: FlexDirection.Row, alignItems: ItemAlign.Start ,wrap:FlexWrap.Wrap}){
+        Flex({ direction: FlexDirection.Row, alignItems: ItemAlign.Start, wrap: FlexWrap.Wrap }) {
+          Button('Creat')
+            .width(100)
+            .margin({
+              bottom: 10,
+              right: 10
+            }).onClick((e) => {
+            this.creat()
+          })
+          Button('Request')
+            .width(100)
+            .margin({
+              bottom: 10,
+              right: 10
+            }).onClick((e) => {
+            this.request()
+          })
           Button('Get')
             .width(100)
             .margin({
-            bottom: 10,
-            right: 10
-          }).onClick((e) => {
+              bottom: 10,
+              right: 10
+            }).onClick((e) => {
             this.get()
           })
 
@@ -79,6 +100,18 @@ struct Index {
             right: 10
           }).onClick((e) => {
             this.post()
+          })
+          Button('Put').width(100).margin({
+            bottom: 10,
+            right: 10
+          }).onClick((e) => {
+            this.put()
+          })
+          Button('Delete').width(100).margin({
+            bottom: 10,
+            right: 10
+          }).onClick((e) => {
+            this.delete()
           })
 
           Button('拦截器').width(100).margin({
@@ -138,13 +171,38 @@ struct Index {
           })
         }
 
+        //请求connectTimeout
+        Column() {
+          Text('connectTimeout')
+            .fontSize(18)
+            .fontWeight(FontWeight.Bold)
+            .margin({ bottom: 10 })
+          TextInput({
+            text: String(this.connectTimeout),
+            placeholder: 'input your connectTimeout',
+            controller: this.controller
+          })
+            .placeholderColor(Color.Grey)
+            .placeholderFont({ size: 14, weight: 400 })
+            .caretColor(Color.Blue)
+            .width(400)
+            .height(40)
+            .fontSize(14)
+            .fontColor(Color.Black)
+            .onChange((value: string) => {
+              this.connectTimeout = Number(value) ? Number(value) : 0
+            })
+        }
+        .margin({ top: 10, bottom: 20 })
+        .alignItems(HorizontalAlign.Start)
+
         //请求地址
-        Column(){
+        Column() {
           Text('请求地址')
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
-            .margin({bottom: 10})
-          Text(this.showUrl.indexOf('http')>-1 ? this.showUrl : (this.baseUrl + this.showUrl))
+            .margin({ bottom: 10 })
+          Text(this.showUrl.indexOf('http') > -1 ? this.showUrl : (this.baseUrl + this.showUrl))
             .width('100%')
             .height(50)
             .fontSize(14)
@@ -154,26 +212,26 @@ struct Index {
             .borderWidth(1)
             .borderColor('#E6E7E8')
         }
-        .margin({top: 10, bottom: 20})
+        .margin({ top: 10, bottom: 20 })
         .alignItems(HorizontalAlign.Start)
 
         //请求结果
-        Column(){
+        Column() {
           Text('请求结果')
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
-            .margin({bottom: 10})
+            .margin({ bottom: 10 })
             .textAlign(TextAlign.Start)
 
           //进度条
-          if (this.showUrl === this.uploadUrl){
+          if (this.showUrl === this.uploadUrl) {
             Text('上传进度')
             Progress({ value: this.uploadProgress, type: ProgressType.Linear })
               .color('#009BE8').width('100%')
               .margin({ top: 8, right: 10 })
               .style({ strokeWidth: 10 })
           }
-          if (this.showUrl === this.downloadUrl){
+          if (this.showUrl === this.downloadUrl) {
             Text('下载进度')
             Progress({ value: this.downloadProgress, type: ProgressType.Linear })
               .color('#009BE8').width('100%')
@@ -182,6 +240,21 @@ struct Index {
           }
           // 展示请求内容
           Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Start, }) {
+            Text("请求开始时间: " + this.startTime)
+              .width('100%')
+              .fontSize(16)
+              .fontWeight(700)
+              .fontColor('#000000')
+            Text("请求结束时间: " + this.endTime)
+              .width('100%')
+              .fontSize(16)
+              .fontWeight(700)
+              .fontColor('#000000')
+            Text("请求响应时间: " + (this.endTime - this.startTime))
+              .width('100%')
+              .fontSize(16)
+              .fontWeight(700)
+              .fontColor('#000000')
             Text("Status: " + this.status)
               .width('100%')
               .fontSize(16)
@@ -202,29 +275,76 @@ struct Index {
           .borderWidth(1)
           .borderColor('#E6E7E8')
         }
-        .margin({top: 10, bottom: 20})
+        .margin({ top: 10, bottom: 20 })
         .alignItems(HorizontalAlign.Start)
-          Button('清空输入框内容').width(120).onClick((e) => {
-            this.clear()
-          })
+
+        Button('清空输入框内容').width(120).onClick((e) => {
+          this.clear()
+        })
       }
     }
     .scrollable(ScrollDirection.Vertical) // 滚动方向纵向
     .scrollBar(BarState.On) // 滚动条常驻显示
-    .margin({left: 10, right: 10})
+    .margin({ left: 10, right: 10 })
+  }
+
+  // Creat请求
+  creat() {
+    this.clear()
+    this.showUrl = this.getUrl
+    const instance = axios.create();
+    this.startTime = new Date().getTime();
+
+    instance.get<string, AxiosResponse<string>, null>(this.getUrl, {
+      connectTimeout: this.connectTimeout
+    }).then((res: AxiosResponse) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
+      this.endTime = new Date().getTime();
+    }).catch((err: AxiosError) => {
+      this.status = '';
+      this.message = err.message;
+      this.endTime = new Date().getTime();
+    })
+  }
+
+  // request请求
+  request() {
+    this.clear()
+    this.showUrl = this.getUrl;
+    this.startTime = new Date().getTime();
+
+    axios.request<InfoModel, AxiosResponse<InfoModel>, IdModel>({
+      url: this.getUrl,
+      method: 'get',
+      connectTimeout: this.connectTimeout
+    }).then((res: AxiosResponse<InfoModel>) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
+      this.endTime = new Date().getTime();
+    }).catch((err: AxiosError) => {
+      this.status = '';
+      this.message = err.message;
+      this.endTime = new Date().getTime();
+    })
   }
 
   // get请求
   get() {
     this.clear()
     this.showUrl = this.getUrl
+    this.startTime = new Date().getTime();
 
-    axios.get<string, AxiosResponse<string>, null>(this.getUrl).then((res: AxiosResponse) => {
+    axios.get<string, AxiosResponse<string>, null>(this.getUrl, {
+      connectTimeout: this.connectTimeout
+    }).then((res: AxiosResponse) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
+      this.endTime = new Date().getTime();
     }).catch((err: AxiosError) => {
       this.status = '';
       this.message = err.message;
+      this.endTime = new Date().getTime();
     })
   }
 
@@ -232,6 +352,7 @@ struct Index {
   post() {
     this.clear()
     this.showUrl = this.postUrl
+    this.startTime = new Date().getTime();
 
     axios<InfoModel, AxiosResponse<InfoModel>, IdModel>({
       url: this.postUrl,
@@ -239,12 +360,56 @@ struct Index {
       data: {
         id: 591
       },
+      connectTimeout: this.connectTimeout
     }).then((res: AxiosResponse<InfoModel>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
+      this.endTime = new Date().getTime();
     }).catch((err: AxiosError) => {
       this.status = '';
       this.message = err.message;
+      this.endTime = new Date().getTime();
+    })
+  }
+
+  // put请求
+  put() {
+    this.clear()
+    this.showUrl = this.putUrl;
+    this.startTime = new Date().getTime();
+
+    axios.put<string, AxiosResponse<string>, IdModel>(this.putUrl, { id: 590 }, {
+      connectTimeout: this.connectTimeout
+    }).then((res: AxiosResponse) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
+      this.endTime = new Date().getTime();
+    }).catch((err: AxiosError) => {
+      this.status = '';
+      this.message = err.message;
+      this.endTime = new Date().getTime();
+    })
+  }
+
+  // delete请求
+  delete() {
+    this.clear()
+    this.showUrl = this.deleteUrl;
+    this.startTime = new Date().getTime();
+
+    axios.delete<string, AxiosResponse<string>, IdModel>(this.deleteUrl, {
+      connectTimeout: this.connectTimeout,
+      data: {
+        id: 591
+      }
+    }).then((res: AxiosResponse) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
+      this.endTime = new Date().getTime();
+    }).catch((err: AxiosError) => {
+      this.status = '';
+      this.message = err.message;
+      this.endTime = new Date().getTime();
     })
   }
 
@@ -252,6 +417,7 @@ struct Index {
   interceptors() {
     this.clear()
     this.showUrl = this.getUrl
+    this.startTime = new Date().getTime();
 
     const myInterceptor = axios.interceptors.response.use((response: AxiosResponse) => {
       // 对响应数据做点什么
@@ -265,16 +431,19 @@ struct Index {
     axios<InfoModel[], AxiosResponse<InfoModel[]>, null>({
       url: this.getUrl,
       method: 'get',
+      connectTimeout: this.connectTimeout
     }).then((res: AxiosResponse<InfoModel[]>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
       // 移除拦截器
       axios.interceptors.response.eject(myInterceptor);
+      this.endTime = new Date().getTime();
     }).catch((err: AxiosError) => {
       this.status = '';
       this.message = err.message;
       // 移除拦截器
       axios.interceptors.response.eject(myInterceptor);
+      this.endTime = new Date().getTime();
     })
   }
 
@@ -282,24 +451,28 @@ struct Index {
   defaultSetting() {
     this.clear()
     this.showUrl = this.postUrl
+    this.startTime = new Date().getTime();
 
     axios.defaults.headers['customer-header'] = 'customer-value'
     axios.defaults.method = 'post'
     axios<InfoModel, AxiosResponse<InfoModel>, IdModel>({
       url: this.postUrl,
-      data:{
+      data: {
         id: 590
-      }
+      },
+      connectTimeout: this.connectTimeout
     }).then((res: AxiosResponse<InfoModel>) => {
       this.status = res.status;
       this.message = JSON.stringify(res.data);
       axios.defaults.method = '';
       axios.defaults.headers['customer-header'] = null;
+      this.endTime = new Date().getTime();
     }).catch((err: AxiosError) => {
       this.status = '';
       this.message = err.message;
       axios.defaults.method = '';
       axios.defaults.headers['customer-header'] = null
+      this.endTime = new Date().getTime();
     })
   }
 
@@ -307,6 +480,7 @@ struct Index {
   download() {
     this.clear()
     this.showUrl = this.downloadUrl
+    this.startTime = new Date().getTime();
 
     let filePath = getContext(this).cacheDir + '/blue.jpg'
     // 下载。如果文件已存在，则先删除文件。
@@ -326,9 +500,11 @@ struct Index {
     }).then((res: AxiosResponse<string>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
+      this.endTime = new Date().getTime();
     }).catch((err: AxiosError) => {
       this.status = '';
       this.message = err.message;
+      this.endTime = new Date().getTime();
     })
   }
 
@@ -336,16 +512,17 @@ struct Index {
   upload() {
     this.clear()
     this.showUrl = this.uploadUrl
+    this.startTime = new Date().getTime();
 
     let context: Context = getContext(this);
     let ca: Uint8Array = context.resourceManager.getRawFileContentSync("oneWayAuth/ca.pem");
     let cacheDir: string = context.cacheDir;
-    let buffer:ArrayBuffer = new ArrayBuffer(1024);
+    let buffer: ArrayBuffer = new ArrayBuffer(1024);
     try {
       writeFile(cacheDir, 'ca.pem', ca.buffer);
       // 读取
       buffer = readFile(cacheDir + '/ca.pem');
-    }catch (err){
+    } catch (err) {
       console.error(TAG, JSON.stringify(err))
     }
 
@@ -364,9 +541,11 @@ struct Index {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
       console.info(TAG, JSON.stringify(res.headers));
+      this.endTime = new Date().getTime();
     }).catch((err: AxiosError) => {
       this.status = '';
       this.message = err.message;
+      this.endTime = new Date().getTime();
     })
   }
 
@@ -374,6 +553,7 @@ struct Index {
   settingClientCert() {
     this.clear()
     this.showUrl = this.clientCert_noPsw
+    this.startTime = new Date().getTime();
 
     let path_ca = ''; // 根证书路径
     let path_client = ''; // 客户端证书路径
@@ -411,13 +591,16 @@ struct Index {
         certPath: path_client,
         certType: 'p12',
         keyPath: path_key,
-      }
+      },
+      connectTimeout: this.connectTimeout
     }).then((res: AxiosResponse<InfoModel>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
+      this.endTime = new Date().getTime();
     }).catch((err: AxiosError) => {
       this.status = '';
       this.message = err.message;
+      this.endTime = new Date().getTime();
     })
   }
 
@@ -425,6 +608,7 @@ struct Index {
   settingClientCert_psw() {
     this.clear()
     this.showUrl = this.clientCert_hasPsw
+    this.startTime = new Date().getTime();
 
     let path_ca = ''; // 根证书路径
     let path_client = ''; // 客户端证书路径
@@ -463,13 +647,16 @@ struct Index {
         certType: 'pem',
         keyPath: path_key,
         keyPasswd: this.psw
-      }
+      },
+      connectTimeout: this.connectTimeout
     }).then((res: AxiosResponse<InfoModel>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
+      this.endTime = new Date().getTime();
     }).catch((err: AxiosError) => {
       this.status = '';
       this.message = err.message;
+      this.endTime = new Date().getTime();
     })
   }
 
@@ -477,19 +664,23 @@ struct Index {
   settingResponseType() {
     this.clear()
     this.showUrl = this.getUrl
+    this.startTime = new Date().getTime();
 
     axios<string, AxiosResponse<string>, null>({
       url: this.getUrl,
       method: 'get',
-      responseType: 'array_buffer'
+      responseType: 'array_buffer',
+      connectTimeout: this.connectTimeout
     }).then((res: AxiosResponse) => {
       this.status = res ? res.status : '';
       if (res.data instanceof ArrayBuffer) {
         this.message = res ? 'responseType设置成功' : '';
       }
+      this.endTime = new Date().getTime();
     }).catch((err: AxiosError) => {
       this.status = '';
       this.message = err.message;
+      this.endTime = new Date().getTime();
     })
   }
 
@@ -497,6 +688,7 @@ struct Index {
   settingProxy() {
     this.clear()
     this.showUrl = this.proxyUrl
+    this.startTime = new Date().getTime();
 
     axios<string, AxiosResponse<string>, null>({
       url: this.proxyUrl,
@@ -505,13 +697,16 @@ struct Index {
         host: this.host,
         port: 6443,
         exclusionList: []
-      }
+      },
+      connectTimeout: this.connectTimeout
     }).then((res: AxiosResponse) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
+      this.endTime = new Date().getTime();
     }).catch((err: AxiosError) => {
       this.status = '';
       this.message = err.message;
+      this.endTime = new Date().getTime();
     })
   }
 
@@ -520,6 +715,8 @@ struct Index {
     this.downloadProgress = 0
     this.message = '';
     this.status = '';
+    this.startTime = 0;
+    this.endTime = 0;
   }
 }
 
