@@ -327,6 +327,9 @@ const instance = axios.create({
     // 下载路径。此参数，只适用于下载请求，
     // Stage模型下使用AbilityContext 类获取文件路径，比如：'${getContext(this).cacheDir}/test.txt’并将文件存储在此路径下
     filePath: context,
+    // `cancelToken` 指定用于取消请求的 cancel token;
+    // 目前存在问题：取消时本地取消，获取取消异常，因openharmony http不支持取消，所以请还是会发出去
+    cancelToken: new CancelToken(function (cancel) {})
     }
 
 

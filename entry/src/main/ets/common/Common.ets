@@ -38,6 +38,8 @@ interface demo_config {
   baseUrl:  string,
   getUrl:  string,
   postUrl:  string,
+  putUrl:  string,
+  deleteUrl:  string,
   downloadUrl:  string,
   uploadUrl:  string,
   clientCert_noPsw:  string,
@@ -74,6 +76,8 @@ const DEMO_CONFIG:demo_config = {
   baseUrl: '', // 基础请求地址
   getUrl: '', // get请求地址
   postUrl: '', // post请求地址
+  putUrl: '', // put请求地址
+  deleteUrl: '', // delete请求地址
   downloadUrl: '', // 下载地址
   uploadUrl: '', // 上传地址
   clientCert_noPsw: '', // 双向校验无密码请求地址

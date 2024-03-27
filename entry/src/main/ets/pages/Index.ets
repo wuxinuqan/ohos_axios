@@ -43,6 +43,8 @@ struct Index {
   baseUrl: string = DEMO_CONFIG.baseUrl;
   getUrl: string = DEMO_CONFIG.getUrl;
   postUrl: string = DEMO_CONFIG.postUrl;
+  putUrl: string = DEMO_CONFIG.putUrl;
+  deleteUrl: string = DEMO_CONFIG.deleteUrl;
   downloadUrl: string = DEMO_CONFIG.downloadUrl;
   uploadUrl: string = DEMO_CONFIG.uploadUrl;
   clientCert_noPsw: string = DEMO_CONFIG.clientCert_noPsw;
@@ -72,12 +74,50 @@ struct Index {
           }).onClick((e) => {
             this.get()
           })
+          Button('GetCancel')
+            .width(100)
+            .margin({
+              bottom: 10,
+              right: 10
+            }).onClick((e) => {
+            this.getCancel()
+          })
+          Button('GetRequest')
+            .width(100)
+            .margin({
+              bottom: 10,
+              right: 10
+            }).onClick((e) => {
+            this.getRequest()
+          })
+
+          Button('axiosCreate')
+            .width(100)
+            .margin({
+              bottom: 10,
+              right: 10
+            }).onClick((e) => {
+            this.axiosCreate()
+          })
 
           Button('Post').width(100).margin({
             bottom: 10,
             right: 10
           }).onClick((e) => {
             this.post()
+          })
+          Button('Put').width(100).margin({
+            bottom: 10,
+            right: 10
+          }).onClick((e) => {
+            this.put()
+          })
+
+          Button('Delete').width(100).margin({
+            bottom: 10,
+            right: 10
+          }).onClick((e) => {
+            this.delete()
           })
 
           Button('拦截器').width(100).margin({
@@ -212,7 +252,37 @@ struct Index {
     .scrollBar(BarState.On) // 滚动条常驻显示
     .margin({left: 10, right: 10})
   }
+  //getRequest请求
+  getRequest() {
+    this.clear()
+    this.showUrl = this.getUrl
 
+    axios.request<string, AxiosResponse<string>, null>({
+      url: this.getUrl,
+      method: 'get'
+    }).then((res: AxiosResponse) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
+    }).catch((err: AxiosError) => {
+      this.status = '';
+      this.message = err.message;
+    })
+  }
+
+  //axiosCreate请求
+  axiosCreate() {
+    this.clear()
+    this.showUrl = this.getUrl
+    const instance = axios.create();
+
+    instance.get<string, AxiosResponse<string>, null>(this.getUrl).then((res: AxiosResponse) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
+    }).catch((err: AxiosError) => {
+      this.status = '';
+      this.message = err.message;
+    })
+  }
   // get请求
   get() {
     this.clear()
@@ -225,6 +295,23 @@ struct Index {
       this.status = '';
       this.message = err.message;
     })
+  }
+  // getCancel请求
+  getCancel() {
+    const source = axios.CancelToken.source()
+    this.clear()
+    this.showUrl = this.getUrl
+
+    axios.get<string, AxiosResponse<string>, null>(this.getUrl, {
+      cancelToken: source.token
+    }).then((res: AxiosResponse) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
+    }).catch((err: AxiosError) => {
+      this.status = '';
+      this.message = err.message;
+    })
+    source.cancel()
   }
 
   // post请求
@@ -239,6 +326,34 @@ struct Index {
         id: 591
       },
     }).then((res: AxiosResponse<infoModel>) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
+    }).catch((err: AxiosError) => {
+      this.status = '';
+      this.message = err.message;
+    })
+  }
+
+  // delete请求
+  delete() {
+    this.clear()
+    this.showUrl = this.deleteUrl
+
+    axios.delete<string, AxiosResponse<string>, null>(this.deleteUrl).then((res: AxiosResponse) => {
+      this.status = res ? res.status : '';
+      this.message = res ? JSON.stringify(res.data) : '';
+    }).catch((err: AxiosError) => {
+      this.status = '';
+      this.message = err.message;
+    })
+  }
+
+  // put请求
+  put() {
+    this.clear()
+    this.showUrl = this.putUrl
+
+    axios.put<string, AxiosResponse<string>, null>(this.putUrl).then((res: AxiosResponse) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
     }).catch((err: AxiosError) => {

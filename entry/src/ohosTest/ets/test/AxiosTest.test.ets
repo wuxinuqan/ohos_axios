@@ -56,6 +56,26 @@ export default function DiskLruCacheTest() {
       }
       configUrlTest(0)
     })
+    // get method cancel
+    it('getCancel', 0, async (done: Function) => {
+      let startTime = new Date().getTime()
+      const source = axios.CancelToken.source()
+      let configUrlTest: (index: number) => void = async (index) => {
+        axios.get<normalResultModel, AxiosResponse<normalResultModel>, null>(config.getUrl, {
+          cancelToken: source.token
+        }).catch((err: AxiosError) => {
+          if (index < HTTP_COUNT) {
+            configUrlTest(index + 1)
+          } else {
+            hilog.info(DOMAIN, TAG, " error: " + JSON.stringify(err));
+            expect(err.name).assertEqual('CanceledError')
+            done()
+          }
+        })
+        source.cancel();
+      }
+      configUrlTest(0)
+    })
 
     // post method
     it('post', 1, async (done: Function) => {

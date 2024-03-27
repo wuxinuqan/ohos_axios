@@ -341,7 +341,7 @@ export interface AxiosRequestConfig<D = any> {
   // httpAgent?: any;
   // httpsAgent?: any;
   proxy?: AxiosProxyConfig | boolean;
-  // cancelToken?: CancelToken;
+  cancelToken?: CancelToken;
   // decompress?: boolean;
   // transitional?: TransitionalOptions;
   // signal?: GenericAbortSignal;
