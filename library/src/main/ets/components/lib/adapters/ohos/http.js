@@ -31,6 +31,10 @@ function setOptions(config){
     if (!utils.isUndefined(config.data)) { // 当使用POST请求时此字段用于传递内容
         options.extraData = config.data
     }
+    // 设置连接超时
+    if (utils.isNumber(config.connectTimeout)) {
+        options.connectTimeout = config.connectTimeout
+    }
     // 设置读取超时
     if (utils.isNumber(config.timeout)) {
         options.readTimeout = config.timeout

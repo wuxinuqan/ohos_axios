@@ -102,6 +102,8 @@ export interface Demo_config {
   baseUrl: string,
   getUrl: string,
   postUrl: string,
+  putUrl: string,
+  deleteUrl: string,
   downloadUrl: string,
   uploadUrl: string,
   clientCert_noPsw: string,
