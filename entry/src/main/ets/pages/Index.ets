@@ -36,6 +36,7 @@ struct Index {
   scroller: Scroller = new Scroller()
   @State status: string | number = ''
   @State message: string = ''
+  @State performanceTiming: string = '';
   @State filename: string = 'blue.jpg'
   @State progress: string = ''
   @State downloadProgress: number = 0
@@ -260,6 +261,11 @@ struct Index {
               .fontSize(16)
               .fontWeight(700)
               .fontColor('#000000')
+            Text("performanceTiming: " + this.performanceTiming)
+              .width('100%')
+              .fontSize(16)
+              .fontWeight(700)
+              .fontColor('#000000')
             Text("Data: " + this.message)
               .width('100%')
               .fontSize(16)
@@ -340,6 +346,7 @@ struct Index {
     }).then((res: AxiosResponse) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
+      this.performanceTiming = res ? JSON.stringify(res.performanceTiming) : '';
       this.endTime = new Date().getTime();
     }).catch((err: AxiosError) => {
       this.status = '';
@@ -364,6 +371,7 @@ struct Index {
     }).then((res: AxiosResponse<InfoModel>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
+      this.performanceTiming = res ? JSON.stringify(res.performanceTiming) : '';
       this.endTime = new Date().getTime();
     }).catch((err: AxiosError) => {
       this.status = '';

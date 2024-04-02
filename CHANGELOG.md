@@ -1,5 +1,8 @@
 # Changelog
 
+## [v2.2.1-rc.0] 2024.04
+- 新增PerformanceTiming网络性能监测数据
+
 ## [v2.2.0] 2024.02
 发布正式版本
 

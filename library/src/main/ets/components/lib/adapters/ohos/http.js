@@ -108,7 +108,8 @@ export default (config, resolve, reject) => {
                 statusText: "",
                 headers: data && data.header,
                 config: config,
-                request: httpRequest
+                request: httpRequest,
+                performanceTiming: data && data.performanceTiming
             };
             settle(function _resolve(value) {
                 resolve(value);

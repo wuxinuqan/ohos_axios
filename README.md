@@ -359,8 +359,12 @@ const instance = axios.create({
   
   // `request` 是生成此响应的请求
   request: {}
+
+  // `performanceTiming` 计算HTTP请求的各个阶段所花费的时间
+  performanceTiming: http.PerformanceTiming
 }
 ```
+PerformanceTiming[属性含义](https://gitee.com/openharmony/docs/blob/master/zh-cn/application-dev/reference/apis-network-kit/js-apis-http.md#performancetiming11)
 
 当使用 then 时，您将接收如下响应:
 

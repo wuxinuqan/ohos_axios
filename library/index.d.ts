@@ -1,4 +1,5 @@
 // TypeScript Version: 4.7
+import http from '@ohos.net.http'
 type AxiosHeaderValue = AxiosHeaders | string | string[] | number | boolean | null;
 
 interface RawAxiosHeaders {
@@ -408,6 +409,7 @@ export interface AxiosResponse<T = any, D = any> {
   headers: RawAxiosResponseHeaders | AxiosResponseHeaders;
   config: InternalAxiosRequestConfig<D>;
   request?: any;
+  performanceTiming: http.PerformanceTiming;
 }
 
 export class AxiosError<T = unknown, D = any> extends Error {
