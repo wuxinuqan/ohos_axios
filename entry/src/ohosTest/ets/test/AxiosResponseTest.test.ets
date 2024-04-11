@@ -40,7 +40,7 @@ export default function AxiosResponseTest() {
           pageNum: 1,
           pageSize: 9
         },
-        timeout: 1000,
+        timeout: 5000,
       }
     })
 
