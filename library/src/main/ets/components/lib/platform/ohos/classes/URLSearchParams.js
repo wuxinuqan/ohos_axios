@@ -15,4 +15,4 @@
 'use strict';
 
 import Url from '@ohos.url'
-export default Url.URLSearchParams;
+export default Url.URLParams;

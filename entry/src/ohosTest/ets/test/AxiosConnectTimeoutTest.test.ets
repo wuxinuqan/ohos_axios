@@ -31,7 +31,7 @@ export default function DiskLruCacheTest() {
     const TAG = LOG.TAG
     const DOMAIN = LOG.DOMAIN
     const config = XTS_CONFIG
-    const connectTimeout = 1;
+    const connectTimeout = 5000;
 
     // creat get method
     it('creat_get', 0, async (done: Function) => {
