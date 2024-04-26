@@ -1,6 +1,7 @@
 var express = require("express");
 var router = express.Router();
 var multer = require("multer");
+const bodyParser = require('body-parser')
 
 var TpcController = require("../controllers/tpcController");
 var FileController = require("../controllers/fileController");
@@ -12,7 +13,8 @@ var storage = multer.diskStorage({
   },
   //保存在 destination 中的文件名
   filename: function (req, file, cb) {
-    const filename = req.body.name
+    const originalName = file.originalname ? file.originalname : Date.now() + ''
+    const filename = req.body.name ?  req.body.name : originalName;
     cb(null, filename)
   },
 });
@@ -64,5 +66,11 @@ router.get("/tpc/getList", FileController.getFileList);
 router.get("/tpc/deleteFile", FileController.deleteFile);
 
 router.get("/tpc/gzip", FileController.gzipHeader);
+
+// 上传blob文件
+router.post('/tpc/uploadBlob', bodyParser.raw({ type: 'application/octet-stream', limit: '50mb'}), FileController.uploadFileBlob)
+
+// 上传多个blob文件
+router.post('/tpc/uploadBlobs', FileController.uploadFileBlobs)
 
 module.exports = router;
