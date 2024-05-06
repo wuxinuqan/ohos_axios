@@ -1,4 +1,6 @@
 # Changelog
+## [v2.2.1-rc.1] 2024.05
+- multipart提交时，支持设置多部分表单数据的数据名称和数据类型类型
 
 ## [v2.2.1-rc.0] 2024.04
 - 新增PerformanceTiming网络性能监测数据

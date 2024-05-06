@@ -585,6 +585,7 @@ openssl s_client -connect host:port 2>&1 < /dev/null \
 - 当前版本只支持 Stage 模型
 - 上传类型支持uri和ArrayBuffer，uri支持“internal”协议类型，仅支持"internal"协议类型，"internal://cache/"为必填字段，示例： internal://cache/path/to/file.txt
 - 请求的表单数据值为string类型
+- 支持设置多部分表单数据的数据名称和数据类型类型
 
 ##### 当上传的内容为ArrayBuffer时，用法如下
 
@@ -613,6 +614,7 @@ try {
   fs.closeSync(file2.fd);
 
   formData.append('file', buf2);
+  // formData.append('file', buf2, { filename: 'text.txt', type: 'text/plain'}); 设置多部分表单数据的数据名称和数据类型类型
 } catch (err) {
   console.info('err:' + JSON.stringify(err));
 }

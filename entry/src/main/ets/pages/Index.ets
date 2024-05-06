@@ -535,8 +535,7 @@ struct Index {
     }
 
     let formData = new FormData();
-    formData.append('file', buffer);
-    formData.append('name', 'blue.jpg');
+    formData.append('file', buffer, { filename: 'text.txt', type: 'text/plain'});
 
     axios.post<UploadModel, AxiosResponse<UploadModel>, FormData>(this.uploadUrl, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },

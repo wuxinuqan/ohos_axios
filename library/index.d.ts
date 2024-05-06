@@ -567,9 +567,13 @@ export interface AxiosStatic extends AxiosInstance {
   AxiosHeaders: typeof AxiosHeaders;
   FormData: typeof FormData;
 }
+export interface Type {
+  filename?: string;
+  type?: string;
+}
 
 export class FormData {
-  append(name:string, value:any, option?: any): void;
+  append(name:string, value:any, option?: string | Type): void;
   get(name:string):any;
   has(name:string):boolean;
   delete(name:string):boolean;
