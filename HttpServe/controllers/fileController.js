@@ -6,13 +6,15 @@ const zlib = require("zlib");
 
 var multer = require("multer");
 var storage = multer.diskStorage({
+
   //保存路径
   destination: function (req, file, cb) {
     cb(null, "./public/upload");
   },
   //保存在 destination 中的文件名
   filename: function (req, file, cb) {
-    const filename = req.body.name
+    const originalName = file.originalname ? file.originalname : Date.now() + ''
+    const filename = req.body.name ?  req.body.name : originalName;
     cb(null, filename)
   }
 });
@@ -53,7 +55,7 @@ const deleteFile = (req, res) => {
 const uploadFile = (req, res) => {
   res.send({
     code: SUCCESS_CODE,
-    msg: "上传文件成功",
+    msg: "success",
     data: {
       url: `http://139.9.199.99:4000/${req.body.name}`,
     },
@@ -74,7 +76,7 @@ const uploadMulFile = (req, res) => {
     } else {
       res.send({
         code: SUCCESS_CODE,
-        msg: "上传文件成功",
+        msg: "success",
         data: {
           url: `http://139.9.199.99:4000/${req.body.name}`,
         },
@@ -82,6 +84,55 @@ const uploadMulFile = (req, res) => {
     }
   });
 };
+
+/**
+ * uploadBlob Blob file.
+ *
+ * @param req request
+ * @param res response
+ */
+const uploadFileBlob = (req, res) => {
+  let headersOption = req.headers
+  let fileName = JSON.parse(headersOption['Dropbox-API-Arg'] || headersOption['dropbox-api-arg']).path
+  const writeStream = fs.createWriteStream('./public/upload/' + fileName)
+  writeStream.on("error", (err)=>{
+    console.info('写入流出错', err)
+  })
+
+  writeStream.on("open", ()=>{
+    writeStream.write(Buffer.from(req.body));
+    writeStream.end()
+  })
+
+  writeStream.on("finish", ()=>{
+    console.info('图像写入成功')
+    res.send({
+      code: SUCCESS_CODE,
+      msg: "success",
+      data: {
+        url: `http://139.9.199.99:3000/${'./public/upload' + fileName}`,
+      }
+    });
+  });
+};
+
+
+/**
+ * uploadBlobs Blob file.
+ *
+ * @param req request
+ * @param res response
+ */
+const uploadFileBlobs = (req, res) => {
+  res.send({
+    code: SUCCESS_CODE,
+    msg: "success",
+    data: {
+      url: `http://139.9.199.99:3000/${'./public/upload' + fileName}`,
+    }
+  });
+};
+
 
 /**
  * download file.
@@ -220,6 +271,8 @@ module.exports = {
   deleteFile,
   uploadFile,
   uploadMulFile,
+  uploadFileBlob,
+  uploadFileBlobs,
   downloadFile,
   getHomePage,
   getFileList,
