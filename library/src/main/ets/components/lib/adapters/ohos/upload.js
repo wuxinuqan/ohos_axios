@@ -37,8 +37,8 @@ function getFileList(requestData, reject, cacheDir) {
     let data = []
     requestData.forEach((value, key, option) => {
         if (typeof (value) === 'string' && (value.indexOf('internal://') == 0)) { // uri
-            let filename = getFileNameByPath(value)
-            let type = getType(filename)
+            let filename = option && option.filename ? option.filename : getFileNameByPath(value)
+            let type = option && option.type ? option.type : getType(filename)
             files.push({
                 filename: filename || '',
                 name: key,
@@ -49,17 +49,18 @@ function getFileList(requestData, reject, cacheDir) {
         else if (value instanceof ArrayBuffer) { // ArrayBuffer
             // 将arrayBuffer暂存至本地目录
             let defaultName = "default" + Date.now();
-            let name = option && typeof (option) === 'string' ? option : defaultName;
+            let filename = !option ? defaultName : (typeof (option) === 'string') ? option : (option.filename ? option.filename : defaultName) ;
+            let type = option && option.type ? option.type : ''
             try {
-                writeFile(`${cacheDir}/${axios_temp}`, name, value)
+                writeFile(`${cacheDir}/${axios_temp}`, filename, value)
             } catch (err) {
                 reject(new AxiosError('The file operation failed with error message: ' + JSON.stringify(err), AxiosError.ERR_BAD_OPTION, null, null, null));
             }
             files.push({
-                filename: name,
+                filename: filename,
                 name: key,
-                uri: `internal://cache/${axios_temp}/${name}`,
-                type: ''
+                uri: `internal://cache/${axios_temp}/${filename}`,
+                type: type
             })
         } else {
             data.push({
