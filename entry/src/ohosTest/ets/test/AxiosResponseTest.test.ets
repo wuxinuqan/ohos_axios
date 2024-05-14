@@ -101,5 +101,18 @@ export default function AxiosResponseTest() {
         done()
       })
     })
+
+    // 返回值里含有PerformanceTiming
+    it('response_PerformanceTiming', 4, async (done: Function) => {
+      let options: AxiosRequestConfig = JSON.parse(JSON.stringify(config))
+      options.responseType = 'OBJECT'
+      axios<NormalResultModel, AxiosResponse<NormalResultModel>, PostDataModel>(options).then((res: AxiosResponse<NormalResultModel>) => {
+        hilog.info(DOMAIN, TAG, " responseType_OBJECT averageTime: " + JSON.stringify(res.status));
+        expect(res && (typeof (res.performanceTiming) === 'object'))
+          .assertTrue()
+        done()
+      })
+    })
+
   })
 }
