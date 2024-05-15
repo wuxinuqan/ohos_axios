@@ -89,20 +89,9 @@ function setOptions(config){
 
 
 
-export default (config, resolve, reject) => {
-    let fullPath = buildFullPath(config.baseURL, config.url);
-
-    // 每一个httpRequest对应一个http请求任务，不可复用
-    let httpRequest = http.createHttp();
-    let options = setOptions(config)
-
-    if (!fullPath) {
-        reject(new AxiosError("Cannot read properties of url!", AxiosError.ERR_BAD_OPTION, config, httpRequest, httpRequest));
-        return
-    } else if (typeof (fullPath) !== 'string') {
-        reject(new AxiosError("Url type should be character type！", AxiosError.ERR_BAD_OPTION, config, httpRequest, httpRequest));
-        return
-    }
+export default (httpConfig, resolve, reject) => {
+    const { httpRequest, fullPath, config } = httpConfig;
+    let options = setOptions(config);
     httpRequest.request(
         // 填写http请求的url地址，可以带参数也可以不带参数。URL地址需要开发者自定义。GET请求的参数可以在extraData中指定
         buildURL(fullPath, config.params, config.paramsSerializer), options

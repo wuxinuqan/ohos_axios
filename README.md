@@ -283,7 +283,9 @@ const instance = axios.create({
     // `connectTimeout` 指定请求连接服务器超时的毫秒数(0 表示无超时时间)
     // 如果请求连接服务器超过 `connectTimeout` 的时间，请求将被中断
     connectTimeout: 60000,
-    
+    // `maxBodyLength`，指定网络请求内容的最大字节数(-1 表示无最大限制)
+    // 如果请求内容的字节数超过 `maxBodyLength`，请求将被中断并抛出异常
+    maxBodyLength: 5*1024*1024,
     // `adapter` 允许自定义处理请求，这使测试更加容易。
     // 返回一个 promise 并提供一个有效的响应 （参见 lib/adapters/README.md）。
     adapter: function (config) {
