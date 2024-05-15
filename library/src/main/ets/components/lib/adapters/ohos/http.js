@@ -39,6 +39,12 @@ function setOptions(config){
     if (utils.isNumber(config.timeout)) {
         options.readTimeout = config.timeout
     }
+    // 设置读取超时
+    if (utils.isNumber(config.readTimeout)) {
+        options.readTimeout = config.readTimeout;
+    } else {
+        options.readTimeout = 0;
+    }
     // 设置responseType
     if(!utils.isUndefined(config.responseType)){
         let responseType = config.responseType.toUpperCase()

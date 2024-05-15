@@ -22,6 +22,7 @@ import AxiosUploadTest from './AxiosUploadTest.test'
 import AxiosDownloadTest from './AxiosDownloadTest.test'
 import AxiosPinning from './AxiosPinning.test'
 import AxiosConnectTimeoutTest from './AxiosConnectTimeoutTest.test'
+import AxiosReadTimeoutTest from './AxiosReadTimeoutTest.test'
 
 export default function testsuite() {
   AxiosProxyTest()
@@ -34,5 +35,6 @@ export default function testsuite() {
   AxiosDownloadTest()
   AxiosPinning()
   AxiosConnectTimeoutTest()
+  AxiosReadTimeoutTest()
 }
 

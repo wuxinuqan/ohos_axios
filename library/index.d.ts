@@ -322,6 +322,7 @@ export interface AxiosRequestConfig<D = any> {
   paramsSerializer?: ParamsSerializerOptions;
   data?: D;
   timeout?: Milliseconds;
+  readTimeout?: Milliseconds;
   timeoutErrorMessage?: string;
   connectTimeout?: Milliseconds;
   // withCredentials?: boolean;

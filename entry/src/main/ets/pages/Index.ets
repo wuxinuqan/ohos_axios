@@ -41,8 +41,9 @@ struct Index {
   @State progress: string = ''
   @State downloadProgress: number = 0
   @State uploadProgress: number = 0
-  @State showUrl: string = ''
+  @State showUrl: string = '';
   @State connectTimeout: number = 0;
+  @State readTimeout: number = 0;
   @State startTime: number = 0;
   @State endTime: number = 0;
   baseUrl: string = DEMO_CONFIG.baseUrl;
@@ -197,6 +198,32 @@ struct Index {
         .margin({ top: 10, bottom: 20 })
         .alignItems(HorizontalAlign.Start)
 
+        //请求readTimeout
+        Column() {
+          Text('readTimeout')
+            .fontSize(18)
+            .fontWeight(FontWeight.Bold)
+            .margin({ bottom: 10 })
+          TextInput({
+            text: String(this.readTimeout),
+            placeholder: 'input your readTimeout',
+            controller: this.controller
+          })
+            .placeholderColor(Color.Grey)
+            .placeholderFont({ size: 14, weight: 400 })
+            .caretColor(Color.Blue)
+            .width(400)
+            .height(40)
+            .fontSize(14)
+            .fontColor(Color.Black)
+            .onChange((value: string) => {
+              this.readTimeout = Number(value) ? Number(value) : 0
+            })
+        }
+        .margin({ top: 10, bottom: 20 })
+        .alignItems(HorizontalAlign.Start)
+
+
         //请求地址
         Column() {
           Text('请求地址')
@@ -274,8 +301,7 @@ struct Index {
               .maxLines(7)
           }
           .width('100%')
-          .padding(10)
-          .height(200)
+          .padding({ top: 20, bottom: 20, right: 15, left: 10 })
           .margin({ right: 10 })
           .borderStyle(BorderStyle.Solid)
           .borderWidth(1)
@@ -302,7 +328,8 @@ struct Index {
     this.startTime = new Date().getTime();
 
     instance.get<string, AxiosResponse<string>, null>(this.getUrl, {
-      connectTimeout: this.connectTimeout
+      connectTimeout: this.connectTimeout,
+      readTimeout: this.readTimeout
     }).then((res: AxiosResponse) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
@@ -323,7 +350,8 @@ struct Index {
     axios.request<InfoModel, AxiosResponse<InfoModel>, IdModel>({
       url: this.getUrl,
       method: 'get',
-      connectTimeout: this.connectTimeout
+      connectTimeout: this.connectTimeout,
+      readTimeout: this.readTimeout
     }).then((res: AxiosResponse<InfoModel>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
@@ -342,7 +370,8 @@ struct Index {
     this.startTime = new Date().getTime();
 
     axios.get<string, AxiosResponse<string>, null>(this.getUrl, {
-      connectTimeout: this.connectTimeout
+      connectTimeout: this.connectTimeout,
+      readTimeout: this.readTimeout
     }).then((res: AxiosResponse) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
@@ -367,7 +396,8 @@ struct Index {
       data: {
         id: 591
       },
-      connectTimeout: this.connectTimeout
+      connectTimeout: this.connectTimeout,
+      readTimeout: this.readTimeout
     }).then((res: AxiosResponse<InfoModel>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
@@ -387,7 +417,8 @@ struct Index {
     this.startTime = new Date().getTime();
 
     axios.put<string, AxiosResponse<string>, IdModel>(this.putUrl, { id: 590 }, {
-      connectTimeout: this.connectTimeout
+      connectTimeout: this.connectTimeout,
+      readTimeout: this.readTimeout
     }).then((res: AxiosResponse) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
@@ -407,6 +438,7 @@ struct Index {
 
     axios.delete<string, AxiosResponse<string>, IdModel>(this.deleteUrl, {
       connectTimeout: this.connectTimeout,
+      readTimeout: this.readTimeout,
       data: {
         id: 591
       }
@@ -439,7 +471,8 @@ struct Index {
     axios<InfoModel[], AxiosResponse<InfoModel[]>, null>({
       url: this.getUrl,
       method: 'get',
-      connectTimeout: this.connectTimeout
+      connectTimeout: this.connectTimeout,
+      readTimeout: this.readTimeout
     }).then((res: AxiosResponse<InfoModel[]>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
@@ -468,7 +501,8 @@ struct Index {
       data: {
         id: 590
       },
-      connectTimeout: this.connectTimeout
+      connectTimeout: this.connectTimeout,
+      readTimeout: this.readTimeout
     }).then((res: AxiosResponse<InfoModel>) => {
       this.status = res.status;
       this.message = JSON.stringify(res.data);
@@ -535,7 +569,7 @@ struct Index {
     }
 
     let formData = new FormData();
-    formData.append('file', buffer, { filename: 'text.txt', type: 'text/plain'});
+    formData.append('file', buffer, { filename: 'text.txt', type: 'text/plain' });
 
     axios.post<UploadModel, AxiosResponse<UploadModel>, FormData>(this.uploadUrl, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
@@ -599,7 +633,8 @@ struct Index {
         certType: 'p12',
         keyPath: path_key,
       },
-      connectTimeout: this.connectTimeout
+      connectTimeout: this.connectTimeout,
+      readTimeout: this.readTimeout
     }).then((res: AxiosResponse<InfoModel>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
@@ -655,7 +690,8 @@ struct Index {
         keyPath: path_key,
         keyPasswd: this.psw
       },
-      connectTimeout: this.connectTimeout
+      connectTimeout: this.connectTimeout,
+      readTimeout: this.readTimeout
     }).then((res: AxiosResponse<InfoModel>) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
@@ -677,7 +713,8 @@ struct Index {
       url: this.getUrl,
       method: 'get',
       responseType: 'array_buffer',
-      connectTimeout: this.connectTimeout
+      connectTimeout: this.connectTimeout,
+      readTimeout: this.readTimeout
     }).then((res: AxiosResponse) => {
       this.status = res ? res.status : '';
       if (res.data instanceof ArrayBuffer) {
@@ -705,7 +742,8 @@ struct Index {
         port: 6443,
         exclusionList: []
       },
-      connectTimeout: this.connectTimeout
+      connectTimeout: this.connectTimeout,
+      readTimeout: this.readTimeout
     }).then((res: AxiosResponse) => {
       this.status = res ? res.status : '';
       this.message = res ? JSON.stringify(res.data) : '';
@@ -718,6 +756,7 @@ struct Index {
   }
 
   clear() {
+    this.performanceTiming = '';
     this.uploadProgress = 0;
     this.downloadProgress = 0
     this.message = '';

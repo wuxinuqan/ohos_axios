@@ -50,6 +50,8 @@ export default function DiskLruCacheTest() {
             expect(res.data.msg).assertEqual('查询成功')
             done()
           }
+        }).catch(() => {
+          expect().assertFail()
         })
       }
       configUrlTest(0)
@@ -72,6 +74,8 @@ export default function DiskLruCacheTest() {
             expect(res.data.msg).assertEqual('查询成功')
             done()
           }
+        }).catch(() => {
+          expect().assertFail()
         })
       }
       configUrlTest(0)
@@ -92,6 +96,8 @@ export default function DiskLruCacheTest() {
             expect(res.data.msg).assertEqual('查询成功')
             done()
           }
+        }).catch(() => {
+          expect().assertFail()
         })
       }
       configUrlTest(0)
@@ -118,6 +124,8 @@ export default function DiskLruCacheTest() {
             expect(res.data.msg).assertEqual('成功')
             done()
           }
+        }).catch(() => {
+          expect().assertFail()
         })
       }
       configUrlTest(0)
@@ -149,6 +157,8 @@ export default function DiskLruCacheTest() {
               .assertTrue()
             done()
           }
+        }).catch(() => {
+          expect().assertFail()
         })
       }
       let startTime = new Date().getTime()
@@ -190,6 +200,8 @@ export default function DiskLruCacheTest() {
             axios.interceptors.request.eject(myRequestInterceptor);
             axios.interceptors.response.eject(myResponseInterceptor);
           }
+        }).catch(() => {
+          expect().assertFail()
         })
       }
       configUrlTest(0)
@@ -228,6 +240,8 @@ export default function DiskLruCacheTest() {
         expect(res.status === 200)
           .assertTrue()
         done()
+      }).catch(() => {
+        expect().assertFail()
       })
     })
 

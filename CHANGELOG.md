@@ -1,4 +1,8 @@
 # Changelog
+## [v2.2.1-rc.2] 2024.05
+- 新增readTimeout，支持设置读取超时
+- 新增connectTimeout，支持设置连接超时
+
 ## [v2.2.1-rc.1] 2024.05
 - multipart提交时，支持设置多部分表单数据的数据名称和数据类型类型
 
