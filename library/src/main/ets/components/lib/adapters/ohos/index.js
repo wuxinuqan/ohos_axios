@@ -17,8 +17,12 @@ import http from './http.js'
 import download from './download.js'
 import upload from './upload.js'
 import fs from '@ohos.file.fs';
+import utils from '../../utils';
+import buffer from '@ohos.buffer';
+import _http from '@ohos.net.http';
 import FormData from '../../env/classes/FormData.js'
 import AxiosError from '../../../lib/core/AxiosError'
+import buildFullPath from '../../../lib/core/buildFullPath';
 
 const isXHRAdapterSupported = true
 
@@ -46,8 +50,73 @@ export default isXHRAdapterSupported && function (config) {
                 reject(new AxiosError(err, AxiosError.ERR_BAD_OPTION, null, null, null));
             }
         } else {
+            const httpConfig = setHttpConfig(config, reject)
             // 发送请求
-            http(config, resolve, reject);
+            http(httpConfig, resolve, reject);
         }
     })
 }
+
+/**
+ * @param config 请求配置项
+ * @param reject 失败回调
+ */
+const judgeMaxBodyLength = (config, reject) => {
+    // 计算请求体大小
+    let requestBodyLength = 0;
+    let requestData = config.data;
+    if (requestData) {
+        if (typeof requestData === 'string') {
+            // 如果请求体是字符串，直接计算长度
+            requestBodyLength = buffer.byteLength(requestData, 'utf8');
+        } else if (buffer.isBuffer(requestData)) {
+            // 如果请求体是Buffer对象，直接获取长度
+            requestBodyLength = requestData.length;
+        } else {
+            // 对象
+            let tmp = requestData;
+            if (utils.isFormData(requestData)) {
+                function formDataToObject(formData) {
+                    let object = {};
+                    formData.forEach(function (value, key) {
+                        object[key] = value;
+                    });
+                    return object;
+                }
+                tmp = formDataToObject(requestData);
+            }
+            // 如果请求体是对象，将其转换为字符串后计算长度
+            requestBodyLength = buffer.byteLength(JSON.stringify(tmp), 'utf8');
+        }
+    }
+    if (config.maxBodyLength > -1 && requestBodyLength > config.maxBodyLength) {
+        return reject(new AxiosError('Request body larger than maxBodyLength limit', AxiosError.ERR_BAD_REQUEST, config));
+    }
+}
+/**
+ * @param config 请求配置项
+ * @param reject 失败回调
+ */
+const setHttpConfig = (config, reject) => {
+    // 每一个httpRequest对应一个http请求任务，不可复用
+    let httpRequest = _http.createHttp();
+    let fullPath = buildFullPath(config.baseURL, config.url);
+    // url校验
+    if (!fullPath) {
+        return reject(new AxiosError("Cannot read properties of url!", AxiosError.ERR_BAD_OPTION, config, null, null));
+    } else if (typeof (fullPath) !== 'string') {
+        return reject(new AxiosError("Url type should be character type！", AxiosError.ERR_BAD_OPTION_VALUE, config, null, null));
+    }
+    // 判断设置的请求体的大小
+    judgeMaxBodyLength(config, reject);
+    return {
+        httpRequest,
+        fullPath,
+        config
+    }
+}
+export {
+    setHttpConfig
+}
+
+
